@@ -41,7 +41,7 @@ for installation instructions.
 Providers should initialize themselves.  
 They should not be initialized by an external element such as a widget.
 -->
-提供者程序应当自行完成初始化。  
+提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>应当自行完成初始化。  
 它们不应该由 widget 之类的外部元素来初始化。
 
 <!---
@@ -79,7 +79,7 @@ If your initialization logic depends on factors external to the provider,
 often the correct place to put such logic is in the `onPressed` method of a button
 triggering navigation:
 -->
-这个问题没有「放之四海而皆准」的解决方案。  
+这个问题没有“放之四海而皆准”的解决方案。  
 如果你的初始化逻辑依赖于提供者程序之外的因素，
 那么这类逻辑通常应该放在触发页面跳转的按钮的 `onPressed` 方法中：
 
@@ -118,7 +118,7 @@ They are not meant to be used for [Ephemeral state](https://docs.flutter.dev/dat
   因为离开并重新进入表单时，通常应该重置表单状态。
   这也包括在多页表单中按下返回按钮的情况。
 - 动画。
-- 一般来说，Flutter 中所有用「控制器（controller）」处理的东西（例如 `TextEditingController`）
+- 一般来说，Flutter 中所有用“控制器（controller）”处理的东西（例如 `TextEditingController`）
 
 <!---
 If you are looking for a way to handle local widget state, consider using
@@ -179,8 +179,8 @@ the selected ID would not reset to its previous value, and we would keep seeing 
 Providers should generally be used to represent a "read" operation.
 You should not use them for "write" operations, such as submitting a form.
 -->
-提供者程序通常应当用来表示「读」操作，
-而不应该用于「写」操作，比如提交表单。
+提供者程序通常应当用来表示“读”操作，
+而不应该用于“写”操作，比如提交表单。
 
 <!---
 Using providers for such operations could have unexpected behaviors, such as

@@ -20,7 +20,7 @@ Here are some commonly asked questions from the community:
 You may have noticed that `ref` has two methods to force a provider to recompute,
 and wonder how they differ.
 -->
-你可能已经注意到，`ref` 有两个方法都能强制提供者程序重新计算，
+你可能已经注意到，`ref` 有两个方法都能强制提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>重新计算，
 于是好奇它们有什么不同。
 
 <!---
@@ -74,7 +74,7 @@ That "later" update is generally at the start of the next frame.
 Yet, if a provider that is currently not being listened to is invalidated, 
 it will not be updated until it is listened to again.
 -->
-这个「稍后」通常是指下一帧开始时。
+这个“稍后”通常是指下一帧开始时。
 不过，如果被失效的提供者程序当前没有被监听，
 那么直到它再次被监听之前，都不会更新。
 
@@ -176,7 +176,7 @@ There are a few problems:
 - `InheritedWidget` has no way to track when widgets stop listening to them.
   Riverpod sometimes relies on tracking whether or not a provider is being listened to.
 -->
-- 无法用 `InheritedWidget` 实现「变化时（on change）」的监听器。
+- 无法用 `InheritedWidget` 实现“变化时（on change）”的监听器。
   这意味着像 `ref.listen` 这样的功能无法配合 `BuildContext` 使用。
 
   `State.didChangeDependencies` 是最接近的东西，但并不可靠。
@@ -184,7 +184,7 @@ There are a few problems:
   尤其是当你的 widget 树使用了 GlobalKey 时（而一些 Flutter widget 内部已经在这样做了）。
 
 - 监听 `InheritedWidget` 的 widget 永远不会停止监听它。
-  对于「主题（theme）」或「媒体查询（media query）」这类纯元数据来说，这通常没什么问题。
+  对于“主题（theme）”或“媒体查询（media query）”这类纯元数据来说，这通常没什么问题。
 
   但对于业务逻辑来说，这就是个问题了。
   假设你用一个提供者程序来表示分页 API。
@@ -198,7 +198,7 @@ This functionality is crucial for both the auto dispose mechanism and the abilit
 pass arguments to providers.  
 Those features are what make Riverpod so powerful.
 -->
-这一功能对自动释放机制以及向提供者程序传递参数的能力都至关重要。  
+这一功能对自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>机制以及向提供者程序传递参数的能力都至关重要。  
 正是这些特性让 Riverpod 如此强大。
 
 <!---
@@ -256,7 +256,7 @@ user's state to `ref.watch` the "user" provider.
 -->
 提出这个问题的通常是希望在用户退出登录时重置应用状态的开发者。  
 如果这正是你的目的，那么应该让所有依赖用户状态的东西
-都通过 `ref.watch` 观察「用户」提供者程序。
+都通过 `ref.watch` 观察“用户”提供者程序。
 
 <!---
 Then, when the user logs out, all providers depending on it would automatically
@@ -268,13 +268,13 @@ be reset but everything else would remain untouched.
 <!---
 ## I have the error "Using "ref" when a widget is about to or has been unmounted is unsafe." after the widget was disposed", what's wrong?
 -->
-## widget 被释放后，我遇到了错误「Using "ref" when a widget is about to or has been unmounted is unsafe.」，这是怎么回事？ {#i-have-the-error-using-ref-when-a-widget-is-about-to-or-has-been-unmounted-is-unsafe-after-the-widget-was-disposed-whats-wrong}
+## widget 被释放后，我遇到了错误“Using "ref" when a widget is about to or has been unmounted is unsafe.”，这是怎么回事？ {#i-have-the-error-using-ref-when-a-widget-is-about-to-or-has-been-unmounted-is-unsafe-after-the-widget-was-disposed-whats-wrong}
 
 <!---
 You might also see "Bad state: No ProviderScope found", which is an older
 error message of the same issue.
 -->
-你也可能看到「Bad state: No ProviderScope found」，
+你也可能看到“Bad state: No ProviderScope found”，
 这是同一问题较旧的错误信息。
 
 <!---

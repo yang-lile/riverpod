@@ -61,7 +61,7 @@ Inherently, Provider is a "simpler `InheritedWidget`";
 Provider is merely an InheritedWidget wrapper, and thus it's limited by it.
 -->
 由于受到 InheritedWidget API 的限制，Provider 存在一些根本性的问题。  
-本质上，Provider 就是一个「更简单的 `InheritedWidget`」；
+本质上，Provider 就是一个“更简单的 `InheritedWidget`”；
 Provider 只是对 InheritedWidget 的封装，因此也受制于它。
 
 <!---
@@ -72,7 +72,7 @@ Here's a list of known Provider issues.
 <!---
 ### Provider can't keep two (or more) providers of the same "type"
 -->
-### Provider 无法同时持有两个（或更多）相同「类型」的提供者程序 {#provider-cant-keep-two-or-more-providers-of-the-same-type}
+### Provider 无法同时持有两个（或更多）相同“类型”的提供者程序 {#provider-cant-keep-two-or-more-providers-of-the-same-type}
 
 <!---
 Declaring two `Provider<Item>` will result into unreliable behavior: `InheritedWidget`'s API will 
@@ -121,7 +121,7 @@ In the previous snippet, watching `evenItemsProvider` will produce the following
 1. 一开始，请求正在进行中，我们得到一个空列表；
 2. 接着，假设发生了错误，我们得到 `[Item(id: -1)]`；
 3. 然后，我们通过下拉刷新逻辑重试请求（例如通过 `ref.invalidate`）；
-4. 在重新加载第一个提供者程序期间，第二个提供者程序仍然暴露 `[Item(id: -1)]`；
+4. 在重新加载第一个提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>期间，第二个提供者程序仍然暴露 `[Item(id: -1)]`；
 5. 这一次，正确接收到了解析后的数据：偶数项被正确返回。
 
 <!---
@@ -194,7 +194,7 @@ But this isn't easy, as it gets tricky when state is shared between pages.
 -->
 `InheritedWidget` [无法在消费者停止监听时做出响应][can't react when a consumer stops listening to them]。  
 这使得 Provider 无法在提供者程序不再被使用时自动销毁其状态。  
-使用 Provider 时，[我们只能][we have to]依靠为提供者程序划定作用域，在状态不再使用时将其释放。  
+使用 Provider 时，[我们只能][we have to]依靠为提供者程序划定作用域，在状态不再使用时将其释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>。  
 但这并不容易，当状态在多个页面之间共享时，情况会变得很棘手。
 
 <!---
@@ -222,7 +222,7 @@ Riverpod allows its user to declare "parametrized" Providers with the [.family m
 Indeed, `.family` is one of Riverpod's most powerful feature and it is core to its innovations, 
 e.g. it enables enormous simplification of logic. 
 -->
-Riverpod 允许用户通过 [`.family` 修饰符][.family modifier]声明「参数化」的提供者程序。  
+Riverpod 允许用户通过 [`.family` 修饰符][.family modifier]声明“参数化”的提供者程序。  
 事实上，`.family` 是 Riverpod 最强大的功能之一，也是其创新的核心，
 例如它可以极大地简化逻辑。
 
@@ -246,7 +246,7 @@ to a build a Provider, which is exactly what `.family` does.
 Thus, obtaining a `.family` equivalent for Provider is fundamentally impossible at the moment in time.
 -->
 最后，如前所述，[事实证明][it turns out] widget *永远不会*停止监听 `InheritedWidget`。  
-这意味着，如果某些提供者程序的状态是「动态挂载」的（即使用参数来构建提供者程序，而这正是 `.family` 所做的），
+这意味着，如果某些提供者程序的状态是“动态挂载”的（即使用参数来构建提供者程序，而这正是 `.family` 所做的），
 就会造成严重的内存泄漏。  
 因此，目前从根本上不可能为 Provider 实现 `.family` 的等价物。
 
@@ -264,7 +264,7 @@ To be able to write a test, you *have to* re-define providers inside each test.
 With Riverpod, providers are ready to use inside tests, by default. Furthermore, Riverpod exposes a 
 handy collection of "overriding" utilities that are crucial when mocking Providers.
 -->
-而使用 Riverpod，提供者程序默认就可以直接在测试中使用。此外，Riverpod 还提供了一系列方便的「覆盖」工具，
+而使用 Riverpod，提供者程序默认就可以直接在测试中使用。此外，Riverpod 还提供了一系列方便的“覆盖”工具，
 这在模拟（mock）提供者程序时至关重要。
 
 <!---
@@ -333,7 +333,7 @@ Since Provider is still one of the most used Flutter packages, it was instead de
 to create a separate package, and thus Riverpod was created.
 -->
 最初的计划是发布 Provider 的一个大版本来解决上述问题。  
-但后来放弃了这个计划，因为新的 `ConsumerWidget` API 会带来「过大的破坏性变更」，甚至引发争议。  
+但后来放弃了这个计划，因为新的 `ConsumerWidget` API 会带来“过大的破坏性变更”，甚至引发争议。  
 由于 Provider 仍然是最常用的 Flutter 包之一，最终决定创建一个单独的包，于是便有了 Riverpod。
 
 <!---
@@ -350,7 +350,7 @@ Creating a separate package enabled:
 <!---
 Indeed, Riverpod is designed to be the spiritual successor of Provider. Hence the name "Riverpod" (which is an anagram of "Provider").
 -->
-事实上，Riverpod 被设计为 Provider 的精神继承者，这也是「Riverpod」这个名字的由来（它是「Provider」的字母重排）。
+事实上，Riverpod 被设计为 Provider 的精神继承者，这也是“Riverpod”这个名字的由来（它是“Provider”的字母重排）。
 
 <!---
 ### The breaking change
@@ -384,7 +384,7 @@ You're probably asking yourself:
 *"So, as a Provider user, should I use Provider or Riverpod?"*.
 -->
 你可能会问自己：
-*「那么，作为 Provider 用户，我应该使用 Provider 还是 Riverpod？」*
+*“那么，作为 Provider 用户，我应该使用 Provider 还是 Riverpod？”*
 
 <!---
 We want to answer to this question very clearly:

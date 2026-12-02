@@ -11,7 +11,7 @@ website/docs/<id>.mdx
 website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/<id>.mdx
 ```
 
-写完后运行 `python3 zh-sync/zh_sync.py show <id>`，必须做到「段落覆盖 100%、没有结构问题」，再运行
+写完后运行 `python3 zh-sync/zh_sync.py show <id>`，必须做到“段落覆盖 100%、没有结构问题”，再运行
 `python3 zh-sync/zh_sync.py mark <id>` 记录同步点（同时会把 `version` 改成和英文一致）。
 
 ## 1. 文件结构
@@ -47,7 +47,7 @@ Providers are essentially "memoized functions", with sugar on top.
 What this means is, providers are functions which will return a cached value
 when called with the same parameters.
 -->
-提供者程序本质上是加了些语法糖的「记忆化函数（memoized function）」。  
+提供者程序本质上是加了些语法糖的“记忆化函数（memoized function）”。  
 也就是说，用相同的参数调用时，提供者程序会返回缓存的值。
 ```
 
@@ -68,7 +68,7 @@ when called with the same parameters.
 
 ## 4. 术语
 
-沿用现有中文译文的用法，首次出现可以括注英文。每个译名的理由（结合函数式编程语境）见 `TERMINOLOGY.md`，修改译名时两边同步。API 名、类名、方法名一律保留英文并放在反引号里。
+沿用现有中文译文的用法，首次出现可以括注英文。每个译名的理由（结合函数式编程语境）见 `website/i18n/zh-Hans/TERMINOLOGY.md`（面向读者，随中文翻译一起提交上游），修改译名时两边同步。API 名、类名、方法名一律保留英文并放在反引号里。
 
 | 英文 | 中文 |
 | --- | --- |
@@ -79,27 +79,48 @@ when called with the same parameters.
 | container / ProviderContainer | 容器 / `ProviderContainer` |
 | scope / scoping | 作用域 |
 | override | 覆盖 |
-| family | family（不翻译，例如「family 提供者程序」） |
+| family | family（不翻译，例如“family 提供者程序”） |
 | (auto) dispose / disposal | （自动）释放 |
 | invalidate | 使失效 |
 | refresh | 刷新 |
 | rebuild | 重建 |
 | listen / watch / read | 监听 / 观察（`ref.watch`）/ 读取（`ref.read`） |
-| mutation / mutate | 突变（mutation）；一般意义的 mutate 也译「突变」，不换成「修改」 |
-| breaking change / change | 破坏性变更 / 变更（「变更」只用于 change） |
+| mutation / mutate | 突变（mutation）；一般意义的 mutate 也译“突变”，不换成“修改” |
+| breaking change / change | 破坏性变更 / 变更（“变更”只用于 change） |
 | offline persistence | 离线持久化 |
 | retry | 重试 |
 | observer | 观察者（`ProviderObserver` 保留原名） |
 | code generation / codegen | 代码生成 |
 | hooks | hooks（不翻译） |
-| widget | widget（不翻译，现有译文混用「小部件」，新译文统一用 widget） |
+| widget | widget（不翻译，现有译文混用“小部件”，新译文统一用 widget） |
 | state | 状态 |
 | side effect | 副作用 |
 | cache | 缓存 |
 | lint / riverpod_lint | lint / `riverpod_lint` |
 
-## 5. 行文
+## 5. 行文与标点
 
 - 意译为主，读起来像中文技术文档；不要逐词硬译。
-- 中英文、中文与数字之间加空格（「使用 Riverpod 3.0」）；中文语境用全角标点。
+- 中英文、中文与数字之间加空格（“使用 Riverpod 3.0”）。
+- 中文语境一律用全角标点：，。、；：？！（）——……
+  - 引号用简体中文弯引号：双引号 “”，嵌套时用单引号 ‘’；**不用**直角引号「」『』，也不用半角 `"` `'`。
+  - 括号里即使是英文也用全角括号：“突变（mutation）”。
+  - 省略号用 `……`，破折号用 `——`，不要用 `...` 和 ` - `。
+- 以下情况保留半角符号：代码与行内代码、JSX 属性（`label: "..."`、`alt="..."`）、原样引用的英文报错信息、链接地址。
 - 保留原文的强调（`**粗体**`、`_斜体_`）和链接。
+
+## 6. 术语角标
+
+`TERMINOLOGY.md` 里有专门说明的术语（提供者程序、通知者程序、释放、突变），在**每篇译文里第一次出现**时加一个上标“注”，
+链接到术语对照中对应的小节：
+
+```mdx
+突变（mutation）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>目前处于实验阶段……
+```
+
+角标不用手写：`python3 zh-sync/zh_sync.py terms` 会先删除全部旧角标，再在每个术语第一次出现在正文的位置重新加上
+（跳过标题、代码、链接文字和组件；紧跟的英文括注会和术语放在一起）；`mark` 时也会自动运行。
+要增减术语，修改 `zh_sync.py` 里的 `TERMS`。
+
+链接写 fork 的地址，`prepare_upstream_pr.sh` 生成上游分支时会自动换成 `rrousselGit/riverpod` 的地址。
+术语对照只能链接到 GitHub：Docusaurus 只为英文里存在的文档生成页面，只放在 zh-Hans 目录里的页面不会出现在网站上。

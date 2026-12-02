@@ -70,7 +70,7 @@ which is there precisely to support migrations from pkg:Provider.
 Keep in mind that this provider is not recommended when writing new code,
 and it is not the best way to use Riverpod, but it's a gentle and very easy way to start your migration.
 -->
-请记住，编写新代码时不推荐使用这个提供者程序，它也不是使用 Riverpod 的最佳方式，
+请记住，编写新代码时不推荐使用这个提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>，它也不是使用 Riverpod 的最佳方式，
 但它是开始迁移的一种平缓且非常简单的方式。
 
 :::tip
@@ -285,8 +285,8 @@ Once the "base" migration is done, you can change your `ChangeNotifier` to `Noti
 thus eliminating the need for temporary extensions.  
 Taking up the previous examples, a "fully migrated" `Notifier` becomes:
 -->
-完成「基础」迁移后，就可以把 `ChangeNotifier` 改成 `Notifier`，从而不再需要这个临时扩展。  
-沿用前面的例子，「完全迁移」后的 `Notifier` 如下：
+完成“基础”迁移后，就可以把 `ChangeNotifier` 改成 `Notifier`，从而不再需要这个临时扩展。  
+沿用前面的例子，“完全迁移”后的 `Notifier` 如下：
 
 ```dart no-analyze
 @riverpod

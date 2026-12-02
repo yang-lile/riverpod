@@ -421,7 +421,7 @@ def analyze(i: str, state: dict) -> Analysis:
     zh_ids = {e.group(1) for _, t in zh_p.prose if HEADING.match(t) and (e := EXPLICIT_ID.search(t))}
     for ln, t, anchor in heading_anchors(en_p.prose):
         if anchor not in zh_ids:
-            a.structure.append(f"英文第 {ln} 行标题「{t}」对应的中文标题需加锚点 {{#{anchor}}}")
+            a.structure.append(f"英文第 {ln} 行标题“{t}”对应的中文标题需加锚点 {{#{anchor}}}")
     for ln in zh_p.blank_issues:
         a.structure.append(f"译文第 {ln} 行的 <!--- 注释前需要空一行（否则 MDX 会把它并入上一个列表项/段落，导致编译失败）")
     if [t for _, t in en_p.jsx_blocks] != [t for _, t in zh_p.jsx_blocks]:
@@ -625,7 +625,9 @@ def cmd_mark(args) -> int:
                 print(f"跳过 {i}：{'；'.join(blockers)}（确认无误可加 --force）", file=sys.stderr)
                 rc = 1
                 continue
-        set_version(zh_path(i), a.en_version)
+        p = zh_path(i)
+        p.write_text(annotate_terms(p.read_text("utf-8")), "utf-8")
+        set_version(p, a.en_version)
         state["docs"][i] = {"source_commit": a.en_commit}
         print(f"已标记 {i} → {(a.en_commit or '')[:10]}")
     save_state(state)
@@ -710,6 +712,105 @@ def cmd_report(args) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------
+# Term footnotes: the first occurrence of each key term on a page gets a
+# superscript link to the glossary (website/i18n/zh-Hans/TERMINOLOGY.md).
+# prepare_upstream_pr.sh rewrites the fork URL to upstream's.
+
+TERMS_URL = "https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md"
+# (Chinese term, English term, heading anchor in TERMINOLOGY.md)
+TERMS = [
+    ("提供者程序", "provider", "provider--提供者程序"),
+    ("通知者程序", "notifier", "notifier--通知者程序"),
+    ("释放", "dispose", "dispose--释放"),
+    ("突变", "mutation", "mutation--突变"),
+]
+TERM_MARK = re.compile(r'<sup><a href="[^"]*TERMINOLOGY\.md#[^"]*"[^>]*>注</a></sup>')
+# spans a footnote must not be placed inside
+PROTECTED = re.compile(r"`[^`]*`|<[^>]*>|\[[^\]]*\]\([^)]*\)|\[[^\]]*\]|\{[^}]*\}|https?://\S+|\*\*[^*]*\*\*")
+
+
+def term_mark(en: str, anchor: str) -> str:
+    return f'<sup><a href="{TERMS_URL}#{anchor}" title="译名说明：{en}">注</a></sup>'
+
+
+def annotatable_lines(lines: List[str]) -> List[int]:
+    """Chinese prose lines: not frontmatter, comments, code, imports,
+    headings, admonition markers, link definitions or multi-line JSX."""
+    out: List[int] = []
+    i, n = 0, len(lines)
+    if lines and lines[0].strip() == "---":
+        i = 1
+        while i < n and lines[i].strip() != "---":
+            i += 1
+        i += 1
+    while i < n:
+        line, s = lines[i], lines[i].strip()
+        m = FENCE.match(line)
+        if m:
+            j = i + 1
+            while j < n and not lines[j].strip().startswith(m.group(2)):
+                j += 1
+            i = j + 1
+            continue
+        if s.startswith("<!--"):
+            while i < n and "-->" not in lines[i]:
+                i += 1
+            i += 1
+            continue
+        if re.match(r"^\s*<[A-Za-z][\w.]*", line) and not s.endswith(">"):
+            i = jsx_block_end(lines, i) + 1
+            continue
+        if (re.match(r"^(import|export|const)\s", line) or HEADING.match(line) or line.startswith("# ")
+                or s.startswith(":::") or re.match(r"^\s*\[[^\]]+\]:\s", line) or JSX_LINE.match(line)):
+            i += 1
+            continue
+        if CJK.search(line):
+            out.append(i)
+        i += 1
+    return out
+
+
+def annotate_terms(text: str) -> str:
+    text = TERM_MARK.sub("", text)
+    lines = text.split("\n")
+    candidates = annotatable_lines(lines)
+    for zh, en, anchor in TERMS:
+        for k in candidates:
+            line = lines[k]
+            masked = PROTECTED.sub(lambda m: "\0" * len(m.group()), line)
+            pos = masked.find(zh)
+            if pos < 0:
+                continue
+            end = pos + len(zh)
+            # keep a directly following "（English）" together with the term
+            par = re.match(r"（[ -~]+）", masked[end:])
+            if par:
+                end += par.end()
+            lines[k] = line[:end] + term_mark(en, anchor) + line[end:]
+            break
+    return "\n".join(lines)
+
+
+def cmd_terms(args) -> int:
+    en_ids, _ = all_ids()
+    ids = args.ids or [i for i in en_ids if zh_path(i).exists()]
+    changed = 0
+    for i in ids:
+        p = zh_path(i)
+        old = p.read_text("utf-8")
+        new = annotate_terms(old)
+        if new != old:
+            changed += 1
+            if not args.check:
+                p.write_text(new, "utf-8")
+            print(f"{'需更新' if args.check else '已更新'} {i}")
+    if args.check:
+        return 1 if changed else 0
+    print(f"术语角标：{changed} 篇有改动")
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -738,6 +839,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     s = sub.add_parser("ui", help="列出疑似未翻译的界面文案（Docusaurus JSON）")
     s.add_argument("--strict", action="store_true")
     s.set_defaults(fn=cmd_ui)
+
+    s = sub.add_parser("terms", help="在每篇译文中术语首次出现处加上指向术语对照的角标（mark 时自动运行）")
+    s.add_argument("ids", nargs="*", help="文档 id，默认全部")
+    s.add_argument("--check", action="store_true", help="只检查，有需更新时返回 1")
+    s.set_defaults(fn=cmd_terms)
 
     s = sub.add_parser("check", help="有需更新的已翻译文档时返回 1")
     s.set_defaults(fn=cmd_check)

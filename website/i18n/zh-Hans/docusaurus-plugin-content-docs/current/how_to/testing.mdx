@@ -19,7 +19,7 @@ import notifierUsage from "!!raw-loader!/docs/how_to/testing/notifier_usage.dart
 <!---
 A core part of the Riverpod API is the ability to test your providers in isolation.
 -->
-Riverpod API 的一个核心部分，就是能够独立地测试你的提供者程序。
+Riverpod API 的一个核心部分，就是能够独立地测试你的提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>。
 
 <!---
 For a proper test suite, there are a few challenges to overcome:
@@ -108,7 +108,7 @@ Be careful when using `container.read` when providers are automatically disposed
 If your provider is not listened to, chances are that its state will get destroyed
 in the middle of your test.
 -->
-当提供者程序会被自动释放时，使用 `container.read` 要格外小心。  
+当提供者程序会被自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>时，使用 `container.read` 要格外小心。  
 如果你的提供者程序没有被监听，它的状态很可能会在测试进行到一半时被销毁。
 
 <!---
@@ -211,7 +211,7 @@ We can mock it using:
 Since we obtained a `ProviderContainer` in our tests, it is possible to
 use it to "listen" to a provider:
 -->
-既然在测试中已经拿到了 `ProviderContainer`，就可以用它来「监听」提供者程序：
+既然在测试中已经拿到了 `ProviderContainer`，就可以用它来“监听”提供者程序：
 
 <AutoSnippet raw={listenProvider} />
 
@@ -253,7 +253,7 @@ One way to do so is to read the `.future` of a provider:
 It is generally discouraged to mock Notifiers. This is because Notifiers cannot be
 instantiated on their own, and only work when used as part of a Provider.
 -->
-通常不建议模拟通知者程序（Notifier）。这是因为 Notifier 不能被单独实例化，
+通常不建议模拟通知者程序（Notifier）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>。这是因为 Notifier 不能被单独实例化，
 只有作为提供者程序的一部分使用时才能正常工作。
 
 <!---
@@ -263,7 +263,7 @@ For instance, rather than mocking a Notifier, you could mock a "repository"
 that the Notifier uses to fetch data from.
 -->
 相反，你或许应该在 Notifier 的逻辑中引入一层抽象，然后去模拟这层抽象。
-例如，与其模拟 Notifier，不如模拟 Notifier 用来获取数据的「仓库（repository）」。
+例如，与其模拟 Notifier，不如模拟 Notifier 用来获取数据的“仓库（repository）”。
 
 <!---
 If you insist on mocking a Notifier, there is a special consideration
@@ -271,7 +271,7 @@ to create such a mock: Your mock must subclass the original Notifier
 base class: You cannot "implement" Notifier, as this would break the interface.
 -->
 如果你坚持要模拟 Notifier，创建这种 mock 时有一点需要特别注意：
-你的 mock 必须继承原始 Notifier 的基类。不能「implement」Notifier，因为这会破坏其接口。
+你的 mock 必须继承原始 Notifier 的基类。不能“implement”Notifier，因为这会破坏其接口。
 
 <!---
 As such, when mocking a Notifier, instead of writing the following mockito code:

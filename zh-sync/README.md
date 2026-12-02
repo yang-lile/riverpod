@@ -6,7 +6,7 @@
 | 文件 | 作用 |
 | --- | --- |
 | `STYLE.md` | 翻译规范：双语注释格式、import 路径、锚点、术语表 |
-| `TERMINOLOGY.md` | 术语对照与译名理由（结合函数式编程语境） |
+| `../website/i18n/zh-Hans/TERMINOLOGY.md` | 术语对照与译名理由（结合函数式编程语境），面向读者，随翻译提交上游；译文中术语首次出现处的上标“注”链接到它 |
 | `zh_sync.py` | 比对英文与中文、记录同步点、生成变更报告（只依赖 Python 3 标准库） |
 | `state.json` | 每篇译文最后同步到的英文 commit；界面文案的专有名词白名单 |
 | `STATUS.md` | 自动生成的全部文档翻译状态 |
@@ -19,7 +19,7 @@
 作者 Remi Rousselet 是法国人，但上游文档一直是**先写英文**，其他语言都是社区翻译：
 `website/docusaurus.config.js` 的 `defaultLocale` 是 `en`；`website/docs/`（英文）有近 500 次提交，
 而 `i18n/fr` 不到 80 次，3.0 新增的 concepts2 / how_to 等文档法语一篇都没有；
-`website/meta_generator.js` 也是用各语言 frontmatter 的 `version` 与英文比较来显示「译文可能过时」横幅。
+`website/meta_generator.js` 也是用各语言 frontmatter 的 `version` 与英文比较来显示“译文可能过时”横幅。
 所以英文是唯一可信的源语言。
 
 ## 英文如何对应到中文
@@ -31,7 +31,7 @@
    - 注释里有、英文里没有的行 → 这段中文已过时，需要按新英文改写。
 3. **结构对应**：代码块、import、组件标签、提示块、链接定义、标题锚点都必须与英文一致，脚本会逐项检查。
 4. **版本对应**：`state.json` 记录每篇译文同步到的英文 commit，`zh_sync.py diff <id>` 可以直接看到此后英文的完整 git diff；
-   `mark` 时同时把 frontmatter 的 `version` 改成和英文一致，上游网站的「过时译文」横幅就会消失。
+   `mark` 时同时把 frontmatter 的 `version` 改成和英文一致，上游网站的“过时译文”横幅就会消失。
 
 ## 日常流程
 
@@ -42,7 +42,7 @@
 zh-sync.yml → sync_upstream.sh
    │  合并上游到 zh-sync/upstream 分支，补齐新增的界面文案 key，刷新 STATUS.md
    ▼
-PR「chore(zh-sync): 同步上游 xxxx」→ 列出改动的英文文档、需要处理的中文段落、英文 diff
+PR“chore(zh-sync): 同步上游 xxxx”→ 列出改动的英文文档、需要处理的中文段落、英文 diff
    │  有空时：用 Create a merge commit 合并（不要 squash）
    ▼
 本地翻译：show → 修改译文 → mark → 提交推送 master
@@ -60,8 +60,9 @@ python3 zh-sync/zh_sync.py status            # 哪些文档需要处理（--all 
 python3 zh-sync/zh_sync.py show concepts2/refs   # 具体哪几行英文要翻译、哪几段中文过时、结构问题
 python3 zh-sync/zh_sync.py diff concepts2/refs   # 自上次同步以来英文的 git diff
 # ……按 STYLE.md 修改译文，直到 show 不再报问题……
-python3 zh-sync/zh_sync.py mark concepts2/refs   # 记录同步点 + 同步 version
+python3 zh-sync/zh_sync.py mark concepts2/refs   # 记录同步点 + 同步 version + 刷新术语角标
 python3 zh-sync/zh_sync.py status --markdown zh-sync/STATUS.md
+python3 zh-sync/zh_sync.py terms             # 只刷新术语角标（每篇首次出现处的上标“注”）
 python3 zh-sync/zh_sync.py ui                # 界面文案（侧边栏、首页、页脚 JSON）是否有未翻译
 ```
 

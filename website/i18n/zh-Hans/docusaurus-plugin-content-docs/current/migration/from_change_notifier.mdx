@@ -85,7 +85,7 @@ Let's see how to migrate the above snippet, one step at a time, towards the newe
 First, we should declare the new provider / notifier: this requires some thought process which
 depends on your unique business logic.
 -->
-首先，我们应该声明新的提供者程序/通知者程序：这需要一些思维过程，这取决于您独特的业务逻辑。
+首先，我们应该声明新的提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>/通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>：这需要一些思维过程，这取决于您独特的业务逻辑。
 
 <!---
 Let's summarize the above requirements:
@@ -96,7 +96,7 @@ Let's summarize the above requirements:
 我们总结一下上面的要求：
 - 状态用 `List<Todo>` 表示，通过网络调用获得，不带参数
 - 状态还应该公开有关其 `loading`、`error` 和 `data` 状态的信息
-- 状态可以通过一些公开的方法进行突变，因此一个函数是不够的
+- 状态可以通过一些公开的方法进行突变<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>，因此一个函数是不够的
 
 :::tip
 

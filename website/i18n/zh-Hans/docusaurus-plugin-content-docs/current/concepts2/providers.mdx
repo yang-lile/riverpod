@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 <!---
 Providers are the central feature of Riverpod. If you use Riverpod, you use it for its providers.
 -->
-提供者程序（provider）是 Riverpod 的核心功能。使用 Riverpod，就是在使用它的提供者程序。
+提供者程序（provider）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>是 Riverpod 的核心功能。使用 Riverpod，就是在使用它的提供者程序。
 
 <!---
 ## What is a provider?
@@ -27,7 +27,7 @@ Providers are essentially "memoized functions", with sugar on top.
 What this means is, providers are functions which will return a cached value
 when called with the same parameters.
 -->
-提供者程序本质上是加了些语法糖的「记忆化函数（memoized function）」。  
+提供者程序本质上是加了些语法糖的“记忆化函数（memoized function）”。  
 也就是说，用相同的参数调用时，提供者程序会返回缓存的值。
 
 <!---
@@ -112,7 +112,7 @@ them more powerful:
   特别是 [Ref.watch](https://pub.dev/documentation/riverpod/latest/riverpod/Ref/watch.html)，
   它可以把多个缓存组合在一起，并自动使需要更新的部分失效。
 - **<Link documentID="concepts2/auto_dispose" />** <br/>
-  提供者程序可以在不再被需要时自动释放资源。
+  提供者程序可以在不再被需要时自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>资源。
 - **数据绑定**  
   有了提供者程序，就不再需要 [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)
   或 [StreamBuilder](https://api.flutter.dev/flutter/widgets/StreamBuilder-class.html)。
@@ -166,9 +166,9 @@ providers make them externally modifiable.
 This is similar to a private setter ("unmodifiable" providers)
 -->
 **不可修改与可修改**：  
-默认情况下，widget 无法修改提供者程序。提供者程序的「Notifier」变体
+默认情况下，widget 无法修改提供者程序。提供者程序的“Notifier”变体
 则让它们可以从外部修改。  
-这类似于私有的 setter（「不可修改」的提供者程序）
+这类似于私有的 setter（“不可修改”的提供者程序）
 ```dart
 // _state is internally modifiable
 // but cannot be modified externally
@@ -179,7 +179,7 @@ int get state => _state;
 <!---
 VS a public setter ("modifiable" providers)
 -->
-与公开的 setter（「可修改」的提供者程序）之间的区别
+与公开的 setter（“可修改”的提供者程序）之间的区别
 ```dart
 // Anything can modify "state"
 var state = 0;
@@ -196,8 +196,8 @@ You can also view **unmodifiable** vs **modifiable** as respectively `StatelessW
 This is not entirely accurate, as providers are not widgets and both kinds store "state".
 But the principle is similar: "One object, immutable" vs "Two objects, mutable".
 -->
-这个类比并不完全准确，因为提供者程序不是 widget，而且两种提供者程序都会保存「状态」。
-但原理是相似的：「一个对象，不可变」与「两个对象，可变」。
+这个类比并不完全准确，因为提供者程序不是 widget，而且两种提供者程序都会保存“状态”。
+但原理是相似的：“一个对象，不可变”与“两个对象，可变”。
 :::
 
 
@@ -210,14 +210,14 @@ But the principle is similar: "One object, immutable" vs "Two objects, mutable".
 Providers should be created as "top-level" declarations.  
 This means that they should be declared outside of any class or function.
 -->
-提供者程序应当以「顶层（top-level）」声明的方式创建。  
+提供者程序应当以“顶层（top-level）”声明的方式创建。  
 也就是说，它们应该声明在任何类或函数之外。
 
 <!---
 The syntax for creating a provider depends on whether it is "modifiable" or "unmodifiable",
 as per the table above.
 -->
-创建提供者程序的语法取决于它是「可修改」还是「不可修改」的，参见上表。
+创建提供者程序的语法取决于它是“可修改”还是“不可修改”的，参见上表。
 
 <Tabs>
 <TabItem value="Unmodifiable" label="Unmodifiable (functional)">
@@ -238,10 +238,10 @@ as per the table above.
         description: <>
 
 我们将通过这个变量与提供者程序交互。  
-这个变量必须是 final 的，并且是「顶层」（全局）变量。
+这个变量必须是 final 的，并且是“顶层”（全局）变量。
 
 :::note
-不要被提供者程序的「全局」特性吓到。
+不要被提供者程序的“全局”特性吓到。
 提供者程序是完全不可变的。声明一个提供者程序和声明一个函数没有区别，
 而且提供者程序既可测试，又易于维护。
 :::
@@ -261,8 +261,8 @@ as per the table above.
 `FutureProvider` 是你最常用的一种。
 
 :::tip
-不要去想「我应该选哪种提供者程序」，
-而要想「我想返回什么」。提供者程序的类型自然就确定了。
+不要去想“我应该选哪种提供者程序”，
+而要想“我想返回什么”。提供者程序的类型自然就确定了。
 :::
 
 </>
@@ -273,7 +273,7 @@ as per the table above.
       label: "修饰符（可选）",
       description: <>
 
-在提供者程序类型之后，你经常会看到一个「修饰符（modifier）」。  
+在提供者程序类型之后，你经常会看到一个“修饰符（modifier）”。  
 修饰符是可选的，用于以类型安全的方式调整提供者程序的行为。
 
 目前有两种修饰符：
@@ -331,7 +331,7 @@ as per the table above.
 这个注解可以放在全局函数或类上。通过这个注解，
 可以对提供者程序进行配置。
 
-例如，我们可以通过 `@Riverpod(keepAlive: true)` 禁用「自动释放」（后面会介绍）。
+例如，我们可以通过 `@Riverpod(keepAlive: true)` 禁用“自动释放”（后面会介绍）。
 
 </>
     },
@@ -395,10 +395,10 @@ class MyNotifier extends SomeNotifier<Result> {
        description: <>
 
 我们将通过这个变量与提供者程序交互。  
-这个变量必须是 final 的，并且是「顶层」（全局）变量。
+这个变量必须是 final 的，并且是“顶层”（全局）变量。
 
 :::note
-不要被提供者程序的「全局」特性吓到。
+不要被提供者程序的“全局”特性吓到。
 提供者程序是完全不可变的。声明一个提供者程序和声明一个函数没有区别，
 而且提供者程序既可测试，又易于维护。
 :::
@@ -418,7 +418,7 @@ class MyNotifier extends SomeNotifier<Result> {
 [AsyncNotifierProvider] 是你最常用的一种。
 
 :::tip
-和函数式提供者程序一样，不要去想「我应该选哪种提供者程序」。
+和函数式提供者程序一样，不要去想“我应该选哪种提供者程序”。
 想创建什么样的状态就创建什么样的状态，提供者程序的类型自然就确定了。
 :::
 
@@ -430,7 +430,7 @@ class MyNotifier extends SomeNotifier<Result> {
       label: "修饰符（可选）",
       description: <>
 
-在提供者程序类型之后，你经常会看到一个「修饰符（modifier）」。  
+在提供者程序类型之后，你经常会看到一个“修饰符（modifier）”。  
 修饰符是可选的，用于以类型安全的方式调整提供者程序的行为。
 
 目前有两种修饰符：
@@ -448,8 +448,8 @@ class MyNotifier extends SomeNotifier<Result> {
       label: "Notifier 的构造函数",
       description: <>
 
-通知者程序类的提供者程序（notifier provider）的参数是一个函数，它负责实例化「通知者程序（notifier）」。  
-通常应该是一个「构造函数拆分（constructor tear-off）」。
+通知者程序类的提供者程序（notifier provider）的参数是一个函数，它负责实例化“通知者程序（notifier）”。  
+通常应该是一个“构造函数拆分（constructor tear-off）”。
 
 </>
     },
@@ -542,7 +542,7 @@ class MyNotifier extends _$MyNotifier {
 这个注解可以放在全局函数或类上。  
 通过这个注解，可以对提供者程序进行配置。
 
-例如，我们可以通过 `@Riverpod(keepAlive: true)` 禁用「自动释放」（后面会介绍）。
+例如，我们可以通过 `@Riverpod(keepAlive: true)` 禁用“自动释放”（后面会介绍）。
 
 </>
     },
@@ -552,7 +552,7 @@ class MyNotifier extends _$MyNotifier {
       label: "Notifier",
        description: <>
 
-当 `@riverpod` 注解放在类上时，这个类就称为「通知者程序（Notifier）」。  
+当 `@riverpod` 注解放在类上时，这个类就称为“通知者程序（Notifier）”。  
 这个类必须继承 `_$NotifierName`，其中 `NotifierName` 是类名。
 
 通知者程序负责对外提供修改提供者程序状态的方法。  
@@ -610,7 +610,7 @@ As opposed to when using `package:provider`, Riverpod allows creating multiple
 providers exposing a state of the same "type":
 -->
 你可以不受限制地声明任意多个提供者程序。
-与使用 `package:provider` 时不同，Riverpod 允许创建多个暴露相同「类型」状态的提供者程序：
+与使用 `package:provider` 时不同，Riverpod 允许创建多个暴露相同“类型”状态的提供者程序：
 
 <AutoSnippet language="dart" {...declaringManyProviders}></AutoSnippet>
 

@@ -57,7 +57,7 @@ Furthermore, the new `(Async)Notifier`s:
 - 在其类中公开 `Ref` 对象
 - 在代码生成和非代码生成方法之间提供类似的语法
 - 在同步和异步版本之间提供类似的语法
-- 将逻辑从提供者程序中移开，并将其集中到通知者程序本身中
+- 将逻辑从提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>中移开，并将其集中到通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>本身中
 
 <!---
 Let's see how to define a `Notifier`, how it compares with `StateNotifier` and how to migrate
@@ -151,7 +151,7 @@ See also <Link documentID="concepts2/providers" />.
 `AsyncNotifier` 附带了一组 `StateNotifier` 没有的实用程序和 getter，例如
 [`future`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/future.html)
 和 [`update`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/update.html)。
-这让我们在处理异步突变和副作用时可以写出简单得多的逻辑。
+这让我们在处理异步突变<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>和副作用时可以写出简单得多的逻辑。
 另请参阅 <Link documentID="concepts2/providers" />。
 :::tip
 
@@ -201,7 +201,7 @@ Let's go further down and highlight more differences and similarities.
 <!---
 Another important difference is how families and auto dispose is handled with the new APIs.
 -->
-另一个重要的区别在于新 API 处理 family 和自动释放的方式。
+另一个重要的区别在于新 API 处理 family 和自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>的方式。
 
 <!---
 Modifications are explicitly stated inside the class; any parameters are directly injected in the
@@ -221,7 +221,7 @@ Take the following example, in which a `StateNotifierProvider.family` is being d
 `BugsEncounteredNotifier` feels... heavy / hard to read.  
 Let's take a look at its migrated `AsyncNotifier` counterpart:
 -->
-`BugsEncounteredNotifier` 感觉...沉重/难以阅读。  
+`BugsEncounteredNotifier` 感觉……沉重/难以阅读。  
 让我们看一下它的迁移后的 `AsyncNotifier` 对应部分：
 
 <AutoSnippet language="dart" {...familyAndDispose}></AutoSnippet>
@@ -269,7 +269,7 @@ different places to understand this Notifier behavior!
 然后重新实例化其实例，然后重新初始化其内部状态。  
 此外，与其他提供者程序不同的是，`dispose` 回调将在类中单独定义。  
 最后，仍然可以在其 _provider_ 中编写 `ref.onDispose`，
-再次显示此 API 的逻辑是多么稀疏；潜在地，开发人员可能必须研究八 (8!)
+再次显示此 API 的逻辑是多么稀疏；潜在地，开发人员可能必须研究八（8！）
 个不同的地方才能理解此通知者程序行为！
 
 <!---

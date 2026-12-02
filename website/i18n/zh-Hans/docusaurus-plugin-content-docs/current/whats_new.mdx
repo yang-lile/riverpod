@@ -51,7 +51,7 @@ Some of the key highlights include:
   - [`WidgetTester.container`](#widgettestercontainer) - A helper method to obtain the `ProviderContainer` inside widget tests
 - [Statically safe scoping](#statically-safe-scoping-code-generation-only) - New lint rules are added to detect when an override is missing
 -->
-- [离线持久化（实验性）](#offline-persistence-experimental)：提供者程序现在可以选择将状态持久化到数据库
+- [离线持久化（实验性）](#offline-persistence-experimental)：提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>现在可以选择将状态持久化到数据库
 - [突变（实验性）](#mutations-experimental)：一种让界面能够响应副作用的新机制
 - [自动重试](#automatic-retry)：提供者程序失败时会以指数退避的方式自动刷新
 - [`Ref.mounted`](#refmounted)：类似于 `BuildContext.mounted`，只不过是给 `Ref` 用的
@@ -60,8 +60,8 @@ Some of the key highlights include:
 - [公共 API 的统一](#unification-of-the-public-apis)：行为得到统一，重复的接口被合并
 - [提供者程序生命周期的变化](#provider-life-cycle-changes)：对提供者程序的行为做了些微调，以更好地适应现代代码
 - [新的测试工具](#new-testing-utilities)：
-  - [`ProviderContainer.test`](#providercontainertest)：创建一个容器，并在测试结束后自动释放它的测试工具
-  - [`NotifierProvider.overrideWithBuild`](#notifierprovideroverridewithbuild)：只模拟 `Notifier.build`，而无需模拟整个通知者程序
+  - [`ProviderContainer.test`](#providercontainertest)：创建一个容器，并在测试结束后自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>它的测试工具
+  - [`NotifierProvider.overrideWithBuild`](#notifierprovideroverridewithbuild)：只模拟 `Notifier.build`，而无需模拟整个通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>
   - [`Future/StreamProvider.overrideWithValue`](#futurestreamprovideroverridewithvalue)：旧的工具方法回来了
   - [`WidgetTester.container`](#widgettestercontainer)：在 widget 测试中获取 `ProviderContainer` 的辅助方法
 - [静态安全的作用域](#statically-safe-scoping-code-generation-only)：新增 lint 规则，用于检测遗漏的覆盖
@@ -89,7 +89,7 @@ and regardless of if you use code generation or not.
 -->
 离线持久化是一项新功能，它可以把提供者程序缓存在设备本地。
 这样，当应用关闭后再次打开时，提供者程序就可以从缓存中恢复。  
-离线持久化需要主动启用（opt-in），所有「Notifier」类提供者程序都支持它，
+离线持久化需要主动启用（opt-in），所有“Notifier”类提供者程序都支持它，
 无论你是否使用代码生成。
 
 <!---
@@ -271,11 +271,11 @@ This feature solves two problems:
 - It solves an issue where `onPressed` callbacks combined with [Ref.read] and <Link documentID="concepts2/auto_dispose" />
   could cause providers to be disposed while a side-effect is still in progress.
 -->
-Riverpod 3.0 引入了一项名为「突变（mutation）」的新功能。  
+Riverpod 3.0 引入了一项名为“突变（mutation）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>”的新功能。  
 它解决了两个问题：
-- 让 UI 能够对「副作用」（例如表单提交、按钮点击等）做出响应，
+- 让 UI 能够对“副作用”（例如表单提交、按钮点击等）做出响应，
   从而显示加载中/成功/失败的提示。
-  比如「表单提交成功后弹出一条 toast」。
+  比如“表单提交成功后弹出一条 toast”。
 - 解决了 `onPressed` 回调与 [Ref.read] 以及 <Link documentID="concepts2/auto_dispose" /> 结合使用时，
   提供者程序可能在副作用仍在进行时就被释放的问题。
 
@@ -644,7 +644,7 @@ In 2.0, all providers, Refs and Notifiers were duplicated for the sake of auto-d
 This was done for the sake of having a compilation error in some edge-cases, but came
 at the cost of a worse API.
 -->
-不，「自动释放」功能并没有被移除，这里说的只是接口。
+不，“自动释放”功能并没有被移除，这里说的只是接口。
 在 2.0 中，为了支持自动释放，所有的提供者程序、Ref 和 Notifier 都有两份
 （`Ref` 与 `AutoDisposeRef`、`Notifier` 与 `AutoDisposeNotifier` 等）。
 这样做是为了在某些边缘情况下产生编译错误，但代价是 API 变得更难用。
@@ -672,7 +672,7 @@ final provider = NotifierProvider.autoDispose<MyNotifier, int>(
 <!---
 ### "FamilyNotifier" and "Notifier" are fused
 -->
-### 「FamilyNotifier」与「Notifier」合并 {#familynotifier-and-notifier-are-fused}
+### “FamilyNotifier”与“Notifier”合并 {#familynotifier-and-notifier-are-fused}
 
 <!---
 Similarly to the previous point, the `FamilyNotifier` and `Notifier` interfaces
@@ -1115,8 +1115,8 @@ calling `ref.read` does not "listen" to the provider. And since the provider is 
 to, it is paused.
 -->
 在 2.0 中，如果对这个提供者程序调用一次 `ref.read`，
-它的状态会被保留，但会打印出 'paused'。这是因为
-调用 `ref.read` 并不会「监听」该提供者程序，而既然没有被「监听」，它就会被暂停。
+它的状态会被保留，但会打印出“paused”。这是因为
+调用 `ref.read` 并不会“监听”该提供者程序，而既然没有被“监听”，它就会被暂停。
 
 <!---
 This is useful to pause providers that are currently not used! 
@@ -1179,7 +1179,7 @@ As such, clicking on the button will not print 'paused' anymore.
 `anotherProvider` 就会开始监听 `exampleProvider`。但 `anotherProvider`
 之后不再被使用，因而会被暂停。然而 `exampleProvider` 却不会被暂停，
 因为它认为自己仍在被使用。  
-因此，点击按钮后不会再打印 'paused'。
+因此，点击按钮后不会再打印“paused”。
 
 <!---
 In 3.0, this is fixed. If a provider is only used by paused providers, it is paused too.
@@ -1195,14 +1195,14 @@ In 3.0, this is fixed. If a provider is only used by paused providers, it is pau
 In 2.0, there was a known inconvenience when using asynchronous providers
 combined with 'auto-dispose'.
 -->
-在 2.0 中，异步提供者程序与「自动释放」结合使用时，存在一个已知的不便之处。
+在 2.0 中，异步提供者程序与“自动释放”结合使用时，存在一个已知的不便之处。
 
 <!---
 Specifically, when an asynchronous provider watches an auto-dispose provider
 after an `await`, the "auto dispose" could be triggered unexpectedly.
 -->
 具体来说，当异步提供者程序在 `await` 之后观察一个自动释放的提供者程序时，
-可能会意外触发「自动释放」。
+可能会意外触发“自动释放”。
 
 <!---
 Consider:  
@@ -1358,7 +1358,7 @@ resumed
 For the sake of differentiating between "a provider failed" from "a provider is depending on a failed provider",
 Riverpod 3.0 now wraps exceptions in a `ProviderException` that contains the original.
 -->
-为了区分「提供者程序本身失败」和「提供者程序依赖了一个失败的提供者程序」，
+为了区分“提供者程序本身失败”和“提供者程序依赖了一个失败的提供者程序”，
 Riverpod 3.0 现在会把异常包装在一个包含原始异常的 `ProviderException` 中。
 
 <!---
@@ -1493,7 +1493,7 @@ were removed "temporarily" from Riverpod.
 They are finally back!
 -->
 前一段时间，`FutureProvider.overrideWithValue` 和 `StreamProvider.overrideWithValue`
-被「暂时」从 Riverpod 中移除了。  
+被“暂时”从 Riverpod 中移除了。  
 现在它们终于回来了！
 
 <AutoSnippet
@@ -1741,7 +1741,7 @@ If neither of the following options are used, the provider will throw an error a
   This enables your providers to define the current progress for a
   request:
 -->
-* 它现在是「sealed」类，因此可以进行穷尽的模式匹配：
+* 它现在是“sealed”类，因此可以进行穷尽的模式匹配：
   ```dart
   AsyncValue<int> value = ref.watch(myProvider);
   switch (value) {
@@ -1802,7 +1802,7 @@ If neither of the following options are used, the provider will throw an error a
 <!---
 It is now possible to "unsubscribe" to the various life-cycles listeners:
 -->
-现在可以「取消订阅」各种生命周期监听器了：
+现在可以“取消订阅”各种生命周期监听器了：
 
 <AutoSnippet
   language="dart"
@@ -1884,7 +1884,7 @@ This flag is an advanced feature to help with some niche use-cases
 regarding combining multiple "sources of truth" in a single provider.
 -->
 这个标志是一项高级功能，用于帮助处理一些小众场景，
-比如在单个提供者程序中组合多个「数据源（source of truth）」。
+比如在单个提供者程序中组合多个“数据源（source of truth）”。
 
 [ProviderContainer]: https://pub.dev/documentation/flutter_riverpod/latest/flutter_riverpod/ProviderContainer-class.html
 [ProviderScope]: https://pub.dev/documentation/flutter_riverpod/latest/flutter_riverpod/ProviderScope-class.html

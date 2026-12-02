@@ -23,7 +23,7 @@ Although [flutter_hooks] is a completely separate package and does not have anyt
 to do with Riverpod (at least directly), it is common to pair Riverpod
 and [flutter_hooks] together.
 -->
-「Hooks」是来自一个独立于 Riverpod 的单独包 [flutter_hooks] 的常用工具。  
+“Hooks”是来自一个独立于 Riverpod 的单独包 [flutter_hooks] 的常用工具。  
 虽然 [flutter_hooks] 是一个完全独立的包，与 Riverpod 没有任何（至少是直接的）关系，
 但人们经常把 Riverpod 和 [flutter_hooks] 搭配在一起使用。
 
@@ -89,10 +89,10 @@ They can also serve as a replacement to the "builder" pattern, replacing widgets
 such as [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)/[TweenAnimatedBuilder](https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder-class.html)
 by an alternative that does not involve "nesting" – drastically improving readability.
 -->
-如果说 Riverpod 的提供者程序用于「全局」应用状态，那么 hooks 就用于 widget 的局部状态。
+如果说 Riverpod 的提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>用于“全局”应用状态，那么 hooks 就用于 widget 的局部状态。
 Hooks 通常用来处理有状态的 UI 对象，例如 [TextEditingController](https://api.flutter.dev/flutter/widgets/TextEditingController-class.html)、
 [AnimationController](https://api.flutter.dev/flutter/animation/AnimationController-class.html)。  
-它们也可以替代「builder」模式，用一种不需要「嵌套」的写法取代
+它们也可以替代“builder”模式，用一种不需要“嵌套”的写法取代
 [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)/[TweenAnimatedBuilder](https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder-class.html)
 等 widget，从而大幅提升可读性。
 
@@ -218,7 +218,7 @@ There are a few interesting things to note in this code:
   widget rebuilds, and the controller is correctly released when the widget is unmounted.
 -->
 - 没有内存泄漏。widget 重建时，这段代码不会重新创建新的 `AnimationController`，
-  并且在 widget 卸载时，控制器会被正确释放。
+  并且在 widget 卸载时，控制器会被正确释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>。
 
 <!---
 - It is possible to use hooks as many time as we want within the same widget.
@@ -447,7 +447,7 @@ Alternatively, you can use the "builders" provided by both packages.
 For example, we could stick to using `StatelessWidget`, and use both
 `HookBuilder` and `Consumer`.
 -->
-或者，你也可以使用两个包各自提供的「builder」。  
+或者，你也可以使用两个包各自提供的“builder”。  
 例如，我们可以继续使用 `StatelessWidget`，同时使用 `HookBuilder` 和 `Consumer`。
 
 <CodeSnippet snippet={hookAndConsumer}></CodeSnippet>

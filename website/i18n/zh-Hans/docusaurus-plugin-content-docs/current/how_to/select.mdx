@@ -42,7 +42,7 @@ For instance, watching a `User` and only using its "name" will still cause
 the consumer to rebuild if the "age" changes.
 -->
 你可能已经注意到，默认情况下，只要对象的*任何*属性发生变化，
-使用 `ref.watch` 都会导致消费者/提供者程序重建。  
+使用 `ref.watch` 都会导致消费者/提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>重建。  
 例如，观察一个 `User` 却只用到了它的 name，那么当 age 变化时，消费者仍然会重建。
 
 <!---
@@ -81,7 +81,7 @@ The selected properties are expected to be immutable.
 Returning a `List` and then mutating that list will not trigger a rebuild.
 -->
 所选择的属性应当是不可变的。
-返回一个 `List` 然后突变这个列表，并不会触发重建。
+返回一个 `List` 然后突变<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>这个列表，并不会触发重建。
 :::
 
 :::caution
@@ -93,7 +93,7 @@ It may not be worth using it if those "other properties"
 rarely change.
 -->
 使用 `select` 会让单次读取操作稍微变慢，也会让代码略微复杂一些。
-如果那些「其他属性」很少变化，可能就不值得使用它。
+如果那些“其他属性”很少变化，可能就不值得使用它。
 :::
 
 <!---

@@ -15,7 +15,7 @@ In Riverpod, <Link documentID="concepts2/providers"/> are automatically retried 
 A retry is attempted when an exception is thrown during the provider's computation.
 The retry logic can be customized either on a per-provider basis or globally for all providers.
 -->
-当提供者程序在计算过程中抛出异常时，就会尝试重试。
+当提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>在计算过程中抛出异常时，就会尝试重试。
 重试逻辑既可以针对单个提供者程序自定义，也可以对所有提供者程序全局配置。
 
 <!---
@@ -139,7 +139,7 @@ runApp(
 The default retry logic is designed to be a more more clever than a naive "if fail, retry".
 In particular, it will not retry [Error]s and [ProviderException]s.
 -->
-默认的重试逻辑比简单粗暴的「失败就重试」要聪明一些。
+默认的重试逻辑比简单粗暴的“失败就重试”要聪明一些。
 特别是，它不会对 [Error] 和 [ProviderException] 进行重试。
 
 <!---

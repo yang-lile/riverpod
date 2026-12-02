@@ -24,7 +24,7 @@ In this tutorial, we will build a random joke generator app using Riverpod:
 -->
 ## 要点 {#key-points}
 - 学习如何安装 Riverpod
-- 创建你的第一个提供者程序来发起网络请求
+- 创建你的第一个提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>来发起网络请求
 - 使用 [Consumer] 显示数据
 - 处理 [AsyncValue] 以显示加载和错误状态
 
@@ -366,7 +366,7 @@ Now that we have a function to query the API, we can create a "provider" respons
 caching the result of that API.  
 See <Link documentID="concepts2/providers" /> for more information about them.
 -->
-有了查询 API 的函数之后，我们就可以创建一个「提供者程序」，负责缓存这个 API 的结果。  
+有了查询 API 的函数之后，我们就可以创建一个“提供者程序”，负责缓存这个 API 的结果。  
 关于提供者程序的更多信息，请参见 <Link documentID="concepts2/providers" />。
 
 <!---
@@ -447,7 +447,7 @@ If you have installed [riverpod_lint] in the earlier step, you can use one of th
 <!---
 ![Wrap in Consumer refactor in action](/img/tutorials/first_app/wrap_in_consumer.gif)
 -->
-![「Wrap in Consumer」重构操作演示](/img/tutorials/first_app/wrap_in_consumer.gif)
+![“Wrap in Consumer”重构操作演示](/img/tutorials/first_app/wrap_in_consumer.gif)
 
 <!---
 The updated `home.dart` code should look like this:
@@ -632,7 +632,7 @@ At this stage, our application is connected to internet and a random joke is dis
 <!---
 ### Connecting the "Get another joke" button
 -->
-### 接通「Get another joke」按钮 {#connecting-the-get-another-joke-button}
+### 接通“Get another joke”按钮 {#connecting-the-get-another-joke-button}
 
 <!---
 Currently, we display a random joke when the app is launched, but clicking on the
@@ -680,7 +680,7 @@ fetch a new joke from the API and update the UI accordingly.
 <!---
 You may have noticed that when clicking on the "Get another joke" button, the app does not show any loading indicator.
 -->
-你可能已经注意到，点击「Get another joke」按钮时，应用并没有显示任何加载指示器。
+你可能已经注意到，点击“Get another joke”按钮时，应用并没有显示任何加载指示器。
 
 <!---
 This is because when we call [Ref.invalidate], the existing cache is not destroyed.

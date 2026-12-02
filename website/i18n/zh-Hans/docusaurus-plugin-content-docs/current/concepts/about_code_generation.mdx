@@ -73,7 +73,7 @@ Dart team is working on a potential solution to this problem.
 In the context of Riverpod, code generation is about slightly changing the syntax
 for defining a "provider". For example, instead of:
 -->
-在 Riverpod 的上下文中，代码生成是稍微改变定义 "provider" 的语法。例如，代替：
+在 Riverpod 的上下文中，代码生成是稍微改变定义“provider”的语法。例如，代替：
 
 <CodeBlock language="dart">{trimSnippet(rawFetchUser)}</CodeBlock>
 
@@ -120,7 +120,7 @@ When the Dart team was working on a feature called "macros", using code generati
 was the recommended way to use Riverpod. Unfortunately, those have been cancelled.
 -->
 答案是：**只有当你已经在其他地方使用代码生成时才用**（例如 Freezed、json_serializable 等）。  
-在 Dart 团队开发名为「宏（macros）」的功能期间，代码生成曾是使用 Riverpod 的推荐方式。
+在 Dart 团队开发名为“宏（macros）”的功能期间，代码生成曾是使用 Riverpod 的推荐方式。
 遗憾的是，该功能已被取消。
 
 <!---
@@ -174,8 +174,8 @@ This includes but is not limited to:
 - Better debugging, through the generation of extra metadata that the debugger then picks up.
 -->
 - 更好的语法，更具可读性和灵活性，学习曲线也更平缓。
-  - 无需操心提供者程序的类型。只管编写逻辑，Riverpod 会为你挑选最合适的提供者程序。
-  - 语法看起来不再像是在定义「肮脏的全局变量」，而是在定义一个自定义的函数或类。
+  - 无需操心提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>的类型。只管编写逻辑，Riverpod 会为你挑选最合适的提供者程序。
+  - 语法看起来不再像是在定义“肮脏的全局变量”，而是在定义一个自定义的函数或类。
   - 向提供者程序传递参数不再受限。你不必局限于使用 <Link documentID="concepts2/family"/>
     并只传递一个位置参数，而是可以传递任意参数，包括命名参数、可选参数，甚至带默认值的参数。
 - 对 Riverpod 中编写的代码进行**有状态热重载**。

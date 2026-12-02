@@ -14,7 +14,7 @@ All providers are initialized lazily by default. This means that the provider is
 initialized when it is first used. This is useful for providers that are only
 used in certain parts of the application.
 -->
-默认情况下，所有提供者程序都是惰性初始化的。也就是说，提供者程序只会在第一次被使用时才初始化。
+默认情况下，所有提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>都是惰性初始化的。也就是说，提供者程序只会在第一次被使用时才初始化。
 这对于只在应用的某些部分使用的提供者程序很有用。
 
 <!---
@@ -28,7 +28,7 @@ read the providers you want to eagerly initialize at the root of your applicatio
 <!---
 The recommended approach is to simply "watch" a provider in a Consumer placed right under your `ProviderScope`:
 -->
-推荐的做法是在紧挨着 `ProviderScope` 下方放置一个 Consumer，并在其中「观察（watch）」该提供者程序：
+推荐的做法是在紧挨着 `ProviderScope` 下方放置一个 Consumer，并在其中“观察（watch）”该提供者程序：
 
 <AutoSnippet raw={consumerExample} />
 
@@ -38,7 +38,7 @@ The recommended approach is to simply "watch" a provider in a Consumer placed ri
 Consider putting the initialization consumer in your "MyApp" or in a public widget.
 This enables your tests to use the same behavior, by removing logic from your main.
 -->
-可以考虑把负责初始化的消费者放在你的「MyApp」或某个公开的 widget 中。
+可以考虑把负责初始化的消费者放在你的“MyApp”或某个公开的 widget 中。
 这样逻辑就不在 main 里了，你的测试也能复用同样的行为。
 :::
 
@@ -85,7 +85,7 @@ Your `_EagerInitialization` could check if a provider is in a "loading" state,
 and if so, return a `CircularProgressIndicator` instead of the `child`:
 -->
 你可以像平常在 `Consumer` 中那样处理加载/错误状态。
-`_EagerInitialization` 可以检查提供者程序是否处于「加载中」状态，
+`_EagerInitialization` 可以检查提供者程序是否处于“加载中”状态，
 如果是，就返回一个 `CircularProgressIndicator` 而不是 `child`：
 
 <AutoSnippet raw={asyncConsumerExample} />

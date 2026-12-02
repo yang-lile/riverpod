@@ -29,6 +29,12 @@ git rm -r --quiet --cached website/i18n/zh-Hans >/dev/null
 rm -rf website/i18n/zh-Hans
 git checkout "$SRC" -- website/i18n/zh-Hans
 
+# 译者注里指向 fork 的 TERMINOLOGY.md 链接，在上游改成指向上游仓库。
+FORK="$(git remote get-url origin | sed -E 's#(git@github.com:|https://github.com/)##; s#\.git$##')"
+{ grep -rlF "github.com/$FORK/blob/master/website/i18n/zh-Hans/" website/i18n/zh-Hans || true; } | while IFS= read -r f; do
+  perl -pi -e "s#github\.com/\Q$FORK\E/blob/master/website/i18n/zh-Hans/#github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/#g" "$f"
+done
+
 if [ -d website/node_modules ]; then
   (cd website && node meta_generator.js)
 else
@@ -44,7 +50,7 @@ git commit --quiet -m "docs(zh-Hans): update Simplified Chinese translation"
 git --no-pager diff --stat upstream/master HEAD | tail -3
 cat <<MSG
 
-已在本地生成分支 $BRANCH（基于 upstream/master，只包含 zh-Hans 翻译）。
+已在本地生成分支 ${BRANCH}（基于 upstream/master，只包含 zh-Hans 翻译）。
 检查无误后：
   git push origin $BRANCH
   gh pr create -R rrousselGit/riverpod --base master --head yang-lile:$BRANCH

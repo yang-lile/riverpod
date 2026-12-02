@@ -15,7 +15,7 @@ A non-exhaustive list of things you can do with a ref:
 - reset the state of a provider
 -->
 Ref 是与 <Link documentID="concepts2/providers"/> 交互的主要方式。  
-Ref 和 Flutter 中的 `BuildContext` 很像，只不过面向的是提供者程序而不是 widget。
+Ref 和 Flutter 中的 `BuildContext` 很像，只不过面向的是提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>而不是 widget。
 用 ref 可以做的事情包括（但不限于）：
 - 读取/观察提供者程序的状态
 - 检查提供者程序当前是否已加载
@@ -30,7 +30,7 @@ Think "initState" and "dispose", but for providers. This includes methods such a
 - etc.
 -->
 除此之外，[Ref] 还能让提供者程序观察自身状态的生命周期。
-可以把它理解为提供者程序版的「initState」和「dispose」。相关方法包括：
+可以把它理解为提供者程序版的“initState”和“dispose”。相关方法包括：
 - [onDispose]
 - [onCancel]
 
@@ -165,10 +165,10 @@ Riverpod offers two ways to listen to a provider's state:
   It uses a typical "addListener" style of listening. Powerful, but more complex.
 -->
 Riverpod 提供了两种监听提供者程序状态的方式：
-- [Ref.watch]：以「声明式」的方式监听提供者程序。  
+- [Ref.watch]：以“声明式”的方式监听提供者程序。  
   这是最常用的方式，应当作为你的首选。
-- [Ref.listen]：以「手动」的方式监听提供者程序。  
-  它采用典型的「addListener」风格。功能强大，但更复杂。
+- [Ref.listen]：以“手动”的方式监听提供者程序。  
+  它采用典型的“addListener”风格。功能强大，但更复杂。
 
 <!---
 For the following examples, consider a provider that updates every second:
@@ -242,7 +242,7 @@ The most interesting part of [Ref.watch] is that providers can use it too!
 For example, we could create a provider that returns "is tick divisible by 4?":
 -->
 [Ref.watch] 最有意思的地方在于，提供者程序也可以使用它！  
-例如，我们可以创建一个返回「tick 能否被 4 整除？」的提供者程序：
+例如，我们可以创建一个返回“tick 能否被 4 整除？”的提供者程序：
 
 <AutoSnippet
   codegen={`
@@ -290,7 +290,7 @@ when the boolean value changes.
 [Ref.listen] is a more manual way of listening to providers.
 It is similar to the `addListener` method of `ChangeNotifier`, or the `Stream.listen` method.
 -->
-[Ref.listen] 是一种更「手动」的监听提供者程序的方式。
+[Ref.listen] 是一种更“手动”的监听提供者程序的方式。
 它类似于 `ChangeNotifier` 的 `addListener` 方法，或者 `Stream.listen` 方法。
 
 <!---
@@ -410,7 +410,7 @@ final newTick = ref.refresh(tickProvider);
 <!---
 Both codes are strictly equivalent. [Ref.refresh] is syntax sugar for [Ref.invalidate] followed by [Ref.read].
 -->
-这两段代码完全等价。[Ref.refresh] 就是「先 [Ref.invalidate] 再 [Ref.read]」的语法糖。
+这两段代码完全等价。[Ref.refresh] 就是“先 [Ref.invalidate] 再 [Ref.read]”的语法糖。
 :::
 
 
@@ -424,7 +424,7 @@ A last use-case is to interact with a provider's state inside button clicks.
 In this scenario, we do not want to "listen" to the state. For this case, [Ref.read] exists.
 -->
 最后一种用例是在按钮点击时操作提供者程序的状态。
-这种场景下我们并不想「监听」状态，[Ref.read] 正是为此而存在的。
+这种场景下我们并不想“监听”状态，[Ref.read] 正是为此而存在的。
 
 <!---
 You can safely call [Ref.read] button clicks to perform work. The following example
@@ -455,7 +455,7 @@ Do not use [Ref.read] as a mean to "optimize" your code by avoiding [Ref.watch].
 This will make your code more brittle, as changes in your provider's behavior could cause your
 UI to be out of sync with the provider's state.
 -->
-不要为了「优化」代码而用 [Ref.read] 代替 [Ref.watch]。
+不要为了“优化”代码而用 [Ref.read] 代替 [Ref.watch]。
 这会让代码更脆弱：提供者程序的行为一旦变化，
 UI 就可能与提供者程序的状态不同步。
 
@@ -501,7 +501,7 @@ These events are similar to the `initState`, `dispose`, and other life-cycle met
 Life-cycles listeners are registered using an "addListener" style API.
 Listeners are methods with a name that starts with `on`, such as [onDispose] or [onCancel].
 -->
-生命周期监听器通过「addListener」风格的 API 注册。
+生命周期监听器通过“addListener”风格的 API 注册。
 这些方法的名字都以 `on` 开头，例如 [onDispose] 或 [onCancel]。
 
 <AutoSnippet
@@ -535,7 +535,7 @@ Listeners are methods with a name that starts with `on`, such as [onDispose] or 
 You do not need to "unregister" these listeners.  
 Riverpod automatically cleans them up when the provider is reset.
 -->
-你不需要「注销」这些监听器。  
+你不需要“注销”这些监听器。  
 提供者程序被重置时，Riverpod 会自动清理它们。
 
 <!---

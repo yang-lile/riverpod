@@ -6,7 +6,7 @@ import { Link } from "/src/components/Link";
 <!---
 A "Consumer" is a type of widget that bridges the gap between the Widget tree and the Provider tree.
 -->
-「消费者（Consumer）」是一类 widget，它在 widget 树和提供者程序树之间架起了桥梁。
+“消费者（Consumer）”是一类 widget，它在 widget 树和提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>树之间架起了桥梁。
 
 <!---
 The only real difference between a Consumer and typical widgets is that Consumers
@@ -23,7 +23,7 @@ Consumers come in a few different flavors, mostly for personal preference. You w
   It allows widgets to interact with providers without having to subclass something other than `StatelessWidget` or `StatefulWidget`.
 -->
 消费者有几种不同的形式，选择哪种主要看个人喜好。包括：
-- [Consumer]，一个「builder」式的 widget（类似于 [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)）。
+- [Consumer]，一个“builder”式的 widget（类似于 [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)）。
   它让 widget 无需继承 `StatelessWidget` 或 `StatefulWidget` 以外的类，就能与提供者程序交互。
   ```dart
   // We subclass StatelessWidget as usual
@@ -140,8 +140,8 @@ an implementation that "mostly works" with `BuildContext`.
 The problem is that there are lots of subtle edge-cases which could silently break the auto-dispose feature.
 -->
 原因在于，如果只依赖 `BuildContext` 而不是 [Ref]，就无法可靠地实现 Riverpod 的 <Link documentID="concepts2/auto_dispose" />。
-_确实_有一些技巧能基于 `BuildContext` 做出一个「大体可用」的实现，
-但问题在于存在大量微妙的边界情况，可能会悄无声息地破坏自动释放功能。
+_确实_有一些技巧能基于 `BuildContext` 做出一个“大体可用”的实现，
+但问题在于存在大量微妙的边界情况，可能会悄无声息地破坏自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>功能。
 
 <!---
 This would cause memory leaks, but that's not the real issue.  

@@ -22,7 +22,7 @@ This article recaps the differences and the similarities between Provider and Ri
 <!---
 The primary difference between both packages is how "providers" are defined.
 -->
-这两个包之间最主要的区别在于「提供者程序」的定义方式。
+这两个包之间最主要的区别在于“提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>”的定义方式。
 
 <!---
 With [Provider], providers are widgets and as such placed inside the widget tree,
@@ -176,8 +176,8 @@ Notice how:
 Notice too how similar the wording is. Both Provider and Riverpod use the keyword
 "watch" to describe "this widget should rebuild when the value changes".
 -->
-还要注意两者的用词是多么相似。Provider 和 Riverpod 都使用关键字「watch」来表示
-「当值发生变化时，这个 widget 应该重建」。
+还要注意两者的用词是多么相似。Provider 和 Riverpod 都使用关键字“watch”来表示
+“当值发生变化时，这个 widget 应该重建”。
 
 :::info
 
@@ -201,8 +201,8 @@ Inside the `build` method, use "watch". Inside click handlers and other events,
 use "read". When in need of filtering out values and rebuilds, use "select".
 -->
 `context.watch` 与 `context.read` 的使用规则同样适用于 Riverpod：  
-在 `build` 方法中使用「watch」；在点击处理函数和其他事件中使用「read」；
-需要过滤值、减少重建时使用「select」。
+在 `build` 方法中使用“watch”；在点击处理函数和其他事件中使用“read”；
+需要过滤值、减少重建时使用“select”。
 :::
 
 <!---
@@ -345,7 +345,7 @@ From there we have two options. We may combine `UserIdNotifier` to create a new
 "stateless" provider (typically an immutable value that possibly override ==).
 Such as:
 -->
-接下来有两种选择。我们可以组合 `UserIdNotifier`，创建一个新的「无状态」提供者程序
+接下来有两种选择。我们可以组合 `UserIdNotifier`，创建一个新的“无状态”提供者程序
 （通常是一个可能重写了 == 的不可变值）。例如：
 
 ```dart no-analyze
@@ -581,7 +581,7 @@ needs to be shared with another part of the widget tree,
 like you'd need with modals or a with a multi-step form.
 -->
 同样，如果状态需要与 widget 树的其他部分共享（比如模态框或多步骤表单中常见的情况），
-「每个页面拥有自己的状态」的做法很快就会变得难以处理。
+“每个页面拥有自己的状态”的做法很快就会变得难以处理。
 
 <!---
 Riverpod takes a different approach: first, scoping providers is kind-of discouraged; second, 
@@ -611,7 +611,7 @@ ref.onDispose((){
 <!---
 This inherently solves the "destroying state" problem.
 -->
-这从根本上解决了「销毁状态」的问题。
+这从根本上解决了“销毁状态”的问题。
 
 <!---
 Also it is possible to mark a Provider as `.family` (and, at the same time, as `.autoDispose`).  
@@ -629,7 +629,7 @@ In other words, when passing parameters, *a unique state is created per unique p
 This solves the "custom state per page" problem. Actually, there's another advantage: such state is no-longer bound to one specific page.  
 Instead, if a different page tries to access the same state, such page will be able to do so by just reusing the parameters.
 -->
-这解决了「每个页面拥有自己的状态」的问题。实际上还有另一个好处：这种状态不再绑定到某个特定页面。  
+这解决了“每个页面拥有自己的状态”的问题。实际上还有另一个好处：这种状态不再绑定到某个特定页面。  
 如果另一个页面想访问同一个状态，只需复用相同的参数即可。
 
 <!---
