@@ -1,5 +1,6 @@
 ---
 title: 从 `StateNotifier` 迁移
+version: 3
 ---
 
 import buildInit from "/docs/migration/from_state_notifier/build_init";
@@ -18,8 +19,8 @@ import oldLifecyclesOld from "!!raw-loader!/docs/migration/from_state_notifier/o
 import oldLifecyclesFinal from "/docs/migration/from_state_notifier/old_lifecycles_final";
 import obtainNotifierOnTests from "!!raw-loader!/docs/migration/from_state_notifier/obtain_notifier_on_tests.dart";
 
-import { Link } from "@site/src/components/Link";
-import { AutoSnippet } from "@site/src/components/CodeSnippet";
+import { Link } from "/src/components/Link";
+import { AutoSnippet } from "/src/components/CodeSnippet";
 
 <!---
 Along with [Riverpod 2.0](https://pub.dev/packages/flutter_riverpod/changelog#200), new classes
@@ -37,7 +38,7 @@ This page shows how to migrate from the deprecated `StateNotifier` to the new AP
 
 <!---
 The main benefit introduced by `AsyncNotifier` is a better `async` support; indeed,
-`AsyncNotifier` can be thought as a `FutureProvider` which can expose ways to be modified from the UI..
+`AsyncNotifier` can be thought as a `FutureProvider` which can expose ways to be modified from the UI.
 -->
 `AsyncNotifier` 带来的主要好处是更好的 `async` 支持；事实上，
 `AsyncNotifier` 可以被认为是 `FutureProvider` ，并且具备从 UI 修改的公开方法。
@@ -56,7 +57,7 @@ Furthermore, the new `(Async)Notifier`s:
 - 在其类中公开 `Ref` 对象
 - 在代码生成和非代码生成方法之间提供类似的语法
 - 在同步和异步版本之间提供类似的语法
-- 将逻辑从提供者程序中移开，并将其集中到通知者程序本身中
+- 将逻辑从提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>中移开，并将其集中到通知者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>本身中
 
 <!---
 Let's see how to define a `Notifier`, how it compares with `StateNotifier` and how to migrate
@@ -68,14 +69,14 @@ the new `AsyncNotifier` for asynchronous state.
 <!---
 ## New syntax comparison
 -->
-## 新语法比较​
+## 新语法对比 {#new-syntax-comparison}
 
 <!---
 Be sure to know how to define a `Notifier` before diving into this comparison.
-See <Link documentID="essentials/side_effects" hash="defining-a-notifier" />.
+See <Link documentID="concepts2/providers" />.
 -->
 在进行比较之前，请务必了解如何定义 `Notifier`。
-请参阅<Link documentID="essentials/side_effects" hash="defining-a-notifier" />。
+请参阅 <Link documentID="concepts2/providers" />。
 
 <!---
 Let's write an example, using the old `StateNotifier` syntax:
@@ -115,7 +116,7 @@ Similar conclusions can be made with `AsyncNotifier`, `Notifier`'s asynchronous 
 <!---
 ## Migrating asynchronous `StateNotifier`s
 -->
-## 迁移异步 `StateNotifier`
+## 迁移异步 `StateNotifier` {#migrating-asynchronous-statenotifiers}
 
 <!---
 The main appeal of the new API syntax is an improved DX on asynchronous data.  
@@ -145,14 +146,15 @@ Here, it's easy to see `AsyncNotifier` as a `FutureProvider` with methods.
 [`future`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/future.html)
 and [`update`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/update.html).
 This enables us to write much simpler logic when handling asynchronous mutations and side-effects.
-See also <Link documentID="essentials/side_effects" />.
+See also <Link documentID="concepts2/providers" />.
 -->
 `AsyncNotifier` 附带了一组 `StateNotifier` 没有的实用程序和 getter，例如
 [`future`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/future.html)
 和 [`update`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/update.html)。
-这使我们能够在处理异步突变和副作用时编写更简单的逻辑。
-另请参阅<Link documentID="essentials/side_effects" />。
+这让我们在处理异步突变<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>和副作用时可以写出简单得多的逻辑。
+另请参阅 <Link documentID="concepts2/providers" />。
 :::tip
+
 <!---
 Migrating from `StateNotifier<AsyncValue<T>>` to a `AsyncNotifier<T>` boils down to:
 
@@ -171,7 +173,7 @@ Migrating from `StateNotifier<AsyncValue<T>>` to a `AsyncNotifier<T>` boils down
 <!---
 ### Advantages
 -->
-## 优点​
+### 优点 {#advantages}
 
 <!---
 After these few examples, let's now highlight the main advantages of `Notifier` and `AsyncNotifier`:
@@ -194,23 +196,12 @@ Let's go further down and highlight more differences and similarities.
 <!---
 ## Explicit `.family` and `.autoDispose` modifications
 -->
-## 显式 `.family` 和 `.autoDispose` 修改​
+## 显式的 `.family` 和 `.autoDispose` 修饰 {#explicit-family-and-autodispose-modifications}
 
 <!---
 Another important difference is how families and auto dispose is handled with the new APIs.
 -->
-另一个重要的区别是新 API 处理系列和自动处置的方式。
-
-<!---
-`Notifier`, has its own `.family` and `.autoDispose` counterparts, such as `FamilyNotifier`
-and `Notifier`.  
-As always, such modifications can be combined (aka `AutoDisposeFamilyNotifier`).  
-`AsyncNotifier` has its asynchronous equivalent, too (e.g. `FamilyAsyncNotifier`).
--->
-`Notifier`，有其自己的 `.family` 和 `.autoDispose` 对应项，
-例如 `FamilyNotifier` 和 `Notifier`。  
-与往常一样，此类修改可以组合使用（又名 `AutoDisposeFamilyNotifier`）。  
-`AsyncNotifier` 也有其异步等效项（例如 `FamilyAsyncNotifier`）。
+另一个重要的区别在于新 API 处理 family 和自动释放<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>的方式。
 
 <!---
 Modifications are explicitly stated inside the class; any parameters are directly injected in the
@@ -230,7 +221,7 @@ Take the following example, in which a `StateNotifierProvider.family` is being d
 `BugsEncounteredNotifier` feels... heavy / hard to read.  
 Let's take a look at its migrated `AsyncNotifier` counterpart:
 -->
-`BugsEncounteredNotifier` 感觉...沉重/难以阅读。  
+`BugsEncounteredNotifier` 感觉……沉重/难以阅读。  
 让我们看一下它的迁移后的 `AsyncNotifier` 对应部分：
 
 <AutoSnippet language="dart" {...familyAndDispose}></AutoSnippet>
@@ -241,6 +232,7 @@ Its migrated counterpart should feel like a light read.
 其迁移后的版本应该是一本轻松的读物。
 
 :::info
+
 <!---
 `(Async)Notifier`'s `.family` parameters are available via `this.arg` (or `this.paramName` when using codegen)
 -->
@@ -250,7 +242,7 @@ Its migrated counterpart should feel like a light read.
 <!---
 ## Lifecycles have a different behavior
 -->
-## 生命周期有不同的行为​
+## 生命周期的行为有所不同 {#lifecycles-have-a-different-behavior}
 
 <!---
 Lifecycles between `Notifier`/`AsyncNotifier` and `StateNotifier` differ substantially.
@@ -273,11 +265,11 @@ Finally, it is still possible to write `ref.onDispose` in its _provider_, showin
 sparse the logic can be with this API; potentially, the developer might have to look into eight (8!)
 different places to understand this Notifier behavior!
 -->
-在这里，如果 `durationProvider` 更新，`MyNotifier` 会进行处置：
+在这里，如果 `durationProvider` 更新，`MyNotifier` 会进行释放：
 然后重新实例化其实例，然后重新初始化其内部状态。  
 此外，与其他提供者程序不同的是，`dispose` 回调将在类中单独定义。  
 最后，仍然可以在其 _provider_ 中编写 `ref.onDispose`，
-再次显示此 API 的逻辑是多么稀疏；潜在地，开发人员可能必须研究八 (8!)
+再次显示此 API 的逻辑是多么稀疏；潜在地，开发人员可能必须研究八（8！）
 个不同的地方才能理解此通知者程序行为！
 
 <!---
@@ -288,13 +280,14 @@ These ambiguities are solved with `Riverpod 2.0`.
 <!---
 ### Old `dispose` vs `ref.onDispose`
 -->
-### 旧 `dispose` 与 `ref.onDispose`
+### 旧的 `dispose` 与 `ref.onDispose` {#old-dispose-vs-refondispose}
+
 <!---
 `StateNotifier`'s `dispose` method refers to the dispose event of the notifier itself, aka it's a
 callback that gets called *before disposing of itself*.
 -->
 `StateNotifier` 的 `dispose` 方法指的是通知者程序本身的 dispose 事件，
-也就是*在自行处置之前*调用的回调。
+也就是*在自行释放之前*调用的回调。
 
 <!---
 `(Async)Notifier`s don't have this property, since *they don't get disposed of on rebuild*; only
@@ -304,8 +297,8 @@ In the new notifiers, dispose lifecycles are taken care of in only _one_ place, 
 This simplifies the API, and hopefully the DX, so that there is only _one_ place to look at to
 understand lifecycle side-effects: its `build` method.
 -->
-`(Async)Notifier` 没有此属性，因为*它们在重建时不会被处置*；只有他们的内部状态是。  
-在新的通知者程序中，处置生命周期仅在_一个_地方处理，通过 `ref.onDispose`
+`(Async)Notifier` 没有此属性，因为*它们在重建时不会被释放*；只有他们的内部状态是。  
+在新的通知者程序中，释放生命周期仅在_一个_地方处理，通过 `ref.onDispose`
 （和其他），就像任何其他提供者程序一样。
 这简化了 API，希望也提高了开发体验，这样只需查看_一个_地方
 即可了解生命周期的副作用：它的 `build` 方法。
@@ -336,7 +329,8 @@ This might arise an unwanted `StateError`s.
 <!---
 ### No more `mounted`
 -->
-### 不再 `mounted`
+### 不再有 `mounted` {#no-more-mounted}
+
 <!---
 This happens because `(Async)Notifier`s lacks a `mounted` property, which was available on
 `StateNotifier`.  
@@ -379,7 +373,7 @@ Therefore, the above example migrates to the following:
 <!---
 ## Mutations APIs are the same as before
 -->
-## 突变 API 与之前相同​
+## 突变 API 与之前相同 {#mutations-apis-are-the-same-as-before}
 
 <!---
 Up until now we've shown the differences between `StateNotifier` and the new APIs.  
@@ -388,7 +382,7 @@ can be consumed and mutated.
 -->
 到目前为止，我们已经展示了 `StateNotifier` 和新 API 之间的差异。  
 相反， `Notifier`、`AsyncNotifier` 和 `StateNotifier` 共享的一件事是
-如何使用和改变它们的状态。
+如何读取和突变它们的状态。
 
 <!---
 Consumers can obtain data from these three providers with the same syntax, which is great in case
@@ -402,7 +396,7 @@ you're migrating away from `StateNotifier`; this applies for notifiers methods, 
 <!---
 ## Other migrations
 -->
-## 其他迁移​
+## 其他迁移 {#other-migrations}
 
 <!---
 Let's explore the less-impactful differences between `StateNotifier` and `Notifier` (or `AsyncNotifier`)
@@ -412,7 +406,7 @@ Let's explore the less-impactful differences between `StateNotifier` and `Notifi
 <!---
 ### From `.addListener` and `.stream`
 -->
-### 从 `.addListener` 和 `.stream` 迁移​
+### 从 `.addListener` 和 `.stream` 迁移 {#from-addlistener-and-stream}
 
 <!---
 `StateNotifier`'s `.addListener` and `.stream` can be used to listen for state changes.
@@ -442,15 +436,15 @@ Becomes this:
 
 <!---
 In a nutshell: if you want to listen to a `Notifier`/`AsyncNotifier`, just use `ref.listen`.
-See <Link documentID="essentials/combining_requests" hash="the-reflistenlistenself-methods" />.
+See <Link documentID="concepts2/refs" />.
 -->
 简而言之：如果你想监听 `Notifier`/`AsyncNotifier`，只需使用 `ref.listen`。
-请参阅<Link documentID="essentials/combining_requests" hash="the-reflistenlistenself-methods" />。
+请参阅 <Link documentID="concepts2/refs" />。
 
 <!---
 ### From `.debugState` in tests
 -->
-### 从测试中的 `.debugState` 迁移​
+### 从测试中的 `.debugState` 迁移 {#from-debugstate-in-tests}
 
 <!---
 `StateNotifier` exposes `.debugState`: this property is used for pkg:state_notifier users to enable
@@ -473,6 +467,7 @@ which is `@visibleForTesting`.
 即 `@visibleForTesting` 。
 
 :::danger
+
 <!---
 AVOID accessing `.state` from tests; if you have to, do it _if and only if_ you had already have
 a `Notifier` / `AsyncNotifier` properly instantiated;
@@ -502,14 +497,14 @@ No problem, you can obtain one with `ref.read`, just like you would read its exp
 <AutoSnippet raw={obtainNotifierOnTests}/>
 
 <!---
-Learn more about testing in its dedicated guide. See <Link documentID="essentials/testing" />.
+Learn more about testing in its dedicated guide. See <Link documentID="how_to/testing" />.
 -->
-在其专用指南中了解有关测试的更多信息。请参阅<Link documentID="essentials/testing" />。
+更多关于测试的内容，请阅读专门的指南。请参阅 <Link documentID="how_to/testing" />。
 
 <!---
 ### From `StateProvider` 
 -->
-### 从 `StateProvider` 迁移​
+### 从 `StateProvider` 迁移 {#from-stateprovider}
 
 <!---
 `StateProvider` was exposed by Riverpod since its release, and it was made to save a few LoC for
