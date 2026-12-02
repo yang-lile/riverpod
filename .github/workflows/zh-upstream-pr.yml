@@ -1,0 +1,55 @@
+# Fork-only (yang-lile/riverpod): after each upstream sync, check whether the
+# zh-Hans translation on master differs from upstream. If it does (and this
+# translation version was not proposed yet), build `zh-hans-upstream-<hash>` =
+# upstream + our website/i18n/zh-Hans, verify it, and open a DRAFT PR inside
+# this fork against the mirror branch `upstream` for preview.
+#
+# Core rule: nothing here writes to rrousselGit/riverpod. Publishing upstream
+# is always a manual click from the link in the draft PR. See zh-sync/README.md.
+name: zh-Hans upstream PR preview
+
+on:
+  workflow_run:
+    workflows: ["zh-Hans upstream sync"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zh-upstream-pr
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: >-
+      github.repository != 'rrousselGit/riverpod' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+          token: ${{ secrets.ZH_SYNC_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: website/yarn.lock
+
+      - name: Install website dependencies
+        working-directory: website
+        run: yarn install --frozen-lockfile
+
+      - name: Build, verify and open the fork-internal draft PR
+        env:
+          GH_TOKEN: ${{ secrets.ZH_SYNC_TOKEN }}
+          REPO: ${{ github.repository }}
+          PUSH: "1"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash zh-sync/upstream_pr.sh

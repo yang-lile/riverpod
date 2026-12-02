@@ -1,0 +1,62 @@
+# Fork-only (yang-lile/riverpod): track upstream for the zh-Hans translation.
+# Daily: fast-forward the mirror branch `upstream` to rrousselGit/riverpod:master
+# and create/refresh the fork-internal PR `upstream` → `master` listing which
+# English docs changed and which Chinese paragraphs must follow.
+# It never translates and never writes to the upstream repository.
+# See zh-sync/README.md.
+#
+# Requires the secret ZH_SYNC_TOKEN (fine-grained PAT, this fork only:
+# Contents, Pull requests and Workflows read/write). The default GITHUB_TOKEN
+# cannot push the mirror when upstream changes .github/workflows.
+name: zh-Hans upstream sync
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # daily 01:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zh-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository != 'rrousselGit/riverpod'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check token
+        env:
+          TOKEN: ${{ secrets.ZH_SYNC_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::缺少 secret ZH_SYNC_TOKEN，见 zh-sync/README.md 的“仓库设置”。"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+          token: ${{ secrets.ZH_SYNC_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: website/yarn.lock
+
+      - name: Install website dependencies
+        working-directory: website
+        run: yarn install --frozen-lockfile
+
+      - name: Update mirror and open/refresh the sync PR
+        env:
+          GH_TOKEN: ${{ secrets.ZH_SYNC_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash zh-sync/sync_upstream.sh
