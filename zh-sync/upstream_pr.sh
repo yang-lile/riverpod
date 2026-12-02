@@ -104,10 +104,13 @@ deleted=$(echo "$changes" | grep -c '^D' || true)
 # description for the (manual) upstream PR, from zh-sync/UPSTREAM_PR.md
 docs=$(git ls-tree -r --name-only "$BRANCH" -- "$ZH/docusaurus-plugin-content-docs/current" | grep -c '\.mdx$' || true)
 snippets=$(git ls-tree -r --name-only "$BRANCH" -- "$ZH/docusaurus-plugin-content-docs/current" | grep -cE '\.(dart|ts|tsx)$' || true)
+stale_before=$(git show "$up:website/src/documents_meta.js" 2>/dev/null | grep -c '"countryCode":"zh-Hans"' || true)
+stale_after=$(git show "$BRANCH:website/src/documents_meta.js" 2>/dev/null | grep -c '"countryCode":"zh-Hans"' || true)
 upstream_body="$(mktemp)"
 sed '1,/^-->$/d' zh-sync/UPSTREAM_PR.md | sed -e "s#{{UP}}#${up:0:9}#g; s#{{H}}#${H}#g; s#{{FORK}}#${REPO}#g" \
   -e "s#{{ADDED}}#${added}#g; s#{{MODIFIED}}#${modified}#g; s#{{DELETED}}#${deleted}#g" \
-  -e "s#{{DOCS}}#${docs}#g; s#{{SNIPPETS}}#${snippets}#g" > "$upstream_body"
+  -e "s#{{DOCS}}#${docs}#g; s#{{SNIPPETS}}#${snippets}#g" \
+  -e "s#{{STALE_BEFORE}}#${stale_before}#g; s#{{STALE_AFTER}}#${stale_after}#g" > "$upstream_body"
 sed -i.bak '/^## docs(zh-Hans)/d' "$upstream_body" && rm -f "$upstream_body.bak"
 
 if [ "$PUSH" != 1 ]; then

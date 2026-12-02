@@ -12,6 +12,7 @@ No English docs, code, packages or CI files are changed.
 - Based on `rrousselGit/riverpod@{{UP}}`, translation version `{{H}}` from [{{FORK}}](https://github.com/{{FORK}})
 - Files: {{ADDED}} added, {{MODIFIED}} modified, {{DELETED}} deleted
 - Checked: `docusaurus build --locale zh-Hans` passes (MDX syntax, broken links)
+- Stale zh-Hans pages in `outdatedTranslations` (`documents_meta.js`): **{{STALE_BEFORE}} → {{STALE_AFTER}}**
 
 ### Why the diff is large
 
@@ -27,6 +28,16 @@ No English docs, code, packages or CI files are changed.
    If upstream changes a sample, the fork's tooling flags the copy as outdated.
 4. **`TERMINOLOGY.md` (new).** This is a reader-facing glossary explaining the Chinese names chosen for provider, notifier, dispose, mutation and similar terms.
    The first occurrence of such a term on a page has a small superscript link to it.
+
+### Follows the page versioning mechanism
+
+As described in #4836, every translated page carries the same frontmatter `version` as its English page.
+`documents_meta.js` is regenerated with the repository's own `meta_generator.js`, not edited by hand.
+After merging, no zh-Hans page shows the "outdated translation" banner.
+The fork's tooling uses the same mechanism: a page whose `version` is lower than the English one is treated as needing an update.
+Its extra paragraph-level comparison against the English text is used only inside the fork and adds nothing to this repository.
+
+This PR can be judged without reading Chinese: it only touches the zh-Hans directory, the zh-Hans site builds, and the stale list is cleared.
 
 ### What is *not* included
 
@@ -65,6 +76,8 @@ Feedback from Chinese readers is welcome; issues about the translation can be fi
 2. 按 3.0 英文逐段重译。每段中文上方用 `<!--- -->` 保留英文原文，方便审阅和后续同步。
 3. 新增代码片段副本，只翻译注释，代码与英文版一致，由检查脚本保证。`i18n/**` 已被 analyzer 和 build 排除。
 4. 新增面向读者的 `TERMINOLOGY.md`，说明术语译名的由来。
+
+**遵守版本号机制**（见 #4836）：每篇译文的 frontmatter `version` 都和英文一致，`documents_meta.js` 用仓库自带的 `meta_generator.js` 生成。合并后 zh-Hans 的过时页面从 {{STALE_BEFORE}} 篇变为 {{STALE_AFTER}} 篇。维护者不读中文也能判断：只动 zh-Hans 目录，构建通过，过时列表清零。
 
 **不包含**：fork 自己的同步工具 `zh-sync/` 和 `zh-*.yml` 工作流，它们只在 fork 内运行。
 
