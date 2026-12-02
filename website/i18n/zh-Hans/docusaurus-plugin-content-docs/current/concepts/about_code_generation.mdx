@@ -1,6 +1,6 @@
 ---
 title: 关于代码生成
-version: 1
+version: 3
 ---
 
 import Tabs from "@theme/Tabs";
@@ -8,8 +8,8 @@ import TabItem from "@theme/TabItem";
 import CodeBlock from "@theme/CodeBlock";
 import fetchUser from "!!raw-loader!/docs/concepts/about_codegen/main.dart";
 import rawFetchUser from "!!raw-loader!/docs/concepts/about_codegen/raw.dart";
-import { Link } from "@site/src/components/Link";
-import { trimSnippet, CodeSnippet } from "@site/src/components/CodeSnippet";
+import { Link } from "/src/components/Link";
+import { trimSnippet, CodeSnippet } from "/src/components/CodeSnippet";
 import syncFn from "!!raw-loader!/docs/concepts/about_codegen/provider_type/sync_fn.dart";
 import syncClass from "!!raw-loader!/docs/concepts/about_codegen/provider_type/sync_class.dart";
 import asyncFnFuture from "!!raw-loader!/docs/concepts/about_codegen/provider_type/async_fn_future.dart";
@@ -46,13 +46,13 @@ const PROVIDER_STYLE = {
   maxWidth: "210px",
 };
 const BEFORE_STYLE = {
-  minWidth: "60px",
+  minWidth: "120px",
   textAlign: "center",
   fontWeight: "600",
   color: "crimson",
 };
 const AFTER_STYLE = {
-  minWidth: "60px",
+  minWidth: "120px",
   textAlign: "center",
   fontWeight: "600",
   color: "rgb(40,180,40)",
@@ -105,7 +105,7 @@ in the documentation's sidebar.
 <!---
 ## Should I use code generation?
 -->
-## 我应该使用代码生成吗？​
+## 我应该使用代码生成吗？ {#should-i-use-code-generation}
 
 <!---
 Code generation is optional in Riverpod.
@@ -115,52 +115,39 @@ Riverpod 中的代码生成是可选的。
 考虑到这一点，您可能会想是否应该使用它。
 
 <!---
-The answer is: **Most likely Yes**.  
-Using code generation is the recommended way to use Riverpod. It
-is the more future-proof approach and will allow you to use Riverpod to its full
-potential.  
+The answer is: **Only if you already use code-generation for other things**. (cf Freezed, json_serializable, etc.)  
+When the Dart team was working on a feature called "macros", using code generation
+was the recommended way to use Riverpod. Unfortunately, those have been cancelled.
+-->
+答案是：**只有当你已经在其他地方使用代码生成时才用**（例如 Freezed、json_serializable 等）。  
+在 Dart 团队开发名为「宏（macros）」的功能期间，代码生成曾是使用 Riverpod 的推荐方式。
+遗憾的是，该功能已被取消。
+
+<!---
+While code-generation brings many benefits, it currently is still fairly slow.
+The Dart team is working on improving the performance of code generation,
+but it is unclear when that will be available and how much it will improve.
+As such, if you are not already using code generation in your project, it is
+probably not worth it to start using it just for Riverpod.
+-->
+虽然代码生成带来了许多好处，但目前它仍然相当慢。
+Dart 团队正在努力提升代码生成的性能，但目前还不清楚何时能够推出、能提升多少。
+因此，如果你的项目还没有使用代码生成，那么仅仅为了 Riverpod 而引入它可能并不值得。
+
+<!---
 At the same time, many applications already use code generation with packages such
 as [Freezed](https://pub.dev/packages/freezed) or [json_serializable](https://pub.dev/packages/json_serializable).
 In that case, your project probably is already set up for code generation, and
 using Riverpod should be simple.
 -->
-答案是：**很可能是的**。  
-使用代码生成是使用 Riverpod 的推荐方式。
-这是一种更面向未来的方法，可以让您充分发挥 Riverpod 的潜力。  
-与此同时，许多应用程序已经使用
-[Freezed](https://pub.dev/packages/freezed) 或 [json_serializable](https://pub.dev/packages/json_serializable)
-等包来生成代码。在这种情况下，您的项目可能已经设置为代码生成，
-并且使用 Riverpod 应该很简单。
-
-<!---
-Currently, code generation is optional because `build_runner` is disliked by many.
-But once [Static Metaprogramming](https://github.com/dart-lang/language/issues/1482)
-is available in Dart, `build_runner` will no longer be an issue. At that point,
-the code generation syntax will be the only syntax available in Riverpod.
--->
-目前，代码生成是可选的，因为许多人不喜欢 `build_runner`。
-但是，一旦 Dart 中提供了[静态元编程](https://github.com/dart-lang/language/issues/1482)，
-`build_runner` 将不再是问题。
-届时，代码生成语法将是 Riverpod 中唯一可用的语法。
-
-<!---
-If using `build_runner` is a deal-breaker for you, then and only then you should
-consider not using code generation.
-But keep in mind that you will be missing out on some features, and that
-you will have to migrate to code generation in the future.  
-Although when that happens, Riverpod will provide a migration tool to make
-the transition as smoothly as possible.
--->
-如果使用 `build_runner` 对您来说是一个破坏性的事情，
-那么只有那时您才应该考虑不使用代码生成。
-但请记住，您将错过一些功能，并且将来您将不得不迁移到代码生成。  
-尽管如此，当这种情况发生时，
-Riverpod 将提供一个迁移工具，以使过渡尽可能顺利。
+与此同时，许多应用程序已经在通过 [Freezed](https://pub.dev/packages/freezed)
+或 [json_serializable](https://pub.dev/packages/json_serializable) 等包使用代码生成。
+在这种情况下，你的项目可能已经配置好了代码生成，搭配 Riverpod 使用应该很简单。
 
 <!---
 ## What are the benefits of using code generation?
 -->
-## 使用代码生成有什么好处？​
+## 使用代码生成有什么好处？ {#what-are-the-benefits-of-using-code-generation}
 
 <!---
 You may be wondering: "If code generation is optional in Riverpod, why use it?"
@@ -174,38 +161,35 @@ This includes but is not limited to:
 这和其他包的目的一样：让您的生活更轻松。这包括但不限于：
 
 <!---
-- better syntax, more readable/flexible, and with a reduced learning curve.
+- Better syntax, more readable/flexible, and with a reduced learning curve.
   - No need to worry about the type of provider. Write your logic,
     and Riverpod will pick the most suitable provider for you.
   - The syntax no longer looks like we're defining a "dirty global variable".
     Instead we are defining a custom function/class.
   - Passing parameters to providers is now unrestricted. Instead of being limited to
-    using <Link documentID="concepts/modifiers/family"/> and passing a single positional parameter,
+    using <Link documentID="concepts2/family"/> and passing a single positional parameter,
     you can now pass any parameter. This includes named parameters, optional ones,
     and even default values.
-- **stateful hot-reload** of the code written in Riverpod.
-- better debugging, through the generation of extra metadata that the debugger then picks up.
-- some Riverpod features will be available only with code generation.
+- **Stateful hot-reload** of the code written in Riverpod.
+- Better debugging, through the generation of extra metadata that the debugger then picks up.
 -->
-- 更好的语法，更具可读性/灵活性，并且学习曲线更短。
-  - 无需担心提供者程序的类型。写下您的逻辑，Riverpod 将为您选择最合适的提供者程序。
-  - 语法看起来不再像我们定义了“肮脏的全局变量”。相反，我们定义了一个自定义函数/类。
-  - 向提供者程序传递参数现在不受限制。
-    您现在可以传递任何参数，而不是仅限于使用 `.family` 并传递单个位置参数。
-    这包括命名参数、可选参数，甚至默认值。
-- 用 Riverpod 编写的代码的**有状态热重载**。
-- 通过生成调试器随后拾取的额外元数据来更好地进行调试。
-- 某些 Riverpod 功能仅在代码生成时可用。
+- 更好的语法，更具可读性和灵活性，学习曲线也更平缓。
+  - 无需操心提供者程序的类型。只管编写逻辑，Riverpod 会为你挑选最合适的提供者程序。
+  - 语法看起来不再像是在定义「肮脏的全局变量」，而是在定义一个自定义的函数或类。
+  - 向提供者程序传递参数不再受限。你不必局限于使用 <Link documentID="concepts2/family"/>
+    并只传递一个位置参数，而是可以传递任意参数，包括命名参数、可选参数，甚至带默认值的参数。
+- 对 Riverpod 中编写的代码进行**有状态热重载**。
+- 更好的调试体验：代码生成会生成额外的元数据，供调试器读取。
 
 <!---
 ## The Syntax
 -->
-## 语法​
+## 语法 {#the-syntax}
 
 <!---
 ### Defining a provider:
 -->
-### 定义提供者程序：​
+### 定义提供者程序： {#defining-a-provider}
 
 <!---
 When defining a provider using code generation, it is helpful to keep in mind the following points:
@@ -233,25 +217,35 @@ When defining a provider using code generation, it is helpful to keep in mind th
 - 当函数被标记为<span style={RED_STYLE}>async</span>时，
   提供者程序会自动处理错误/加载状态并公开 AsyncValue。
 
+<!---
+      (Can’t perform side-effects
+      using public methods)
+      (Can perform side-effects
+      using public methods)
+-->
 <table>
   <colgroup></colgroup>
   <tr>
     <th></th>
     <th style={{ textAlign: "center" }}>
-      <span style={BLUE_20_STYLE}>函数式的</span>
+      <span style={BLUE_20_STYLE}>Functional</span>
       <br />
-      （不能使用公共方法执行副作用）
+      （函数式：不能通过公共方法
+      <br />
+      执行副作用）
     </th>
     <th style={{ textAlign: "center" }}>
-      <span style={BLUE_20_STYLE}>基于类的</span>
+      <span style={BLUE_20_STYLE}>Class-Based</span>
       <br />
-      （可以使用公共方法执行副作用）
+      （基于类：可以通过公共方法
+      <br />
+      执行副作用）
     </th>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
     <td>
       <span style={FONT_16_STYLE}>
-        <span style={RED_STYLE}>同步的</span>
+        <span style={RED_STYLE}>Sync</span>
       </span>
     </td>
     <td>
@@ -264,7 +258,7 @@ When defining a provider using code generation, it is helpful to keep in mind th
   <tr style={TRANSPARENT_STYLE}>
     <td>
       <span style={FONT_16_STYLE}>
-        <span style={RED_STYLE}>异步的 - Future</span>
+        <span style={RED_STYLE}>Async - Future</span>
       </span>
     </td>
     <td>
@@ -277,7 +271,7 @@ When defining a provider using code generation, it is helpful to keep in mind th
   <tr style={TRANSPARENT_STYLE}>
     <td>
       <span style={FONT_16_STYLE}>
-        <span style={RED_STYLE}>异步的 - Stream</span>
+        <span style={RED_STYLE}>Async - Stream</span>
       </span>
     </td>
     <td>
@@ -292,7 +286,7 @@ When defining a provider using code generation, it is helpful to keep in mind th
 <!---
 ### Enabling/disable autoDispose:
 -->
-### 启用/禁用自动处置 autoDispose：​
+### 启用/禁用自动处置 autoDispose： {#enablingdisable-autodispose}
 
 <!---
 When using code generation, providers are autoDispose by default. That means that they will automatically
@@ -316,18 +310,18 @@ If you want to disable autoDispose, you can do so by passing `keepAlive: true` t
 <!---
 ### Passing parameters to a provider (family):
 -->
-### 将参数传递给提供者程序（family）：​
+### 将参数传递给提供者程序（family）： {#passing-parameters-to-a-provider-family}
 
 <!---
 When using code generation, we no-longer need to rely on the `family` modifier to pass parameters to a provider.
 Instead, the main function of our provider can accept any number of parameters, including named, optional, or default values.  
-Do note however that these parameters should have still have a consistent ==.
+Do note however that these parameters should still have a consistent ==.
 Meaning either the values should be cached, or the parameters should override ==.
 -->
 使用代码生成时，我们不再需要依赖 `family` 修饰符将参数传递给提供者程序。
 相反，我们的提供者程序的主函数可以接受任意数量的参数，包括命名、可选或默认值。  
-但请注意，这些参数应该仍然具有 == 的一致性。
-这意味着要么应该缓存值，要么应该覆盖 == 参数。
+但请注意，这些参数仍然需要有一致的 ==。
+也就是说，要么这些值应当被缓存，要么参数类型应当重写 ==。
 
 <table>
   <colgroup>
@@ -336,10 +330,10 @@ Meaning either the values should be cached, or the parameters should override ==
   </colgroup>
   <tr>
     <th style={{ textAlign: "center" }}>
-      <span style={BLUE_20_STYLE}>函数式的</span>
+      <span style={BLUE_20_STYLE}>Functional</span>
     </th>
     <th style={{ textAlign: "center" }}>
-      <span style={BLUE_20_STYLE}>基于类的</span>
+      <span style={BLUE_20_STYLE}>Class-Based</span>
     </th>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
@@ -355,15 +349,23 @@ Meaning either the values should be cached, or the parameters should override ==
 <!---
 ## Migrate from non-code-generation variant:
 -->
-## 从非代码生成变体迁移：​
+## 从非代码生成变体迁移： {#migrate-from-non-code-generation-variant}
 
 <!---
 When using non-code-generation variant, it is necessary to manually determine the type of your provider.
 The following are the corresponding options for transitioning into code-generation variant:
 -->
 使用非代码生成变体时，需要手动确定提供者程序的类型。
-以下是转换为代码生成变体的相应选项：
+以下是迁移到代码生成写法时各类提供者程序的对应写法：
 
+<!---
+      Provider
+      NotifierProvider
+      FutureProvider
+      StreamProvider
+      AsyncNotifierProvider
+      StreamNotifierProvider
+-->
 <table>
   <colgroup></colgroup>
   <tr>
@@ -372,13 +374,13 @@ The following are the corresponding options for transitioning into code-generati
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={BEFORE_STYLE}>之前</td>
+    <td style={BEFORE_STYLE}>Before</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(provider)}</CodeBlock>
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={AFTER_STYLE}>之后</td>
+    <td style={AFTER_STYLE}>After</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(syncFn)}</CodeBlock>
     </td>
@@ -390,13 +392,13 @@ The following are the corresponding options for transitioning into code-generati
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={BEFORE_STYLE}>之前</td>
+    <td style={BEFORE_STYLE}>Before</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(notifierProvider)}</CodeBlock>
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={AFTER_STYLE}>之后</td>
+    <td style={AFTER_STYLE}>After</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(syncClass)}</CodeBlock>
     </td>
@@ -408,13 +410,13 @@ The following are the corresponding options for transitioning into code-generati
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={BEFORE_STYLE}>之前</td>
+    <td style={BEFORE_STYLE}>Before</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(futureProvider)}</CodeBlock>
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={AFTER_STYLE}>之后</td>
+    <td style={AFTER_STYLE}>After</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(asyncFnFuture)}</CodeBlock>
     </td>
@@ -426,13 +428,13 @@ The following are the corresponding options for transitioning into code-generati
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={BEFORE_STYLE}>之前</td>
+    <td style={BEFORE_STYLE}>Before</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(streamProvider)}</CodeBlock>
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={AFTER_STYLE}>之后</td>
+    <td style={AFTER_STYLE}>After</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(asyncFnStream)}</CodeBlock>
     </td>
@@ -444,7 +446,7 @@ The following are the corresponding options for transitioning into code-generati
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={BEFORE_STYLE}>之前</td>
+    <td style={BEFORE_STYLE}>Before</td>
     <td>
       <CodeBlock language="dart">
         {trimSnippet(asyncNotifierProvider)}
@@ -452,7 +454,7 @@ The following are the corresponding options for transitioning into code-generati
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={AFTER_STYLE}>之后</td>
+    <td style={AFTER_STYLE}>After</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(asyncClassFuture)}</CodeBlock>
     </td>
@@ -464,7 +466,7 @@ The following are the corresponding options for transitioning into code-generati
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={BEFORE_STYLE}>之前</td>
+    <td style={BEFORE_STYLE}>Before</td>
     <td>
       <CodeBlock language="dart">
         {trimSnippet(streamNotifierProvider)}
@@ -472,7 +474,7 @@ The following are the corresponding options for transitioning into code-generati
     </td>
   </tr>
   <tr style={TRANSPARENT_STYLE}>
-    <td style={AFTER_STYLE}>之后</td>
+    <td style={AFTER_STYLE}>After</td>
     <td>
       <CodeBlock language="dart">{trimSnippet(asyncClassStream)}</CodeBlock>
     </td>

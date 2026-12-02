@@ -493,5 +493,23 @@
   "theme.tags.tagsPageTitle": {
     "message": "标签",
     "description": "The title of the tag list page"
+  },
+  "homepage.features_subtitle": {
+    "message": "构建健壮、可扩展、易维护的 Dart 与 Flutter 应用所需的一切。"
+  },
+  "homepage.sponsors_title": {
+    "message": "赞助者"
+  },
+  "homepage.sponsors_subtitle": {
+    "message": "Riverpod 是由社区和慷慨的赞助者资助的开源软件。"
+  },
+  "homepage.sponsors_cta": {
+    "message": "成为赞助者"
+  },
+  "home.badge": {
+    "message": "现代化的状态管理与响应式缓存"
+  },
+  "home.subheadline": {
+    "message": "在编译期捕获错误，无缝组合多个状态，无需样板代码即可测试。"
   }
 }
