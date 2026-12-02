@@ -138,9 +138,14 @@ class Parsed:
     refs: List[Tuple[int, str]] = field(default_factory=list)  # [label]: url
     jsx_blocks: List[Tuple[int, str]] = field(default_factory=list)  # multi-line <Tag ...>
     blank_issues: List[int] = field(default_factory=list)  # <!--- without a blank line before
+    breaks: List[int] = field(default_factory=list)  # thematic breaks (---, ***, ___)
+    hidden_breaks: List[int] = field(default_factory=list)  # thematic break inside <!--- -->
 
 
 FENCE = re.compile(r"^(\s*)(`{3,}|~{3,})")
+# a thematic break (horizontal rule) is structure, not prose: keep it as is,
+# never inside <!--- -->, where "<!---" + "---" turns into a setext heading
+THEMATIC_BREAK = re.compile(r"^ {0,3}((-\s*){3,}|(\*\s*){3,}|(_\s*){3,})$")
 JSX_LINE = re.compile(
     r"^\s*</?[A-Za-z][\w.]*(\s|/?>|$)"  # <Tag ...> / </Tag>
     r"|^\s*/?>\s*$"  # closing of a multi-line tag
@@ -181,6 +186,8 @@ def parse(text: str, translated: bool) -> Parsed:
                 inner = "\n".join(block)
                 inner = inner.split("<!---", 1)[1].rsplit("-->", 1)[0]
                 p.comments.append((ln, first + j, inner.split("\n")))
+                if any(THEMATIC_BREAK.match(x) for x in inner.split("\n")):
+                    p.hidden_breaks.append(ln)
             i = j + 1
             continue
 
@@ -213,7 +220,9 @@ def parse(text: str, translated: bool) -> Parsed:
             i = j + 1
             continue
 
-        if re.match(r"^\s*\[[^\]]+\]:\s*\S", line):
+        if THEMATIC_BREAK.match(line):
+            p.breaks.append(ln)
+        elif re.match(r"^\s*\[[^\]]+\]:\s*\S", line):
             p.refs.append((ln, norm(line)))
         elif s.startswith(":::"):
             p.admonitions.append((ln, s[3:].split(" ")[0]))
@@ -657,6 +666,10 @@ def analyze(i: str, state: dict) -> Analysis:
             "多行组件块数量/顺序与英文不一致："
             f"英文 {[t for _, t in en_p.jsx_blocks]}，译文 {[t for _, t in zh_p.jsx_blocks]}"
         )
+    for ln in zh_p.hidden_breaks:
+        a.structure.append(f"译文第 {ln} 行的 <!--- 注释里有分割线（---）：分割线不要放进注释，原样保留在正文里（否则会渲染成标题和多余的 -->）")
+    if len(en_p.breaks) != len(zh_p.breaks):
+        a.structure.append(f"分割线（---）数量与英文不一致：英文 {len(en_p.breaks)}，译文 {len(zh_p.breaks)}")
     if [t for _, t in en_p.admonitions] != [t for _, t in zh_p.admonitions]:
         a.structure.append("提示块（:::）的数量或类型与英文不一致")
 
