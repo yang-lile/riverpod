@@ -903,7 +903,7 @@ def cmd_mark(args) -> int:
                 rc = 1
                 continue
         p = zh_path(i)
-        p.write_text(annotate_terms(p.read_text("utf-8")), "utf-8")
+        p.write_text(refresh_derived(p.read_text("utf-8")), "utf-8")
         set_version(p, a.en_version)
         state["docs"][i] = {"source_commit": a.en_commit}
         print(f"已标记 {i} → {(a.en_commit or '')[:10]}")
@@ -947,8 +947,8 @@ def cmd_check(args) -> int:
         a = analyze(i, state)
         text = zh_path(i).read_text("utf-8") if zh_path(i).exists() else ""
         problems = list(a.reasons) if a.status != "ok" else []
-        if text and annotate_terms(text) != text:
-            problems.append("术语角标不是最新的（运行 zh_sync.py terms）")
+        if text and refresh_derived(text) != text:
+            problems.append("术语角标或摘要（description）不是最新的（运行 zh_sync.py terms）")
         if problems:
             rc = 1
             print(f"::error title=zh-Hans {i}::{STATUS_LABEL[a.status]}：{'；'.join(problems)}")
@@ -1151,6 +1151,76 @@ def annotate_terms(text: str) -> str:
     return "\n".join(lines)
 
 
+DESCRIPTION_MAX = 120
+
+
+def doc_title(i: str) -> str:
+    """Title a <Link documentID=... /> renders: the translation's, else English."""
+    for path in (zh_path(i), en_path(i)):
+        if path.exists():
+            title = split_frontmatter(path.read_text("utf-8"))[0].get("title")
+            if title:
+                return title
+    return i
+
+
+def plain_text(line: str) -> str:
+    """Markdown/JSX line -> plain text for <meta name="description">."""
+    t = TERM_MARK.sub("", line)
+    t = re.sub(r'<Link\s+documentID="([^"]+)"\s*/>', lambda m: doc_title(m.group(1)), t)
+    t = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", t)  # [text](url)
+    t = re.sub(r"\[([^\]]*)\]\[[^\]]*\]", r"\1", t)  # [text][ref]
+    t = re.sub(r"\[([^\]]+)\](?![(:])", r"\1", t)  # [ref]
+    t = re.sub(r"<[^>]*>", "", t)
+    t = re.sub(r"[`*_]", "", t)
+    t = re.sub(r"^\s*(?:[-*+]|\d+\.|>)\s+", "", t)  # list item / quote
+    return t.strip()
+
+
+def make_description(text: str) -> str:
+    """First Chinese paragraph of a translation, as plain text. Docusaurus
+    would otherwise use the first body line, which in our format is the
+    `<!---` of the English original."""
+    lines = text.split("\n")
+    cand = annotatable_lines(lines)
+    if not cand:
+        return ""
+    para = [cand[0]]
+    while para[-1] + 1 in cand and lines[para[-1] + 1].strip():
+        para.append(para[-1] + 1)
+    desc = "".join(plain_text(lines[k]) for k in para)
+    desc = re.sub(r"\s+", " ", desc).strip()
+    cjk = r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]"
+    desc = re.sub(rf"(?<={cjk}) (?={cjk})", "", desc)  # spaces left around removed tags
+    if len(desc) > DESCRIPTION_MAX:
+        cut = desc[:DESCRIPTION_MAX]
+        end = max(cut.rfind(c) for c in "。！？；")
+        desc = cut[: end + 1] if end >= DESCRIPTION_MAX // 3 else cut.rstrip("，、：") + "……"
+    return desc
+
+
+def with_description(text: str) -> str:
+    """Set (or refresh) the frontmatter `description` from the first Chinese
+    paragraph. English docs have none; this only affects the page excerpt."""
+    m = FRONTMATTER.match(text)
+    desc = make_description(text)
+    if not m or not desc:
+        return text
+    value = '"' + desc.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    fm = m.group(1)
+    if re.search(r"^description:", fm, re.M):
+        new = re.sub(r"^description:.*$", lambda _: f"description: {value}", fm, flags=re.M)
+    else:
+        new = fm + f"\ndescription: {value}"
+    return text[: m.start(1)] + new + text[m.end(1):]
+
+
+def refresh_derived(text: str) -> str:
+    """Everything generated from the translation itself: term footnotes and
+    the page description."""
+    return with_description(annotate_terms(text))
+
+
 def cmd_terms(args) -> int:
     en_ids, _ = all_ids()
     ids = args.ids or [i for i in en_ids if zh_path(i).exists()]
@@ -1158,7 +1228,7 @@ def cmd_terms(args) -> int:
     for i in ids:
         p = zh_path(i)
         old = p.read_text("utf-8")
-        new = annotate_terms(old)
+        new = refresh_derived(old)
         if new != old:
             changed += 1
             if not args.check:
@@ -1166,7 +1236,7 @@ def cmd_terms(args) -> int:
             print(f"{'需更新' if args.check else '已更新'} {i}")
     if args.check:
         return 1 if changed else 0
-    print(f"术语角标：{changed} 篇有改动")
+    print(f"术语角标和摘要（description）：{changed} 篇有改动")
     return 0
 
 

@@ -17,6 +17,8 @@ website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/<id>.mdx
 ## 1. 文件结构
 
 1. **frontmatter**：保留英文的全部字段；`title` 翻译成中文；`version` 与英文相同（`mark` 会自动改）。
+   另有一个英文没有的 `description`（页面摘要，用于搜索结果和分享卡片），由 `mark` / `terms` 根据第一段中文自动生成，不要手改。
+   不写它的话，Docusaurus 会把正文第一行 `<!---` 当成摘要。
 2. **import / export / 顶层 `const`**：原样保留，但英文里的相对路径要改成从站点根开始的绝对路径，
    因为译文文件不在 `docs/` 目录下：
    - `import x from "./providers/foo";`（位于 `docs/concepts2/providers.mdx`）

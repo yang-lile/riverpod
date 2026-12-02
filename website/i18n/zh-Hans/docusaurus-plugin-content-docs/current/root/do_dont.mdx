@@ -1,6 +1,7 @@
 ---
 title: 该做与不该做
 version: 2
+description: "为了保证代码具有良好的可维护性，下面列出了使用 Riverpod 时应当遵循的一些良好实践。"
 ---
 
 import { Link } from "/src/components/Link";
@@ -79,7 +80,7 @@ If your initialization logic depends on factors external to the provider,
 often the correct place to put such logic is in the `onPressed` method of a button
 triggering navigation:
 -->
-这个问题没有“放之四海而皆准”的解决方案。  
+这个问题没有“一刀切”的解决方案。  
 如果你的初始化逻辑依赖于提供者程序之外的因素，
 那么这类逻辑通常应该放在触发页面跳转的按钮的 `onPressed` 方法中：
 

@@ -63,7 +63,7 @@ git worktree add --quiet --detach "$wt_src" "$src"
 (
   cd "$wt_src"
   python3 zh-sync/zh_sync.py check || { echo "::error::有需要更新的译文（zh_sync.py check），不生成 PR。"; exit 1; }
-  python3 zh-sync/zh_sync.py terms --check || { echo "::error::术语角标不是最新的，请运行 zh_sync.py terms 后提交。"; exit 1; }
+  python3 zh-sync/zh_sync.py terms --check || { echo "::error::术语角标或摘要（description）不是最新的，请运行 zh_sync.py terms 后提交。"; exit 1; }
 )
 
 # --- the proposal branch: upstream + our zh-Hans directory only ---------------
