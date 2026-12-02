@@ -151,7 +151,7 @@ See also <Link documentID="concepts2/providers" />.
 `AsyncNotifier` 附带了一组 `StateNotifier` 没有的实用程序和 getter，例如
 [`future`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/future.html)
 和 [`update`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/update.html)。
-这让我们在处理异步修改和副作用时可以写出简单得多的逻辑。
+这让我们在处理异步突变和副作用时可以写出简单得多的逻辑。
 另请参阅 <Link documentID="concepts2/providers" />。
 :::tip
 
@@ -373,7 +373,7 @@ Therefore, the above example migrates to the following:
 <!---
 ## Mutations APIs are the same as before
 -->
-## 修改状态的 API 与之前相同 {#mutations-apis-are-the-same-as-before}
+## 突变 API 与之前相同 {#mutations-apis-are-the-same-as-before}
 
 <!---
 Up until now we've shown the differences between `StateNotifier` and the new APIs.  
@@ -382,7 +382,7 @@ can be consumed and mutated.
 -->
 到目前为止，我们已经展示了 `StateNotifier` 和新 API 之间的差异。  
 相反， `Notifier`、`AsyncNotifier` 和 `StateNotifier` 共享的一件事是
-如何使用和改变它们的状态。
+如何读取和突变它们的状态。
 
 <!---
 Consumers can obtain data from these three providers with the same syntax, which is great in case

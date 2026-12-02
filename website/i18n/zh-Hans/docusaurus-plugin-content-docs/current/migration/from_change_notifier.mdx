@@ -96,7 +96,7 @@ Let's summarize the above requirements:
 我们总结一下上面的要求：
 - 状态用 `List<Todo>` 表示，通过网络调用获得，不带参数
 - 状态还应该公开有关其 `loading`、`error` 和 `data` 状态的信息
-- 状态可以通过一些公开的方法进行改变，因此一个函数是不够的
+- 状态可以通过一些公开的方法进行突变，因此一个函数是不够的
 
 :::tip
 
@@ -264,4 +264,4 @@ Let's review the whole migration process applied above, from a operational point
 1. 我们删除了 `todos`、`isLoading` 和 `hasError` 属性：内部 `state` 就足够了
 1. 我们已经删除了所有 `try`-`catch`-`finally` 块：返回 Future 就足够了
 1. 我们对副作用应用了相同的简化（`addTodo`）
-1. 我们通过直接给 `state` 重新赋值来应用修改
+1. 我们通过直接给 `state` 重新赋值来应用突变

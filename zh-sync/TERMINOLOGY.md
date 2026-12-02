@@ -79,8 +79,22 @@ Riverpod 3.0 的 `Mutation` 把这种「写」从「读」（provider）里单�
   provider 图里的值都是「推导」出来的，只有 mutation 是从外部「突然」改变世界的。
 - 代价：GraphQL 中文社区多用「变更」翻 mutation，生物学里「突变」另有含义。所以首次出现时一律写「突变（mutation）」，方便读者对照。
 
-文中描述「对对象原地修改」这类一般意义上的 mutate（如 `concepts2/observers` 里「修改 List 后调用 notifyListeners」），
-按上下文译成「修改」，不强行套用「突变」；只有指 `Mutation` 功能或与 immutability 相对的概念时才用「突变」。
+**一般意义上的 mutate 也译「突变」**，不按上下文换成「修改」「改变」。例如：
+- 「返回一个 `List` 然后突变这个列表，并不会触发重建」（`how_to/select`）；
+- 「需要在突变对象之前先复制一份」（`concepts2/observers`）；
+- 「通过直接给 `state` 重新赋值来应用突变」（`migration/from_change_notifier`）。
+
+理由是：在 FP 语境里，这两种用法本来就是同一个概念，都是「对状态做了一次不是由纯函数派生出来的改变」。
+`Mutation` 功能只是把这个概念做成了一个可以被观察的对象。如果一般用法译「修改」、功能名译「突变」，
+读者就看不出 `Mutation` 名字的来由，也看不出「原地突变 List 不会触发重建」和「不可变性」之间的关系。
+所以只要英文是 mutate / mutation / mutable 的词根，正文统一用「突变」；要区分时，指功能本身就写 `Mutation` 或「突变（实验性）」。
+
+和「突变」区分开的词：
+- change → 变更（「破坏性变更」）或 改变；
+- update → 更新；
+- modify / edit → 修改。
+
+这样读者看到「突变」，就知道原文一定是 mutation。
 
 ### side effect → 副作用
 

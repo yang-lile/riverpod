@@ -83,7 +83,7 @@ When using code-generation, a name is automatically assigned to providers.
 If the state of a provider is mutated, (typically Lists, combined with [Ref.notifyListeners]),
 it is likely that `didUpdateProvider` will receive `previousValue` and `newValue` as the same value.
 -->
-如果提供者程序的状态是被原地修改的（通常是 List，配合 [Ref.notifyListeners] 使用），
+如果提供者程序的状态发生的是原地突变（通常是 List，配合 [Ref.notifyListeners] 使用），
 那么 `didUpdateProvider` 收到的 `previousValue` 和 `newValue` 很可能是同一个值。
 
 <!---
@@ -91,7 +91,7 @@ This happens because Dart updates objects by "reference".
 If you want to change this, you will have to clone your objects before mutating them.
 -->
 这是因为 Dart 是按「引用」更新对象的。
-如果想避免这种情况，就需要在修改对象之前先复制一份。
+如果想避免这种情况，就需要在突变对象之前先复制一份。
 :::
 
 
