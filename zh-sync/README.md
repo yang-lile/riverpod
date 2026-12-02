@@ -39,6 +39,7 @@ zh-hans-upstream-<hash> 上游镜像 + 只覆盖 website/i18n/zh-Hans（+ 重新
 | `sync_upstream.sh` | 更新 `upstream` 镜像，试合并并生成报告，创建/刷新同步 PR（`zh-sync.yml` 调用） |
 | `upstream_pr.sh` | 翻译有差异时生成 `zh-hans-upstream-<hash>`，检查后开 fork 内草稿 PR（`zh-upstream-pr.yml` 调用） |
 | `UPSTREAM_PR.md` | 给上游维护者的 PR 说明模板（为什么改动大、工具不随 PR 提交、后续如何维护、AI 辅助声明）；`upstream_pr.sh` 填好数字后放进草稿 PR，手动发布时复制使用 |
+| `UPSTREAM_PR_UPDATE.md` | 后续 PR 的简短说明模板：上游已有 `TERMINOLOGY.md`（说明首个 PR 已合并）时自动改用它，不再重复背景、版本号机制和 AI 声明 |
 | `merge_upstream.sh` | 同步 PR 有冲突时，在本地合并上游（翻译保留本仓库版本） |
 | `../.github/workflows/zh-sync.yml` | 每天运行 `sync_upstream.sh`，也可手动触发 |
 | `../.github/workflows/zh-check.yml` | 推送或 PR 改动译文时校验：改动过的文档必须完整（含代码注释和片段副本）并构建通过 |

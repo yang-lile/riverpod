@@ -101,13 +101,20 @@ added=$(echo "$changes" | grep -c '^A' || true)
 modified=$(echo "$changes" | grep -c '^M' || true)
 deleted=$(echo "$changes" | grep -c '^D' || true)
 
-# description for the (manual) upstream PR, from zh-sync/UPSTREAM_PR.md
+# description for the (manual) upstream PR. The full introduction
+# (UPSTREAM_PR.md) is meant for the first PR only; once upstream contains our
+# TERMINOLOGY.md, that PR was merged and the short UPSTREAM_PR_UPDATE.md is used.
+if git cat-file -e "$up:$ZH/TERMINOLOGY.md" 2>/dev/null; then
+  template=zh-sync/UPSTREAM_PR_UPDATE.md
+else
+  template=zh-sync/UPSTREAM_PR.md
+fi
 docs=$(git ls-tree -r --name-only "$BRANCH" -- "$ZH/docusaurus-plugin-content-docs/current" | grep -c '\.mdx$' || true)
 snippets=$(git ls-tree -r --name-only "$BRANCH" -- "$ZH/docusaurus-plugin-content-docs/current" | grep -cE '\.(dart|ts|tsx)$' || true)
 stale_before=$(git show "$up:website/src/documents_meta.js" 2>/dev/null | grep -c '"countryCode":"zh-Hans"' || true)
 stale_after=$(git show "$BRANCH:website/src/documents_meta.js" 2>/dev/null | grep -c '"countryCode":"zh-Hans"' || true)
 upstream_body="$(mktemp)"
-sed '1,/^-->$/d' zh-sync/UPSTREAM_PR.md | sed -e "s#{{UP}}#${up:0:9}#g; s#{{H}}#${H}#g; s#{{FORK}}#${REPO}#g" \
+sed '1,/^-->$/d' "$template" | sed -e "s#{{UP}}#${up:0:9}#g; s#{{H}}#${H}#g; s#{{FORK}}#${REPO}#g" \
   -e "s#{{ADDED}}#${added}#g; s#{{MODIFIED}}#${modified}#g; s#{{DELETED}}#${deleted}#g" \
   -e "s#{{DOCS}}#${docs}#g; s#{{SNIPPETS}}#${snippets}#g" \
   -e "s#{{STALE_BEFORE}}#${stale_before}#g; s#{{STALE_AFTER}}#${stale_after}#g" > "$upstream_body"
@@ -141,7 +148,7 @@ old_prs="$(gh pr list -R "$REPO" --base "$MIRROR_BRANCH" --state open --json num
   echo "自动流程到此为止，不会向 \`rrousselGit/riverpod\` 做任何操作。确认要发布时："
   echo
   echo "1. 复制下面“上游 PR 说明”的全部内容，打开 [GitHub 比较页面](https://github.com/rrousselGit/riverpod/compare/master...${REPO%%/*}:${REPO##*/}:${BRANCH}?expand=1)，"
-  echo "   检查 diff，粘贴说明后自己点 **Create pull request**；"
+  echo "   检查 diff，粘贴说明，**逐项人工确认并勾选 Checklist** 后，自己点 **Create pull request**；"
   echo "2. 或把说明存成 \`body.md\`，在本地运行："
   echo
   echo '```bash'
@@ -150,7 +157,7 @@ old_prs="$(gh pr list -R "$REPO" --base "$MIRROR_BRANCH" --state open --json num
   echo
   echo "发布后关闭本草稿 PR 即可（不要合并），分支 \`${BRANCH}\` 要保留到上游 PR 合并为止。"
   echo
-  echo "### 上游 PR 说明（复制用，模板见 \`zh-sync/UPSTREAM_PR.md\`）"
+  echo "### 上游 PR 说明（复制用，模板见 \`${template}\`）"
   echo
   echo '````markdown'
   cat "$upstream_body"

@@ -2,6 +2,7 @@
 Template for the description of a pull request to rrousselGit/riverpod.
 upstream_pr.sh fills in the {{…}} placeholders and shows the result in the
 fork-internal draft PR, ready to copy. Nothing is sent upstream automatically.
+The checklist is left unticked on purpose: tick it by hand only after proofreading.
 -->
 ## docs(zh-Hans): update the Simplified Chinese translation
 
@@ -65,6 +66,11 @@ Term choices and the style guide are written down, so the translation stays cons
 The goal is to balance translation quality against the cost of keeping up with the English docs.
 Feedback from Chinese readers is welcome; issues about the translation can be filed in [{{FORK}}](https://github.com/{{FORK}}/issues) to avoid noise here.
 
+### Checklist
+
+- [ ] Every changed page was proofread by a human against the English original (drafts are AI-assisted)
+- [ ] The rendered zh-Hans pages were checked in a local preview
+
 ---
 
 <details><summary>中文说明</summary>
@@ -83,6 +89,6 @@ Feedback from Chinese readers is welcome; issues about the translation can be fi
 
 **后续维护**：fork 每天自动跟踪上游，列出需要跟进的段落；每次改动译文时 CI 都会校验。向本仓库提交 PR 永远由人手动完成，并且会攒成一批再提，不会频繁打扰。
 
-**AI 辅助声明**：初稿借助 AI（Claude）翻译，经 fork 维护者人工校对修改。另有一轮独立的 AI 对照英文复审，读起来像机翻的文档已经整篇重译。术语和翻译规范都有文档记录，目的是在翻译质量和自动化维护成本之间取得平衡。中文读者的反馈请提到 fork 的 issue 区。
+**AI 辅助声明**（见上方 Checklist，提交前人工勾选）：初稿借助 AI（Claude）翻译，经 fork 维护者人工校对修改。另有一轮独立的 AI 对照英文复审，读起来像机翻的文档已经整篇重译。术语和翻译规范都有文档记录，目的是在翻译质量和自动化维护成本之间取得平衡。中文读者的反馈请提到 fork 的 issue 区。
 
 </details>
