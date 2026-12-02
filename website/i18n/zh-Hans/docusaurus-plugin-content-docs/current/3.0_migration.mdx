@@ -71,7 +71,7 @@ To disable automatic retry globally, you can do so on `ProviderContainer`/`Provi
 void main() {
   runApp(
     ProviderScope(
-      // Never retry any provider
+      // 永不重试任何提供者程序
       retry: (retryCount, error) => null,
       child: MyApp(),
     ),
@@ -85,7 +85,7 @@ void main() {
 ```dart
 void main() {
   final container = ProviderContainer(
-    // Never retry any provider
+    // 永不重试任何提供者程序
     retry: (retryCount, error) => null,
   );
 }
@@ -102,7 +102,7 @@ Alternatively, you can disable automatic retry on a per-provider basis by using 
 <AutoSnippet
   language="dart"
   codegen={`
-  // Never retry this specific provider
+  // 永不重试这个提供者程序
   Duration? retry(int retryCount, Object error) => null;
   
   @Riverpod(retry: retry)
@@ -115,7 +115,7 @@ Alternatively, you can disable automatic retry on a per-provider basis by using 
   raw={`
   final todoListProvider = NotifierProvider<TodoList, List<Todo>>(
     TodoList.new,
-    // Never retry this specific provider
+    // 永不重试这个提供者程序
     retry: (retryCount, error) => null,
   );
   `}
@@ -143,11 +143,11 @@ class MyWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TickerMode(
-      enabled: true, // Never pause any descendant listener.
+      enabled: true, // 永不暂停任何后代监听器。
       child: Consumer(
         builder: (context, ref, child) {
-          // This "watch" will not follow the automatic pausing behavior
-          // until TickerMode is removed.
+          // 这里的 “watch” 不会遵循自动暂停行为，
+          // 直到移除 `TickerMode` 为止。
           final value = ref.watch(myProvider);
           return Text(value.toString());
         },
@@ -194,10 +194,10 @@ class Example extends _$Example {
   Future<int> build() async {
     final value = await fetchSomething();
 
-    // The provider may have been disposed during the `await`.
+    // 提供者程序可能已在 `await` 期间被释放。
     if (!ref.mounted) return value;
 
-    // Safe to use `ref` again here.
+    // 这里可以安全地再次使用 `ref`。
     ref.read(anotherProvider);
 
     return value;
@@ -263,7 +263,7 @@ If you need to, you can override `Notifier.updateShouldNotify` to customize the 
   
     @override
     bool updateShouldNotify(AsyncValue<Todo> previous, AsyncValue<Todo> next) {
-      // Custom implementation
+      // 自定义实现
       return true;
     }
   }
@@ -276,7 +276,7 @@ If you need to, you can override `Notifier.updateShouldNotify` to customize the 
   
     @override
     bool updateShouldNotify(AsyncValue<Todo> previous, AsyncValue<Todo> next) {
-      // Custom implementation
+      // 自定义实现
       return true;
     }
   }
@@ -350,7 +350,7 @@ Specifically, `ProviderRef.state`, `Ref.listenSelf` and `FutureProviderRef.futur
 <AutoSnippet
   language="dart"
   codegen={`
-  // Before:
+  // 之前：
   @riverpod
   Future<int> value(ValueRef ref) async {
     ref.listen(anotherProvider, (previous, next) {
@@ -368,7 +368,7 @@ Specifically, `ProviderRef.state`, `Ref.listenSelf` and `FutureProviderRef.futur
     return 0;
   }
   
-  // After
+  // 之后
   @riverpod
   class Value extends _$Value {
     @override
@@ -391,7 +391,7 @@ Specifically, `ProviderRef.state`, `Ref.listenSelf` and `FutureProviderRef.futur
   `}
   
   raw={`
-  // Before:
+  // 之前：
   final valueProvider = FutureProvider<int>((ref) async {
     ref.listen(anotherProvider, (previous, next) {
       ref.state++;
@@ -408,7 +408,7 @@ Specifically, `ProviderRef.state`, `Ref.listenSelf` and `FutureProviderRef.futur
     return 0;
   });
   
-  // After
+  // 之后
   class Value extends AsyncNotifier<int> {
     @override
     Future<int> build() async {
@@ -516,7 +516,7 @@ final provider = NotifierProvider.family<CounterNotifier, int, String>(CounterNo
    @override
 -  int build(String arg) {
 +  int build() {
-     // Use `arg` as needed
+     // 按需使用 `arg`
       return 0;
    }
 }
@@ -561,10 +561,10 @@ To migrate, you can catch the `ProviderException` and extract the original error
 try {
   await ref.read(myProvider.future);
 -} on NotFoundException {
--  // Handle NotFoundException
+-  // 处理 `NotFoundException`
 +} on ProviderException catch (e) {
 +  if (e.exception is NotFoundException) {
-+    // Handle NotFoundException
++    // 处理 `NotFoundException`
 +  }
 }
 ```
@@ -584,8 +584,8 @@ If you are using [AsyncValue] to check for errors, you don't need to change anyt
 ```dart
 AsyncValue<int> value = ref.watch(myProvider);
 if (value.error is NotFoundException) {
-  // Handle NotFoundException
-  // This still works today
+  // 处理 `NotFoundException`
+  // 这种写法目前仍然有效
 }
 ```
 :::

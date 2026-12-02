@@ -5,13 +5,13 @@ import { Link } from "/src/components/Link";
 import {
   AutoSnippet,
 } from "/src/components/CodeSnippet";
-import storage from '/docs/concepts2/offline/storage'
-import manualPersist from '/docs/concepts2/offline/manual_persist'
-import destroyKey from '/docs/concepts2/offline/destroy_key';
-import waitPersist from 'raw-loader!/docs/concepts2/offline/wait_persist.dart';
-import jsonPersist from 'raw-loader!/docs/concepts2/offline/json_persist.dart'
-import customDuration from 'raw-loader!/docs/concepts2/offline/custom_duration.dart';
-import inMemoryTest from 'raw-loader!/docs/concepts2/offline/in_memory_test.dart';
+import storage from './offline/storage'
+import manualPersist from './offline/manual_persist'
+import destroyKey from './offline/destroy_key';
+import waitPersist from 'raw-loader!./offline/wait_persist.dart';
+import jsonPersist from 'raw-loader!./offline/json_persist.dart'
+import customDuration from 'raw-loader!./offline/custom_duration.dart';
+import inMemoryTest from 'raw-loader!./offline/in_memory_test.dart';
 
 <!---
 Offline persistence is the ability to store the state of <Link documentID="concepts2/providers" />

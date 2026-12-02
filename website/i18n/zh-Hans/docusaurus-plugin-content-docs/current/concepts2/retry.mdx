@@ -53,12 +53,12 @@ will retry up to 5 times, with an exponential backoff starting at 200ms, and ign
 
 ```dart
 Duration? myRetry(int retryCount, Object error) {
-  // Stop retrying after 5 attempts
+  // 尝试 5 次后停止重试
   if (retryCount >= 5) return null;
-  // Ignore ProviderException
+  // 忽略 `ProviderException`
   if (error is ProviderException) return null;
 
-  return Duration(milliseconds: 200 * (1 << retryCount)); // Exponential backoff
+  return Duration(milliseconds: 200 * (1 << retryCount)); // 指数退避
 }
 ```
 
@@ -90,7 +90,7 @@ Or globally by passing it to <Link documentID="concepts2/containers" />:
 也可以传给 <Link documentID="concepts2/containers" />，从而全局生效：
 
 ```dart continued
-// For pure Dart code
+// 纯 Dart 代码
 final container = ProviderContainer(
   // highlight-next-line
   retry: myRetry,
@@ -98,7 +98,7 @@ final container = ProviderContainer(
 
 // ...
 
-// For Flutter code
+// Flutter 代码
 runApp(
   ProviderScope(
     // highlight-next-line
@@ -165,8 +165,8 @@ that a provider did not fail, but instead rethrow an exception from a failed pro
   
   @riverpod
   int myProvider(Ref ref) {
-    // This provider depends on a failed provider,
-    // and will therefore throw a ProviderException
+    // 该提供者程序依赖一个失败的提供者程序，
+    // 因此会抛出 ProviderException
     return ref.watch(failedProvider);
   }
   `}
@@ -176,8 +176,8 @@ that a provider did not fail, but instead rethrow an exception from a failed pro
   );
   
   final myProvider = Provider<int>(
-    // This provider depends on a failed provider,
-    // and will therefore throw a ProviderException
+    // 该提供者程序依赖一个失败的提供者程序，
+    // 因此会抛出 ProviderException
     (ref) => ref.watch(failedProvider),
   );
   `}

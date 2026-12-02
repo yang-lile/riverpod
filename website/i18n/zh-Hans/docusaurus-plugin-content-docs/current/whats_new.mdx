@@ -111,13 +111,13 @@ As a short demo, here's how you can use offline persistence:
   codegen={`
     @riverpod
     Future<JsonSqFliteStorage> storage(Ref ref) async {
-      // Initialize SQFlite. We should share the Storage instance between providers.
+      // 初始化 SQFlite。多个提供者程序之间应共享同一个 Storage 实例。
       return JsonSqFliteStorage.open(
         join(await getDatabasesPath(), 'riverpod.db'),
       );
     }
     
-    /// A serializable Todo class. We're using Freezed for simple serialization.
+    /// 可序列化的 Todo 类。这里用 Freezed 来简化序列化。
     @freezed
     abstract class Todo with _$Todo {
       const factory Todo({
@@ -134,46 +134,46 @@ As a short demo, here's how you can use offline persistence:
     class TodosNotifier extends _$TodosNotifier {
       @override
       FutureOr<List<Todo>> build() async {
-        // We call persist at the start of our 'build' method.
-        // This will:
-        // - Read the DB and update the state with the persisted value the first
-        //   time this method executes.
-        // - Listen to changes on this provider and write those changes to the DB.
+        // 在 build 方法开头调用 persist。
+        // 它会：
+        // - 在该方法首次执行时读取数据库，
+        //   并用持久化的值更新状态。
+        // - 监听这个提供者程序的变化，并把变化写入数据库。
         persist(
-          // We pass our JsonSqFliteStorage instance. No need to "await" the Future.
-          // Riverpod will take care of that.
+          // 传入 JsonSqFliteStorage 实例。无需 await 这个 Future，
+          // Riverpod 会处理好。
           ref.watch(storageProvider.future),
-          // By default, state is cached offline only for 2 days.
-          // We can optionally uncomment the following line to change cache duration.
+          // 默认情况下，状态只会离线缓存 2 天。
+          // 可以取消注释下面这行来修改缓存时长。
           // options: const StorageOptions(cacheTime: StorageCacheTime.unsafe_forever),
         );
   
-        // We asynchronously fetch todos from the server.
-        // During the await, the persisted todo list will be available.
-        // After the network request completes, the server state will take precedence
-        // over the persisted state.
+        // 异步从服务器获取 todo。
+        // 在 await 期间，可以使用持久化的 todo 列表。
+        // 网络请求完成后，服务器返回的状态
+        // 会优先于持久化的状态。
         final todos = await fetchTodos();
         return todos;
       }
   
       Future<void> add(Todo todo) async {
-        // When modifying the state, no need for any extra logic to persist the change.
-        // Riverpod will automatically cache the new state and write it to the DB.
+        // 修改状态时，无需额外逻辑来持久化这次变化。
+        // Riverpod 会自动缓存新状态并写入数据库。
         state = AsyncData([...await future, todo]);
       }
     }
   `}
   
   raw={`
-  // A example showcasing JsonSqFliteStorage without code generation.
+  // 不使用代码生成时 JsonSqFliteStorage 的示例。
   final storageProvider = FutureProvider<JsonSqFliteStorage>((ref) async {
-    // Initialize SQFlite. We should share the Storage instance between providers.
+    // 初始化 SQFlite。多个提供者程序之间应共享同一个 Storage 实例。
     return JsonSqFliteStorage.open(
       join(await getDatabasesPath(), 'riverpod.db'),
     );
   });
   
-  /// A serializable Todo class.
+  /// 可序列化的 Todo 类。
   class Todo {
     const Todo({
       required this.id,
@@ -205,20 +205,20 @@ As a short demo, here's how you can use offline persistence:
   class TodosNotifier extends AsyncNotifier<List<Todo>>{
     @override
     FutureOr<List<Todo>> build() async {
-      // We call persist at the start of our 'build' method.
-      // This will:
-      // - Read the DB and update the state with the persisted value the first
-      //   time this method executes.
-      // - Listen to changes on this provider and write those changes to the DB.
+      // 在 build 方法开头调用 persist。
+      // 它会：
+      // - 在该方法首次执行时读取数据库，
+      //   并用持久化的值更新状态。
+      // - 监听这个提供者程序的变化，并把变化写入数据库。
       persist(
-        // We pass our JsonSqFliteStorage instance. No need to "await" the Future.
-        // Riverpod will take care of that.
+        // 传入 JsonSqFliteStorage 实例。无需 await 这个 Future，
+        // Riverpod 会处理好。
         ref.watch(storageProvider.future),
-        // A unique key for this state.
-        // No other provider should use the same key.
+        // 这个状态的唯一键。
+        // 其他提供者程序不应使用相同的键。
         key: 'todos',
-        // By default, state is cached offline only for 2 days.
-        // We can optionally uncomment the following line to change cache duration.
+        // 默认情况下，状态只会离线缓存 2 天。
+        // 可以取消注释下面这行来修改缓存时长。
         // options: const StorageOptions(cacheTime: StorageCacheTime.unsafe_forever),
         encode: jsonEncode,
         decode: (json) {
@@ -229,17 +229,17 @@ As a short demo, here's how you can use offline persistence:
         },
       );
   
-        // We asynchronously fetch todos from the server.
-        // During the await, the persisted todo list will be available.
-        // After the network request completes, the server state will take precedence
-        // over the persisted state.
+        // 异步从服务器获取 todo。
+        // 在 await 期间，可以使用持久化的 todo 列表。
+        // 网络请求完成后，服务器返回的状态
+        // 会优先于持久化的状态。
         final todos = await fetchTodos();
         return todos;
     }
   
     Future<void> add(Todo todo) async {
-      // When modifying the state, no need for any extra logic to persist the change.
-      // Riverpod will automatically cache the new state and write it to the DB.
+      // 修改状态时，无需额外逻辑来持久化这次变化。
+      // Riverpod 会自动缓存新状态并写入数据库。
       state = AsyncData([...await future, todo]);
     }
   }
@@ -299,29 +299,29 @@ After that, your UI can use `ref.listen`/`ref.watch` to listen to the state of m
 class AddTodoButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Listen to the status of the "addTodo" side-effect
+    // 监听 “addTodo” 副作用的状态
     final addTodo = ref.watch(addTodoMutation);
 
     return switch (addTodo) {
-      // No side-effect is in progress
-      // Let's show a submit button
+      // 当前没有正在进行的副作用
+      // 显示一个提交按钮
       MutationIdle() => ElevatedButton(
-        // Trigger the side-effect on click
+        // 点击时触发副作用
         onPressed: () {
-          // TODO see explanation after the code snippet
+          // TODO 见代码片段后的说明
         },
         child: const Text('Submit'),
       ),
-      // The side-effect is in progress. We show a spinner
+      // 副作用正在进行中，显示加载指示器
       MutationPending() => const CircularProgressIndicator(),
-      // The side-effect failed. We show a retry button
+      // 副作用失败，显示重试按钮
       MutationError() => ElevatedButton(
         onPressed: () {
-          // TODO see explanation after the code snippet
+          // TODO 见代码片段后的说明
         },
         child: const Text('Retry'),
       ),
-      // The side-effect was successful. We show a success message
+      // 副作用执行成功，显示成功提示
       MutationSuccess() => const Text('Todo added!'),
     };
   }
@@ -338,8 +338,8 @@ followed:
 ElevatedButton(
   onPressed: () {
     addTodoMutation.run(ref, (tsx) async {
-      // This is where we run our side-effect.
-      // Here, we can obtain a Notifier using the transaction and call a method on it.
+      // 在这里执行副作用。
+      // 可以通过事务获取通知者程序，并调用它的方法。
       await tsx.get(todoListProvider.notifier).addTodo('New Todo');
     });
   },
@@ -378,9 +378,9 @@ This can be customized for all providers on [ProviderContainer]/[ProviderScope] 
 void main() {
   runApp(
     ProviderScope(
-      // You can customize the retry logic, such as to skip
-      // specific errors or add a limit to the number of retries
-      // or change the delay
+      // 可以自定义重试逻辑，例如跳过
+      // 特定错误、限制重试次数，
+      // 或者修改延迟时间
       retry: (retryCount, error) {
         if (error is SomeSpecificError) return null;
         if (retryCount > 5) return null;
@@ -399,9 +399,9 @@ void main() {
 ```dart
 void main() {
   final container = ProviderContainer(
-    // You can customize the retry logic, such as to skip
-    // specific errors or add a limit to the number of retries
-    // or change the delay
+    // 可以自定义重试逻辑，例如跳过
+    // 特定错误、限制重试次数，
+    // 或者修改延迟时间
     retry: (retryCount, error) {
       if (error is SomeSpecificError) return null;
       if (retryCount > 5) return null;
@@ -475,13 +475,13 @@ You can use it to check if a provider is still mounted after an async operation:
     List<Todo> build() => [];
     
     Future<void> addTodo(String title) async {
-      // Post the new todo to the server
+      // 把新的 todo 提交到服务器
       final newTodo = await api.addTodo(title);
-      // Check if the provider is still mounted
-      // after the async operation
+      // 异步操作结束后，
+      // 检查提供者程序是否仍处于挂载状态
       if (!ref.mounted) return;
     
-      // If it is, update the state
+      // 如果是，就更新状态
       state = [...state, newTodo];
     }
   }
@@ -493,13 +493,13 @@ You can use it to check if a provider is still mounted after an async operation:
     List<Todo> build() => [];
     
     Future<void> addTodo(String title) async {
-      // Post the new todo to the server
+      // 把新的 todo 提交到服务器
       final newTodo = await api.addTodo(title);
-      // Check if the provider is still mounted
-      // after the async operation
+      // 异步操作结束后，
+      // 检查提供者程序是否仍处于挂载状态
       if (!ref.mounted) return;
     
-      // If it is, update the state
+      // 如果是，就更新状态
       state = [...state, newTodo];
     }
   }
@@ -554,7 +554,7 @@ With 3.0, all `ref.listen` listeners can be manually paused/resumed on demand:
 final subscription = ref.listen(
   todoListProvider,
   (previous, next) {
-    // Do something with the new value
+    // 使用新值做些处理
   },
 );
 
@@ -826,7 +826,7 @@ use a custom implementation:
   
     @override
     bool updateShouldNotify(AsyncValue<Todo> previous, AsyncValue<Todo> next) {
-      // Custom implementation
+      // 自定义实现
       return true;
     }
   }
@@ -839,7 +839,7 @@ use a custom implementation:
   
     @override
     bool updateShouldNotify(AsyncValue<Todo> previous, AsyncValue<Todo> next) {
-      // Custom implementation
+      // 自定义实现
       return true;
     }
   }
@@ -876,8 +876,8 @@ You can use [Ref.mounted] to check if a Ref/Notifier is still usable.
 ```dart
 final provider = FutureProvider<int>((ref) async {
   await Future.delayed(Duration(seconds: 1));
-  // Abort the provider if it has been disposed during the await.
-  // You can throw whatever you want and ignore this exception in your error reporting tools.
+  // 如果提供者程序在 await 期间已被释放，就中止它。
+  // 可以抛出任意对象，并在错误上报工具中忽略这个异常。
   if (!ref.mounted) throw MyException();
   return 42;
 });
@@ -904,10 +904,10 @@ Before, if a provider threw an error, Riverpod would sometimes rethrow that erro
   // ...
   ElevatedButton(
     onPressed: () async {
-      // This will rethrow the StateError
+      // 这里会重新抛出 StateError
       ref.read(exampleProvider).requireValue;
     
-      // This also rethrows the StateError
+      // 这里同样会重新抛出 StateError
       await ref.read(exampleProvider.future);
     },
     child: Text('Click me'),
@@ -922,10 +922,10 @@ Before, if a provider threw an error, Riverpod would sometimes rethrow that erro
   // ...
   ElevatedButton(
     onPressed: () async {
-      // This will rethrow the StateError
+      // 这里会重新抛出 StateError
       ref.read(exampleProvider).requireValue;
     
-      // This also rethrows the StateError
+      // 这里同样会重新抛出 StateError
       await ref.read(exampleProvider.future);
     },
     child: Text('Click me'),
@@ -972,12 +972,12 @@ final class MyObserver extends ProviderObserver {
   @override
   void providerDidFail(ProviderObserverContext context, Object error, StackTrace stackTrace) {
     if (error is ProviderException) {
-      // The provider didn't fail directly, but instead depends on a failed provider.
-      // The error was therefore already logged.
+      // 该提供者程序本身没有失败，而是依赖了一个失败的提供者程序。
+      // 因此这个错误已经记录过了。
       return;
     }
 
-    // Log the error
+    // 记录错误
     print('Provider failed: $error');
   }
 }
@@ -991,7 +991,7 @@ Riverpod 内部的自动重试机制也用到了这一点。默认的自动重�
 
 ```dart
 ProviderContainer(
-  // Example of the default retry behavior
+  // 默认重试行为的示例
   retry: (retryCount, error) {
     if (error is ProviderException) return null;
 
@@ -1060,11 +1060,11 @@ class MyWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TickerMode(
-      enabled: false, // This will pause the listeners
+      enabled: false, // 这会暂停监听器
       child: Consumer(
         builder: (context, ref, child) {
-          // This "watch" will be paused
-          // until TickerMode is set to true
+          // 这里的 “watch” 会被暂停，
+          // 直到 `TickerMode` 被设为 true
           final value = ref.watch(myProvider);
           return Text(value.toString());
         },
@@ -1216,28 +1216,28 @@ Consider:
     ref.onDispose(() => print('disposed'));
     ref.onCancel(() => print('paused'));
     ref.onResume(() => print('resumed'));
-    // A stream that emits a value every second
+    // 每秒发出一个值的流
     return Stream.periodic(Duration(seconds: 1), (i) => i);
   }
   
   @riverpod
   Future<int> asynchronousExample(Ref ref) async {
     print('Before async gap');
-    // An async gap inside a provider ; typically an API call.
-    // This will dispose the "autoDispose" provider
-    // before the async operation is completed
+    // 提供者程序内部的异步间隙，通常是一次 API 调用。
+    // 这会在异步操作完成之前
+    // 释放 “autoDispose” 提供者程序
     await null;
     
     print('after async gap');
-    // We listen to our auto-dispose provider
-    // after the async operation
+    // 在异步操作之后
+    // 监听自动释放的提供者程序
     return ref.watch(autoDisposeProvider.future);
   }
   
   void main() {
     final container = ProviderContainer();
-    // This will print 'disposed' every second,
-    // and will constantly print 0
+    // 这会每秒打印一次 'disposed'，
+    // 并且始终打印 0
     container.listen(asynchronousExampleProvider, (_, value) {
       if (value is AsyncData) print('\${value.value}\\n----');
     });
@@ -1249,27 +1249,27 @@ Consider:
     ref.onDispose(() => print('disposed'));
     ref.onCancel(() => print('paused'));
     ref.onResume(() => print('resumed'));
-    // A stream that emits a value every second
+    // 每秒发出一个值的流
     return Stream.periodic(Duration(seconds: 1), (i) => i);
   });
   
   final asynchronousExampleProvider = FutureProvider<int>((ref) async {
     print('Before async gap');
-    // An async gap inside a provider ; typically an API call.
-    // This will dispose the "autoDispose" provider
-    // before the async operation is completed
+    // 提供者程序内部的异步间隙，通常是一次 API 调用。
+    // 这会在异步操作完成之前
+    // 释放 “autoDispose” 提供者程序
     await null;
     
     print('after async gap');
-    // We listen to our auto-dispose provider
-    // after the async operation
+    // 在异步操作之后
+    // 监听自动释放的提供者程序
     return ref.watch(autoDisposeProvider.future);
   });
   
   void main() {
     final container = ProviderContainer();
-    // This will print 'disposed' every second,
-    // and will constantly print 0
+    // 这会每秒打印一次 'disposed'，
+    // 并且始终打印 0
     container.listen(asynchronousExampleProvider, (_, value) {
       if (value is AsyncData) print('\${value.value}\\n----');
     });
@@ -1283,14 +1283,14 @@ If you run this on [Dartpad](https://dartpad.dev/), you will see that its prints
 如果你在 [Dartpad](https://dartpad.dev/) 上运行这段代码，会看到它打印出：
 
 ```
-// First print
+// 第一次打印
 Before async gap
 after async gap
 0
----- // Second and after prints
+---- // 第二次及之后的打印
 paused
 Before async gap
-disposed // The 'autoDispose' provider was disposed during the async gap!
+disposed // 'autoDispose' 提供者程序在异步间隙中被释放了！
 after async gap
 0
 ----
@@ -1300,7 +1300,7 @@ disposed
 after async gap
 0
 ----
-... // And so on every second
+... // 之后每秒依此类推
 ```
 
 <!---
@@ -1329,7 +1329,7 @@ The exact same code will now instead print:
 现在，完全相同的代码会打印出：
 
 ```
-// First print
+// 第一次打印
 Before async gap
 after async gap
 0
@@ -1346,7 +1346,7 @@ after async gap
 resumed
 2
 ----
-... // And so on every second
+... // 之后每秒依此类推
 ```
 
 <!---
@@ -1374,9 +1374,9 @@ try {
 } on ProviderException catch (e) {
   switch (e.exception) {
     case SomeSpecificError():
-      // Handle the specific error
+      // 处理特定错误
     default:
-      // Handle other errors
+      // 处理其他错误
       rethrow;
   }
 }
@@ -1405,9 +1405,9 @@ It creates a new container, and automatically disposes it after the test ends.
 void main() {
   test('My test', () {
     final container = ProviderContainer.test();
-    // Use the container
+    // 使用容器
     // ...
-    // The container is automatically disposed after the test ends
+    // 测试结束后容器会自动释放
   });
 }
 ```
@@ -1447,8 +1447,8 @@ use the original implementation of the notifier.
       final container = ProviderContainer.test(
         overrides: [
           myProvider.overrideWithBuild((ref, self) {
-            // Mock the build method to start at 42.
-            // The "increment" method is unaffected.
+            // 模拟 build 方法，让初始值为 42。
+            // increment 方法不受影响。
             return 42;
           }),
         ],
@@ -1472,8 +1472,8 @@ use the original implementation of the notifier.
       final container = ProviderContainer.test(
         overrides: [
           myProvider.overrideWithBuild((ref, self) {
-            // Mock the build method to start at 42.
-            // The "increment" method is unaffected.
+            // 模拟 build 方法，让初始值为 42。
+            // increment 方法不受影响。
             return 42;
           }),
         ],
@@ -1507,8 +1507,8 @@ They are finally back!
     void main() {
       final container = ProviderContainer.test(
         overrides: [
-          // Initializes the provider with a value.
-          // Changing the override will update the value.
+          // 用一个值初始化提供者程序。
+          // 修改覆盖时会更新这个值。
           myFutureProvider.overrideWithValue(AsyncValue.data(42)),
         ],
       );
@@ -1523,8 +1523,8 @@ They are finally back!
     void main() {
       final container = ProviderContainer.test(
         overrides: [
-          // Initializes the provider with a value.
-          // Changing the override will update the value.
+          // 用一个值初始化提供者程序。
+          // 修改覆盖时会更新这个值。
           myFutureProvider.overrideWithValue(AsyncValue.data(42)),
         ],
       );
@@ -1630,7 +1630,7 @@ Consider:
 考虑以下代码：
 
 ```dart name=my_future
-// A typical "scoped provider"
+// 一个典型的 “作用域提供者程序”
 @Riverpod(dependencies: [])
 Future<int> myFuture(Ref ref) => throw UnimplementedError();
 ```
@@ -1660,10 +1660,10 @@ If neither of the following options are used, the provider will throw an error a
         overrides: [
           myFutureProvider.overrideWithValue(AsyncValue.data(42)),
         ],
-        // A consumer is necessary to access the overridden provider
+        // 需要一个消费者才能访问被覆盖的提供者程序
         child: Consumer(
           builder: (context, ref, child) {
-            // Use the provider
+            // 使用提供者程序
             final value = ref.watch(myFutureProvider);
             return Text(value.toString());
           },
@@ -1679,7 +1679,7 @@ If neither of the following options are used, the provider will throw an error a
   class MyWidget extends ConsumerWidget {
     @override
     Widget build(BuildContext context, WidgetRef ref) {
-      // Use the provider
+      // 使用提供者程序
       final value = ref.watch(myFutureProvider);
       return Text(value.toString());
     }
@@ -1706,7 +1706,7 @@ If neither of the following options are used, the provider will throw an error a
     class MyApp extends ConsumerWidget {
       @override
       Widget build(BuildContext context, WidgetRef ref) {
-         // MyApp indirectly uses scoped providers through MyWidget
+         // `MyApp` 通过 `MyWidget` 间接使用了作用域提供者程序
          return MyWidget();
       }
     }
@@ -1751,7 +1751,7 @@ If neither of the following options are used, the provider will throw an error a
       print('error');
     case AsyncLoading():
       print('loading');
-    // No default case needed
+    // 无需 default 分支
   }
   ```
 * `valueOrNull` 已重命名为 `value`。
@@ -1769,7 +1769,7 @@ If neither of the following options are used, the provider will throw an error a
       class MyNotifier extends _$MyNotifier {
         @override
         Future<User> build() async {
-          // You can optionally pass a "progress" to AsyncLoading
+          // 可以选择给 AsyncLoading 传入 progress
           state = AsyncLoading(progress: .0);
           await fetchSomething();
           state = AsyncLoading(progress: 0.5);
@@ -1783,7 +1783,7 @@ If neither of the following options are used, the provider will throw an error a
       class MyNotifier extends AsyncNotifier<User> {
         @override
         Future<User> build() async {
-          // You can optionally pass a "progress" to AsyncLoading
+          // 可以选择给 AsyncLoading 传入 progress
           state = AsyncLoading(progress: .0);
           await fetchSomething();
           state = AsyncLoading(progress: 0.5);
@@ -1809,10 +1809,10 @@ It is now possible to "unsubscribe" to the various life-cycles listeners:
   codegen={`
     @riverpod
     Future<int> example(Ref ref) {
-      // onDispose and other life-cycle listeners return a function
-      // to remove the listener.
+      // onDispose 等生命周期监听器会返回一个函数，
+      // 用于移除该监听器。
       final removeListener = ref.onDispose(() => print('dispose));
-      // Simply call the function to remove the listener:
+      // 调用这个函数即可移除监听器：
       removeListener();
       
       // ...
@@ -1821,10 +1821,10 @@ It is now possible to "unsubscribe" to the various life-cycles listeners:
   
   raw={`
     final exampleProvider = FutureProvider<int>((ref) {
-      // onDispose and other life-cycle listeners return a function
-      // to remove the listener.
+      // onDispose 等生命周期监听器会返回一个函数，
+      // 用于移除该监听器。
       final removeListener = ref.onDispose(() => print('dispose));
-      // Simply call the function to remove the listener:
+      // 调用这个函数即可移除监听器：
       removeListener();
        
       // ...
@@ -1849,7 +1849,7 @@ When using `Ref.listen`, you can optionally specify `weak: true`:
     Future<int> example(Ref ref) {
       ref.listen(
         anotherProvider,
-        // Specify the flag
+        // 指定该标志
         weak: true,
         (previous, next) {},
       );
@@ -1862,7 +1862,7 @@ When using `Ref.listen`, you can optionally specify `weak: true`:
     final exampleProvider = FutureProvider<int>((ref) {
       ref.listen(
         anotherProvider,
-        // Specify the flag
+        // 指定该标志
         weak: true,
         (previous, next) {},
       );

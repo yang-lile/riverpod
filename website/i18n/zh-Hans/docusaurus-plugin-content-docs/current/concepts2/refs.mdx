@@ -57,7 +57,7 @@ the initializer function, or as a property of Notifier classes.
   codegen={`
   @riverpod
   int myProvider(Ref ref) {
-    // ref is available here
+    // 这里可以使用 ref
     ...
   }
   
@@ -65,7 +65,7 @@ the initializer function, or as a property of Notifier classes.
   class MyNotifier extends _$MyNotifier {
     @override
     int build() {
-      // this.ref is available anywhere inside notifiers
+      // 在通知者程序内部任何地方都可以使用 this.ref
       ref.watch(someProvider);
       ...
     }
@@ -73,7 +73,7 @@ the initializer function, or as a property of Notifier classes.
   `}
   raw={`
   final myProvider = Provider<int>((ref) {
-    // ref is available here
+    // 这里可以使用 ref
     ...
   });
   
@@ -82,7 +82,7 @@ the initializer function, or as a property of Notifier classes.
   class MyNotifier extends Notifier<int> {
     @override
     int build() {
-      // this.ref is available anywhere inside notifiers
+      // 在通知者程序内部任何地方都可以使用 this.ref
       ref.watch(someProvider);
       ...
     }
@@ -98,7 +98,7 @@ To obtain a [Ref] inside widgets, you need <Link documentID="concepts2/consumers
 ```dart
 Consumer(
   builder: (context, ref, _) {
-    // ref is available here
+    // 这里可以使用 ref
     final value = ref.watch(myProvider);
     return Text('$value');
   },
@@ -121,7 +121,7 @@ In that case, simply pass the ref you obtained from your widget/provider to your
 
 ```dart
 void myFunction(WidgetRef ref) {
-  // You can pass the ref around!
+  // ref 可以随意传递！
 }
 
 // ...
@@ -129,7 +129,7 @@ void myFunction(WidgetRef ref) {
 Consumer(
   builder: (context, ref, _) {
     return ElevatedButton(
-      onPressed: () => myFunction(ref), // Pass the ref to your function
+      onPressed: () => myFunction(ref), // 把 ref 传给你的函数
       child: Text('Click me'),
     );
   },
@@ -311,7 +311,7 @@ This method is useful when you want to perform a side-effect when a provider's s
   @riverpod
   int example(Ref ref) {
     ref.listen(tickProvider, (previous, next) {
-      // This is called whenever tickProvider changes
+      // 每当 tickProvider 变化时都会调用这里
       print('Tick changed from $previous to $next');
     });
   
@@ -321,7 +321,7 @@ This method is useful when you want to perform a side-effect when a provider's s
   raw={`
   final exampleProvider = Provider<int>((ref) {
     ref.listen(tickProvider, (previous, next) {
-      // This is called whenever tickProvider changes
+      // 每当 tickProvider 变化时都会调用这里
       print('Tick changed from $previous to $next');
     });
   
@@ -334,7 +334,7 @@ This method is useful when you want to perform a side-effect when a provider's s
 Consumer(
   builder: (context, ref, _) {
     ref.listen(tickProvider, (previous, next) {
-      // This is called whenever tickProvider changes
+      // 每当 `tickProvider` 变化时都会调用这里
       print('Tick changed from $previous to $next');
     });
   
@@ -377,8 +377,8 @@ Consumer(
   builder: (context, ref, _) {
     return ElevatedButton(
       onPressed: () {
-        // Reset the tick provider
-        // This will restart the tick from 0
+        // 重置 tick 提供者程序
+        // tick 会从 0 重新开始
         ref.invalidate(tickProvider);
       },
       child: Text('Reset Tick'),
@@ -438,7 +438,7 @@ Consumer(
   builder: (context, ref, _) {
     return ElevatedButton(
       onPressed: () {
-        // Read the current tick value
+        // 读取当前的 tick 值
         final tick = ref.read(tickProvider);
         print('Current tick: $tick');
       },
@@ -466,14 +466,14 @@ Either use [Ref.watch] anyway (as the difference is negligible) or use [select]:
 ```dart no-analyze
 Consumer(
   builder: (context, ref, _) {
-    // ❌ Don't use "read" as a mean to ignore changes
+    // ❌ 不要用 `read` 来忽略变化
     final tick = ref.read(tickProvider);
 
-    // ✅ Use "watch" to listen to changes.
-    // This shouldn't be a bottle-neck in your apps. Do not over-optimize.
+    // ✅ 用 `watch` 来监听变化。
+    // 这不会成为应用的性能瓶颈，不要过度优化。
     final tick = ref.watch(tickProvider);
 
-    // ✅ Use "select" to only listen to the specific part of the state you care about
+    // ✅ 用 `select` 只监听你关心的那部分状态
     final isEven = ref.watch(
       tickProvider.select((tick) => tick.isEven),
     );
@@ -509,7 +509,7 @@ Listeners are methods with a name that starts with `on`, such as [onDispose] or 
   @riverpod
   int counter(Ref ref) {
     ref.onDispose(() {
-      // This is called when the provider is disposed
+      // 提供者程序被释放时会调用这里
       print('Counter provider is being disposed');
     });
     
@@ -519,7 +519,7 @@ Listeners are methods with a name that starts with `on`, such as [onDispose] or 
   raw={`
   final counterProvider = Provider<int>((ref) {
     ref.onDispose(() {
-      // This is called when the provider is disposed
+      // 提供者程序被释放时会调用这里
       print('Counter provider is being disposed');
     });
     
@@ -549,7 +549,7 @@ final unregister = ref.onDispose(() {
   print('This will never be called');
 });
 
-// This will unregister the "onDispose" listener
+// 这会注销 `onDispose` 监听器
 unregister();
 ```
 :::

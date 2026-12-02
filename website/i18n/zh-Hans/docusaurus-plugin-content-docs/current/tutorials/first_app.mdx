@@ -227,7 +227,7 @@ Here's the updated `main` function:
   raw={`
 void main() {
   runApp(
-    // Add ProviderScope above your app
+    // 在应用外层添加 ProviderScope
     // highlight-next-line
     const ProviderScope(
       child: MyApp(),
@@ -336,7 +336,7 @@ as this logic is closely related to the `Joke` class.
   final dio = Dio();
   
   Future<Joke> fetchRandomJoke() async {
-    // Fetching a random joke from a public API
+    // 从公共 API 获取一个随机笑话
     final response = await dio.get<Map<String, Object?>>(
       'https://official-joke-api.appspot.com/random_joke',
     );
@@ -387,7 +387,7 @@ many times we access to the value, the network request will only be performed on
   title="lib/joke.dart"
   raw={`
   final randomJokeProvider = FutureProvider<Joke>((ref) async {
-    // Using the fetchRandomJoke function to get a random joke
+    // 使用 fetchRandomJoke 函数获取一个随机笑话
     return fetchRandomJoke();
   });
   `}
@@ -565,13 +565,13 @@ A common way to use it when combined with `AsyncValue` is as follows:
 
 ```dart
 switch (asyncValue) {
-  // If "value" is non-null, it means that we have some data.
+  // 如果 `value` 不为 null，说明我们已经拿到了数据。
   case AsyncValue(:final value?):
     return Text(value);
-  // If "error" is non-null, it means that the operation failed.
+  // 如果 `error` 不为 null，说明操作失败了。
   case AsyncValue(error: != null):
     return Text('Error: ${asyncValue.error}');
-  // If we're neither in data state nor in error state, then we're in loading state.
+  // 既不是数据状态也不是错误状态，那就是加载状态。
   case AsyncValue():
     return const CircularProgressIndicator();
 }
@@ -606,19 +606,19 @@ We can now update our `Stack` to display the joke, loading indicator, or error m
     alignment: Alignment.center,
     children: [
       switch (randomJoke) {
-        // When the request completes successfully, we display the joke.
+        // 请求成功完成时，显示笑话。
         AsyncValue(:final value?) => SelectableText(
           '$\{value.setup}\\n\\n$\{value.punchline}',
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 24),
         ),
-        // On error, we display a simple error message.
+        // 出错时，显示一条简单的错误信息。
         AsyncValue(error: != null) => const Text('Error fetching joke'),
-        // While the request is loading, we display a progress indicator.
+        // 请求加载中时，显示进度指示器。
         AsyncValue() => const CircularProgressIndicator(),
       },
   
-      // <code for the button remains unchanged>
+      // <按钮的代码保持不变>
     ],
   );
 `}
@@ -709,7 +709,7 @@ Our updated `Stack` should look like this:
 return Stack(
   alignment: Alignment.center,
   children: [
-    // During the second request, we show a special loading indicator
+    // 在第二次请求期间，显示一个特殊的加载指示器
     // highlight-next-line
     if (randomJoke.isRefreshing)
       const Positioned(
@@ -719,7 +719,7 @@ return Stack(
         child: LinearProgressIndicator(),
       ),
 
-    // Show the data and button like before
+    // 像之前一样显示数据和按钮
   ],
 );
 ```

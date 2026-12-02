@@ -64,12 +64,12 @@ would be:
 因此，上面 Provider 示例在 Riverpod 中的等价写法是：
 
 ```dart
-// Providers are now top-level variables
+// 提供者程序现在是顶层变量
 final counterProvider = ChangeNotifierProvider<Counter>((ref) => Counter());
 
 void main() {
   runApp(
-    // This widget enables Riverpod for the entire project
+    // 这个 widget 为整个项目启用 Riverpod
     ProviderScope(
       child: MyApp(),
     ),

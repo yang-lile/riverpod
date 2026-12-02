@@ -8,7 +8,7 @@
       "source_commit": "1ca79f598ba8741f079b8c1c87b9ffc5fd1aa0ba"
     },
     "concepts/about_code_generation": {
-      "source_commit": "69a506f9095a2768383c27024f3e9e2d632f0093"
+      "source_commit": "7a13c83c6698691d123875d853e56ed61e36e7bb"
     },
     "concepts/about_hooks": {
       "source_commit": "cca264d8d6eeacfd0e650f89c8c1c3017ae4c75c"
@@ -50,7 +50,7 @@
       "source_commit": "cca264d8d6eeacfd0e650f89c8c1c3017ae4c75c"
     },
     "from_provider/motivation/motivation": {
-      "source_commit": "b087ab1741319193cd40533cd714e0b491071635"
+      "source_commit": "7a13c83c6698691d123875d853e56ed61e36e7bb"
     },
     "from_provider/provider_vs_riverpod": {
       "source_commit": "4d2e535cfff5f578a2735289237c07a10bde56d2"
@@ -62,7 +62,7 @@
       "source_commit": "723a3802a6b8e2f430d701c2cffbaf7a58db3681"
     },
     "how_to/eager_initialization": {
-      "source_commit": "69a506f9095a2768383c27024f3e9e2d632f0093"
+      "source_commit": "cd42fdb1926ae3cde6aaa1a23a61c35aa5e6af0d"
     },
     "how_to/pull_to_refresh": {
       "source_commit": "723a3802a6b8e2f430d701c2cffbaf7a58db3681"
@@ -74,7 +74,7 @@
       "source_commit": "cca264d8d6eeacfd0e650f89c8c1c3017ae4c75c"
     },
     "introduction/getting_started": {
-      "source_commit": "a04d7798405e5f94db8c01fe3a1d0a1ed9b446df"
+      "source_commit": "7a13c83c6698691d123875d853e56ed61e36e7bb"
     },
     "migration/0.13.0_to_0.14.0": {
       "source_commit": "cca264d8d6eeacfd0e650f89c8c1c3017ae4c75c"
@@ -83,10 +83,10 @@
       "source_commit": "cca264d8d6eeacfd0e650f89c8c1c3017ae4c75c"
     },
     "migration/from_change_notifier": {
-      "source_commit": "69a506f9095a2768383c27024f3e9e2d632f0093"
+      "source_commit": "488a408f4974d0c1c081f00bf70063951afa237d"
     },
     "migration/from_state_notifier": {
-      "source_commit": "523296804948d7d8eada27b14907d93a5945e5d6"
+      "source_commit": "7a13c83c6698691d123875d853e56ed61e36e7bb"
     },
     "root/do_dont": {
       "source_commit": "4d2e535cfff5f578a2735289237c07a10bde56d2"
@@ -100,5 +100,8 @@
     "whats_new": {
       "source_commit": "cca264d8d6eeacfd0e650f89c8c1c3017ae4c75c"
     }
-  }
+  },
+  "code_comment_keep_english": [
+    "Hello world"
+  ]
 }

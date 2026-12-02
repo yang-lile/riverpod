@@ -6,11 +6,11 @@ version: 2
 import { Link } from "/src/components/Link";
 import { AutoSnippet } from "/src/components/CodeSnippet";
 import homeScreen from "!raw-loader!/docs/how_to/cancel/home_screen.dart";
-import extension from "!raw-loader!/docs/how_to/cancel/extension.dart";
+import extension from "!raw-loader!./cancel/extension.dart";
 import detailScreen from "/docs/how_to/cancel/detail_screen";
-import detailScreenCancel from "/docs/how_to/cancel/detail_screen_cancel";
-import detailScreenDebounce from "/docs/how_to/cancel/detail_screen_debounce";
-import providerWithExtension from "/docs/how_to/cancel/provider_with_extension";
+import detailScreenCancel from "./cancel/detail_screen_cancel";
+import detailScreenDebounce from "./cancel/detail_screen_debounce";
+import providerWithExtension from "./cancel/provider_with_extension";
 
 <!---
 As applications grow in complexity, it's common to have multiple network requests

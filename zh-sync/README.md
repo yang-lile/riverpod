@@ -40,6 +40,7 @@ zh-hans-upstream-<hash> 上游镜像 + 只覆盖 website/i18n/zh-Hans（+ 重新
 | `upstream_pr.sh` | 翻译有差异时生成 `zh-hans-upstream-<hash>`，检查后开 fork 内草稿 PR（`zh-upstream-pr.yml` 调用） |
 | `merge_upstream.sh` | 同步 PR 有冲突时，在本地合并上游（翻译保留本仓库版本） |
 | `../.github/workflows/zh-sync.yml` | 每天运行 `sync_upstream.sh`，也可手动触发 |
+| `../.github/workflows/zh-check.yml` | 推送或 PR 改动译文时校验：改动过的文档必须完整（含代码注释和片段副本）并构建通过 |
 | `../.github/workflows/zh-upstream-pr.yml` | `zh-sync.yml` 成功后自动运行 `upstream_pr.sh`，也可手动触发 |
 
 ## 为什么以英文为准
@@ -84,7 +85,8 @@ zh-upstream-pr.yml（每次同步后自动运行，或在 Actions 页面手动�
 
 ```bash
 python3 zh-sync/zh_sync.py status            # 哪些文档需要处理（--all 包含已同步的）
-python3 zh-sync/zh_sync.py show concepts2/refs   # 具体哪几行英文要翻译、哪几段中文过时、结构问题
+python3 zh-sync/zh_sync.py show concepts2/refs   # 具体哪几行英文要翻译、哪几段中文过时、结构问题、未翻译的代码注释
+python3 zh-sync/zh_sync.py snip concepts2/refs   # 为含英文注释的代码片段建立中文副本（之后翻译副本里的注释）
 python3 zh-sync/zh_sync.py diff concepts2/refs   # 自上次同步以来英文的 git diff
 # ……按 STYLE.md 修改译文，直到 show 不再报问题……
 python3 zh-sync/zh_sync.py mark concepts2/refs   # 记录同步点 + 同步 version + 刷新术语角标

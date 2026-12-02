@@ -22,10 +22,11 @@ website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/<id>.mdx
    - `import x from "./providers/foo";`（位于 `docs/concepts2/providers.mdx`）
      → `import x from "/docs/concepts2/providers/foo";`
    - `"!!raw-loader!./foo.dart"` → `"!!raw-loader!/docs/<目录>/foo.dart"`
+   - 例外：代码片段有中文副本时，import 用指向副本的相对路径（见第 7 节，`snip` 会自动改好）。
    - `/src/...`、`@site/...`、`@theme/...` 不变。
 3. 英文开头的 `<!-- Examples can assume: ... -->` 只给上游的 Dart 片段分析用，译文**不需要**保留。
-4. **代码块**（```` ``` ````）原样复制，包括 fence 上的标记（如 ```` ```dart no-analyze ````、
-   ```` ```dart name=xxx ````）。代码注释保持英文（减少以后同步的工作量）。
+4. **代码块**（```` ``` ````）复制后只翻译注释，代码和 fence 上的标记（如 ```` ```dart no-analyze ````、
+   ```` ```dart name=xxx ````）保持原样。注释的规则见第 7 节。
 5. **组件**（`<Tabs>`、`<TabItem>`、`<AutoSnippet ... />`、`<Link documentID=... />`、`<Legend ... />`、
    `<CodeBlock>` 等）的标签和属性原样保留。跨多行的组件（例如 `<Legend code={...} items={[ <>文字</> ]} />`）
    里面的文字可以翻译，但模板字符串（反引号里的代码）必须原样保留。
@@ -124,3 +125,22 @@ when called with the same parameters.
 
 链接写 fork 的地址，`upstream_pr.sh` 生成上游分支时会自动换成 `rrousselGit/riverpod` 的地址。
 术语对照只能链接到 GitHub：Docusaurus 只为英文里存在的文档生成页面，只放在 zh-Hans 目录里的页面不会出现在网站上。
+
+## 7. 代码注释
+
+代码里的英文注释也要翻译，包括 mdx 代码块里的注释和 import 进来的代码片段里的注释。**代码本身一个字符都不能改。**
+
+- 注释符号和缩进保留（`//`、`///`、`/* */`、行尾注释），多行注释可以按中文重新断行。
+- 原样保留：`// {@template x}`、`// {@endtemplate}`、`/* SNIPPET START */`、`/* SNIPPET END */`、`// ignore: ...`、
+  `// ignore_for_file: ...`、`// dart format off/on`、`// highlight-next-line` / `highlight-start` / `highlight-end`（Docusaurus 代码高亮标记）；注释掉的代码；注释里的 API 名和引号中的程序输出。
+- **import 进来的片段**：英文片段在 `website/docs/` 下，不能直接改。运行 `python3 zh-sync/zh_sync.py snip <id>`，
+  它会把含英文注释的片段（只看 `/* SNIPPET START */` 到 `/* SNIPPET END */` 之间实际显示的部分）复制到译文目录下的对应位置，
+  并把译文的 import 改成指向副本的相对路径，然后翻译副本里的注释即可。已有的副本不会被覆盖。
+- 为什么不用上游的 `{@template}` + `translations={{...}}` 机制：只有约一半的英文注释包了 `{@template}`，
+  用它就得去改上游的英文片段，违背“只提交翻译”的原则；副本方式完全落在 `website/i18n/zh-Hans` 里。
+- `zh_sync.py` 会检查：
+  - 代码块和副本里是否还有英文注释（英文说明性文字；注释掉的代码、单个标识符、链接不算）；
+  - 副本去掉注释后是否与英文片段逐行一致；英文改了代码，副本也要同步改；
+  - 引用的英文片段有英文注释、却没有建立副本；
+  - 文档的英文版本包括它 import 的所有片段，片段有提交时文档会变成“待确认”，`diff <id>` 也会显示片段的改动。
+- 确实应该保留英文的注释（例如示例数据），把它加进 `state.json` 的 `code_comment_keep_english` 列表。

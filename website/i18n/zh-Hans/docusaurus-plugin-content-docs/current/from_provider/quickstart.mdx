@@ -44,7 +44,7 @@ Indeed, the following is perfectly fine to start with:
 实际上，像下面这样开始是完全可以的：
 
 ```dart name=my_notifier
-// If you have this...
+// 如果你有这样的代码……
 class MyNotifier extends ChangeNotifier {
   int state = 0;
 
@@ -54,7 +54,7 @@ class MyNotifier extends ChangeNotifier {
   }
 }
 
-// ... just add this!
+// ……只需加上这个！
 final myNotifierProvider = ChangeNotifierProvider<MyNotifier>((ref) {
   return MyNotifier();
 });

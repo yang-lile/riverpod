@@ -5,10 +5,10 @@ import { Link } from "/src/components/Link";
 import {
   AutoSnippet,
 } from "/src/components/CodeSnippet";
-import functionalFamily from '/docs/concepts2/family/functional';
-import notifierFamily from '/docs/concepts2/family/notifier';
-import singleOverride from 'raw-loader!/docs/concepts2/family/single_override.dart';
-import allOverride from 'raw-loader!/docs/concepts2/family/all_overrides.dart';
+import functionalFamily from './family/functional';
+import notifierFamily from './family/notifier';
+import singleOverride from 'raw-loader!./family/single_override.dart';
+import allOverride from 'raw-loader!./family/all_overrides.dart';
 import activeProviders from 'raw-loader!/docs/concepts2/family/all_of.dart';
 
 <!---
@@ -123,7 +123,7 @@ Therefore code such as the following is incorrect:
 所以像下面这样的代码是错误的：
 
 ```dart
-// Incorrect parameter, as `[1, 2, 3] != [1, 2, 3]`
+// 参数错误，因为 `[1, 2, 3] != [1, 2, 3]`
 ref.watch(myProvider([1, 2, 3]));
 ```
 
@@ -153,7 +153,7 @@ class Example extends ConsumerWidget {
     final user1 = ref.watch(userProvider('123'));
     final user2 = ref.watch(userProvider('456'));
 
-    // user1 and user2 are independent.
+    // user1 和 user2 彼此独立。
     return const Placeholder();
   }
 }

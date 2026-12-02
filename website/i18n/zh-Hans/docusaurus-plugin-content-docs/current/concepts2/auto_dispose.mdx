@@ -4,12 +4,12 @@ version: 2
 ---
 import { Link } from "/src/components/Link";
 import { AutoSnippet } from "/src/components/CodeSnippet";
-import onDisposeExample from "/docs/concepts2/auto_dispose/on_dispose_example";
-import invalidateExample from "!!raw-loader!/docs/concepts2/auto_dispose/invalidate_example.dart";
-import keepAlive from "/docs/concepts2/auto_dispose/keep_alive";
-import cacheForExtension from "!!raw-loader!/docs/concepts2/auto_dispose/cache_for_extension.dart";
-import cacheForUsage from "/docs/concepts2/auto_dispose/cache_for_usage";
-import invalidateFamilyExample from '/docs/concepts2/auto_dispose/invalidate_family_example'
+import onDisposeExample from "./auto_dispose/on_dispose_example";
+import invalidateExample from "!!raw-loader!./auto_dispose/invalidate_example.dart";
+import keepAlive from "./auto_dispose/keep_alive";
+import cacheForExtension from "!!raw-loader!./auto_dispose/cache_for_extension.dart";
+import cacheForUsage from "./auto_dispose/cache_for_usage";
+import invalidateFamilyExample from './auto_dispose/invalidate_family_example'
 
 <!---
 In Riverpod, it is possible to tell the framework to automatically
@@ -29,7 +29,7 @@ out in the annotation:
 -->
 如果使用代码生成，自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>默认是启用的，可以在注解中关闭：
 ```dart
-// Disable automatic disposal
+// 关闭自动释放
 @Riverpod(keepAlive: true)
 String helloWorld(Ref ref) => 'Hello world!';
 ```
@@ -41,7 +41,7 @@ when creating the provider:
 如果不使用代码生成，可以在创建提供者程序时传入 `isAutoDispose: true` 来启用：
 ```dart
 final helloWorldProvider = Provider<String>(
-  // Opt-in to automatic disposal
+  // 主动启用自动释放
   isAutoDispose: true,
   (ref) => 'Hello world!',
 );

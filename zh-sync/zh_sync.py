@@ -20,7 +20,9 @@ Commands (run from anywhere inside the repository):
   diff ID                            English git diff since the recorded sync commit
   mark ID... | --all-ok              Record docs as synced with the current English
   report --from REV --to REV         Markdown report of the English docs changed in a range
-  check                              Exit 1 if any translated doc has issues (for CI)
+  check [--changed-from REV]         Exit 1 if translated docs have issues (for CI)
+  snip ID...                         Copy snippets with English comments next to the translation
+  terms [ID...]                      Refresh the glossary footnotes
 """
 
 from __future__ import annotations
@@ -299,17 +301,231 @@ def import_target(stmt: str, doc: str) -> Optional[str]:
     return loader + target
 
 
+# --------------------------------------------------------------------------
+# code comments (inline code blocks and imported snippet files)
+
+# comment lines that are directives, not prose: kept verbatim and compared as code
+DIRECTIVE = re.compile(r"^\s*(//\s*(\{@template\b|\{@endtemplate\}|ignore\b|ignore_for_file\b|coverage:|dart format (off|on)\b|highlight-(next-line|start|end)\b|#(region|endregion))|/\*\s*(SNIPPET\s+(START|END)|highlight-(next-line|start|end))\s*\*/)")
+COMMENT_START = re.compile(r"//|/\*")
+
+
+def _string_mask(line: str) -> List[bool]:
+    """True for characters inside a '...' / "..." string literal (approximate)."""
+    mask, quote, i = [], None, 0
+    while i < len(line):
+        c = line[i]
+        if quote:
+            mask.append(True)
+            if c == "\\" and i + 1 < len(line):
+                mask.append(True)
+                i += 2
+                continue
+            if c == quote:
+                quote = None
+        else:
+            mask.append(False)
+            if c in "'\"":
+                quote = c
+                mask[-1] = True
+        i += 1
+    return mask
+
+
+def split_comments(lines: List[str]) -> Tuple[List[str], List[Tuple[int, str]]]:
+    """Split source lines into (code lines with comments removed, comments).
+    Comment-only lines are dropped from the code; directives stay code.
+    Comments are (0-based line index, text without the // or /* */ markers)."""
+    code: List[str] = []
+    comments: List[Tuple[int, str]] = []
+    in_block = False
+    for n, line in enumerate(lines):
+        if DIRECTIVE.match(line):
+            code.append(line.rstrip())
+            continue
+        rest, out = line, ""
+        while rest:
+            if in_block:
+                end = rest.find("*/")
+                text = rest if end < 0 else rest[:end]
+                text = re.sub(r"^\s*\*(?!/)", "", text).strip()
+                if text:
+                    comments.append((n, text))
+                if end < 0:
+                    rest = ""
+                else:
+                    in_block = False
+                    rest = rest[end + 2 :]
+                continue
+            mask = _string_mask(rest)
+            # a comment starts at the beginning of the line or after whitespace
+            # (so the "//" of "https://..." in YAML or prose is not one)
+            m = next((m for m in COMMENT_START.finditer(rest)
+                      if not mask[m.start()] and (m.start() == 0 or rest[m.start() - 1] in " \t")), None)
+            if not m:
+                out += rest
+                break
+            out += rest[: m.start()]
+            if m.group() == "//":
+                text = re.sub(r"^/+\s?", "", rest[m.start():]).strip()
+                if text:
+                    comments.append((n, text))
+                break
+            in_block = True
+            rest = rest[m.end():]
+        if out.strip():
+            code.append(out.rstrip())
+    return code, comments
+
+
+def is_prose_comment(text: str) -> bool:
+    """English prose that a reader should get in Chinese, as opposed to
+    commented-out code, a bare identifier or a URL."""
+    if CJK.search(text):
+        return False
+    words = re.findall(r"[A-Za-z]{2,}", text)
+    if len(words) < 2:
+        return False
+    s = text.strip()
+    if re.search(r"(;|\{|\}|\(\)|=>)\s*$", s) or re.match(r"^(final|const|var|return|await|class|import|@\w+)\b", s):
+        return False
+    if re.search(r"\w\(.*\)\s*[,;]?\s*$", s) and not re.search(r"[.!?。]\s*$", s):
+        return False  # commented-out call, e.g. "options: const StorageOptions(...),"
+    if re.fullmatch(r"\S*https?://\S+", s):
+        return False
+    return True
+
+
+def untranslated_comments(lines: List[str], keep: set) -> List[Tuple[int, str]]:
+    _, comments = split_comments(lines)
+    return [(n, c) for n, c in comments if is_prose_comment(c) and norm(c) not in keep]
+
+
+def shown_lines(text: str) -> List[str]:
+    """Lines of a snippet file that the site displays: between
+    /* SNIPPET START */ and /* SNIPPET END */ when present (see trimSnippet)."""
+    lines = text.split("\n")
+    start = next((k for k, l in enumerate(lines) if "/* SNIPPET START */" in l), -1)
+    end = next((k for k, l in enumerate(lines) if "/* SNIPPET END */" in l), len(lines))
+    return [""] * (start + 1) + lines[start + 1 : end]
+
+
+def snippet_comments_left(f: Path, keep: set) -> List[Tuple[int, str]]:
+    return untranslated_comments(shown_lines(f.read_text("utf-8")), keep)
+
+
 def code_key(block: str) -> Tuple[str, str]:
-    """(fence info, code) with indentation and `//` comments removed, so a
+    """(fence info, code) with indentation and comments removed, so a
     translated code comment or a re-indented block still matches."""
     lines = block.split("\n")
     info = lines[0].strip().lstrip("`~").strip()
-    body = []
-    for x in lines[1:-1]:
-        x = re.sub(r"(^|\s)//.*$", "", x).strip()
-        if x:
-            body.append(x)
-    return info, "\n".join(body)
+    code, _ = split_comments(lines[1:-1])
+    return info, "\n".join(x.strip() for x in code if x.strip())
+
+
+# --------------------------------------------------------------------------
+# imported snippets: website/docs/<dir>/<name>.dart or <dir>/<name>/index.ts(x)
+# (whose raw-loader imports are the snippet files). A zh-Hans copy lives at the
+# mirrored path under ZH_DIR and is imported with the same relative path as
+# the English doc uses; otherwise the translation imports /docs/... directly.
+
+SNIPPET_EXT = (".dart", ".ts", ".tsx", ".js", ".yaml", ".sh", ".json")
+
+
+def resolve_module(target: Path) -> Optional[Path]:
+    for cand in (target, *(target.with_name(target.name + x) for x in (".ts", ".tsx", ".js")),
+                 target / "index.ts", target / "index.tsx", target / "index.js"):
+        if cand.is_file():
+            return cand
+    return None
+
+
+def snippet_files(module: Path) -> List[Path]:
+    """The module itself plus, for an index.ts(x), the files it raw-loads."""
+    if module.suffix not in (".ts", ".tsx", ".js"):
+        return [module]
+    files = [module]
+    for m in re.findall(r"""raw-loader!(\.{1,2}/[^"']+)""", module.read_text("utf-8")):
+        f = (module.parent / m).resolve()
+        if f.is_file():
+            files.append(f)
+    return files
+
+
+def doc_snippets(i: str, translated: bool) -> List[Tuple[str, Path, Path]]:
+    """(import target as written, resolved module path, English counterpart)
+    for every local snippet import of a doc."""
+    path = zh_path(i) if translated else en_path(i)
+    if not path.exists():
+        return []
+    base_dir = (ROOT / (ZH_DIR if translated else EN_DIR) / i).parent
+    out = []
+    for _, stmt in parse(path.read_text("utf-8"), translated=translated).imports:
+        m = IMPORT_FROM.search(stmt)
+        if not m:
+            continue
+        target = (m.group(1) or m.group(2)).rsplit("!", 1)[-1]
+        if target.startswith("@site/"):
+            target = "/" + target[len("@site/") :]
+        if target.startswith("/docs/"):
+            module = resolve_module(ROOT / "website" / target.lstrip("/"))
+        elif target.startswith("."):
+            module = resolve_module((base_dir / target).resolve())
+        else:
+            continue
+        if not module:
+            continue
+        r = module.resolve().relative_to(ROOT.resolve()).as_posix()
+        if r.startswith(ZH_DIR + "/"):
+            en = ROOT / EN_DIR / r[len(ZH_DIR) + 1 :]
+        elif r.startswith(EN_DIR + "/"):
+            en = ROOT / r
+        else:
+            continue
+        out.append((target, ROOT / r, en))
+    return out
+
+
+def en_sources(i: str) -> List[Path]:
+    """The English doc and every snippet file it imports (for commit tracking)."""
+    files = [en_path(i)]
+    for _, module, _ in doc_snippets(i, translated=False):
+        files += snippet_files(module)
+    return sorted(set(files))
+
+
+def check_snippets(i: str, keep: set) -> List[str]:
+    issues: List[str] = []
+    for target, module, en_module in doc_snippets(i, translated=True):
+        is_copy = rel(module).startswith(ZH_DIR + "/")
+        if not is_copy:
+            n = sum(len(snippet_comments_left(f, keep)) for f in snippet_files(module))
+            if n:
+                issues.append(f"代码片段 `{target}` 有 {n} 行英文注释，需要中文副本：运行 `zh_sync.py snip {i}` 后翻译注释")
+            continue
+        if not en_module.exists():
+            issues.append(f"代码片段副本 `{rel(module)}` 对应的英文文件已不存在")
+            continue
+        en_files = {f.relative_to(en_module.parent): f for f in snippet_files(en_module)}
+        zh_files = {f.relative_to(module.parent): f for f in snippet_files(module)}
+        for name in sorted(set(en_files) | set(zh_files), key=str):
+            ef, zf = en_files.get(name), zh_files.get(name)
+            if not zf:
+                issues.append(f"代码片段副本缺少文件 `{rel(module.parent / name)}`（英文 `{rel(ef)}`）")
+                continue
+            if not ef:
+                issues.append(f"代码片段副本多余文件 `{rel(zf)}`（英文已删除？）")
+                continue
+            e_code, _ = split_comments(ef.read_text("utf-8").split("\n"))
+            z_lines = zf.read_text("utf-8").split("\n")
+            z_code, _ = split_comments(z_lines)
+            if e_code != z_code:
+                diff = next((k for k, (a, b) in enumerate(zip(e_code, z_code)) if a != b), min(len(e_code), len(z_code)))
+                issues.append(f"代码片段副本 `{rel(zf)}` 去掉注释后与英文 `{rel(ef)}` 不一致（第 {diff + 1} 行代码起），"
+                              "英文代码改了的话请把改动同步到副本")
+            left = snippet_comments_left(zf, keep)
+            if left:
+                issues.append(f"代码片段副本 `{rel(zf)}` 还有 {len(left)} 行英文注释未翻译（第 {left[0][0] + 1} 行：{left[0][1][:60]}）")
+    return issues
 
 
 # --------------------------------------------------------------------------
@@ -337,6 +553,7 @@ class Analysis:
     en_commit: Optional[str] = None
     commits_since: int = 0
     reasons: List[str] = field(default_factory=list)
+    comments_left: int = 0
 
 
 def group_hunks(items: List[Tuple[int, str]], gap: int = 2) -> List[Hunk]:
@@ -369,7 +586,8 @@ def analyze(i: str, state: dict) -> Analysis:
         return Analysis(i, "orphan", reasons=["英文原文已不存在"])
     en_p = parse(en.read_text("utf-8"), translated=False)
     a = Analysis(i, "missing", en_version=as_int(en_p.fm.get("version")))
-    a.en_commit = last_commit(en)
+    sources = [rel(p) for p in en_sources(i)]
+    a.en_commit = git("log", "-1", "--format=%H", "--", *sources, check=False).strip() or None
     if not zh.exists():
         a.reasons.append("尚未翻译")
         return a
@@ -432,9 +650,34 @@ def analyze(i: str, state: dict) -> Analysis:
     if [t for _, t in en_p.admonitions] != [t for _, t in zh_p.admonitions]:
         a.structure.append("提示块（:::）的数量或类型与英文不一致")
 
+    keep = set(state.get("code_comment_keep_english", []))
+    for ln, c in zh_p.code:
+        if c.startswith("```js-top"):
+            continue
+        left = untranslated_comments(c.split("\n")[1:-1], keep)
+        if left:
+            a.comments_left += len(left)
+            a.structure.append(f"译文第 {ln} 行的代码块还有 {len(left)} 行英文注释未翻译（{left[0][1][:60]}）")
+    # code passed inline to components: <AutoSnippet raw={`...`} />, <Legend code={`...`} />
+    inline = re.compile(r"=\{\s*`(.*?)`\s*\}", re.S)
+    en_inline = [split_comments(m.group(1).split("\n"))[0] for m in inline.finditer(en.read_text("utf-8"))]
+    zh_inline = [split_comments(m.group(1).split("\n"))[0] for m in inline.finditer(zh.read_text("utf-8"))]
+    norm_code = lambda c: [x.strip() for x in c if x.strip()]
+    if [norm_code(c) for c in en_inline] != [norm_code(c) for c in zh_inline]:
+        a.structure.append("组件内联代码（`={`...`}`）去掉注释后与英文不一致（数量、顺序或代码有差异）")
+    for m in inline.finditer(zh.read_text("utf-8")):
+        if re.search(r"(?<!\\)`", m.group(1)):
+            ln = zh.read_text("utf-8")[: m.start()].count("\n") + 1
+            a.structure.append(f"译文第 {ln} 行组件内联代码里出现了未转义的反引号（会提前结束模板字符串），注释里的 API 名不要加反引号")
+        left = untranslated_comments(m.group(1).split("\n"), keep)
+        if left:
+            ln = zh.read_text("utf-8")[: m.start()].count("\n") + 1
+            a.structure.append(f"译文第 {ln} 行组件内联代码还有 {len(left)} 行英文注释未翻译（{left[0][1][:60]}）")
+    a.structure += check_snippets(i, keep)
+
     a.synced_commit = state["docs"].get(i, {}).get("source_commit")
     if a.synced_commit and a.en_commit and a.synced_commit != a.en_commit:
-        out = git("rev-list", "--count", f"{a.synced_commit}..{a.en_commit}", "--", rel(en), check=False)
+        out = git("rev-list", "--count", f"{a.synced_commit}..{a.en_commit}", "--", *sources, check=False)
         a.commits_since = as_int(out.strip())
 
     if a.zh_version < a.en_version:
@@ -587,7 +830,7 @@ def cmd_diff(args) -> int:
         print("state.json 没有这篇文档的同步记录，请用 --since <commit> 指定起点。", file=sys.stderr)
         return 1
     sys.stdout.write(git("diff", "--color=auto" if sys.stdout.isatty() else "--no-color",
-                         base, "HEAD", "--", rel(en_path(args.id))))
+                         base, "HEAD", "--", *[rel(p) for p in en_sources(args.id)]))
     return 0
 
 
@@ -634,13 +877,95 @@ def cmd_mark(args) -> int:
     return rc
 
 
+def changed_docs(rev: str) -> List[str]:
+    """zh-Hans docs touched since `rev`: changed .mdx files, plus docs that
+    import a changed snippet copy."""
+    files = [ROOT / f for f in git("diff", "--name-only", rev, "HEAD", "--", ZH_DIR).split()]
+    en_ids, _ = all_ids()
+    ids = {doc_id(f, ROOT / ZH_DIR) for f in files if f.suffix == ".mdx"}
+    copies = {f.resolve() for f in files if f.suffix != ".mdx"}
+    if copies:
+        for i in en_ids:
+            for _, module, _ in doc_snippets(i, translated=True):
+                if any(f.resolve() in copies for f in snippet_files(module)):
+                    ids.add(i)
+    return sorted(i for i in ids if i in en_ids)
+
+
 def cmd_check(args) -> int:
+    """Without --changed-from: exit 1 if any translated doc is outdated.
+    With --changed-from REV (CI): only docs whose translation changed since REV
+    must be complete (status ok: fully translated incl. code comments, marked,
+    term footnotes up to date); the others are reported but do not fail."""
     state = load_state()
     en_ids, _ = all_ids()
-    bad = [a for a in (analyze(i, state) for i in en_ids) if a.status == "outdated"]
-    for a in bad:
-        print(f"{a.id}: {'；'.join(a.reasons)}")
-    return 1 if bad else 0
+    if not args.changed_from:
+        bad = [a for a in (analyze(i, state) for i in en_ids) if a.status == "outdated"]
+        for a in bad:
+            print(f"{a.id}: {'；'.join(a.reasons)}")
+        return 1 if bad else 0
+    ids = changed_docs(args.changed_from)
+    if not ids:
+        print("本次没有改动译文。")
+        return 0
+    rc = 0
+    for i in ids:
+        a = analyze(i, state)
+        text = zh_path(i).read_text("utf-8") if zh_path(i).exists() else ""
+        problems = list(a.reasons) if a.status != "ok" else []
+        if text and annotate_terms(text) != text:
+            problems.append("术语角标不是最新的（运行 zh_sync.py terms）")
+        if problems:
+            rc = 1
+            print(f"::error title=zh-Hans {i}::{STATUS_LABEL[a.status]}：{'；'.join(problems)}")
+            print(render_detail(a))
+        else:
+            print(f"✅ {i}")
+    return rc
+
+
+def cmd_snip(args) -> int:
+    """Create zh-Hans copies of the snippets a doc imports that contain English
+    comments, and point the translation's imports at them (same relative path
+    as the English doc). Existing copies are never overwritten."""
+    state = load_state()
+    keep = set(state.get("code_comment_keep_english", []))
+    rc = 0
+    for i in args.ids:
+        zh = zh_path(i)
+        if not zh.exists():
+            print(f"跳过 {i}：尚未翻译", file=sys.stderr)
+            rc = 1
+            continue
+        text = zh.read_text("utf-8")
+        for target, module, en_module in doc_snippets(i, translated=True):
+            if rel(module).startswith(ZH_DIR + "/"):
+                continue  # already a copy
+            files = snippet_files(module)
+            if not any(snippet_comments_left(f, keep) for f in files):
+                continue
+            for f in files:
+                dst = ROOT / ZH_DIR / rel(f)[len(EN_DIR) + 1 :]
+                if not dst.exists():
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_text(f.read_text("utf-8"), "utf-8")
+                    print(f"  复制 {rel(f)} → {rel(dst)}")
+            # point the import at the copy, relative to the translation
+            copy = ROOT / ZH_DIR / rel(module)[len(EN_DIR) + 1 :]
+            if module.name.startswith("index.") and not target.endswith(module.name):
+                copy = copy.parent
+            relative = os.path.relpath(copy, zh.parent).replace(os.sep, "/")
+            if not relative.startswith("."):
+                relative = "./" + relative
+            for _, stmt in parse(text, True).imports:
+                m = IMPORT_FROM.search(stmt)
+                spec = m and (m.group(1) or m.group(2))
+                if spec and spec.rsplit("!", 1)[-1] == target:
+                    loader = spec[: len(spec) - len(target)]
+                    text = text.replace(stmt, stmt.replace(spec, loader + relative), 1)
+        zh.write_text(text, "utf-8")
+        print(f"{i}：已建立片段副本，接下来翻译副本和代码块里的注释，用 show 检查")
+    return rc
 
 
 def cmd_report(args) -> int:
@@ -846,7 +1171,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     s.set_defaults(fn=cmd_terms)
 
     s = sub.add_parser("check", help="有需更新的已翻译文档时返回 1")
+    s.add_argument("--changed-from", help="（CI）只要求自该提交以来改动过的译文完整无误")
     s.set_defaults(fn=cmd_check)
+
+    s = sub.add_parser("snip", help="为文档引用的、含英文注释的代码片段建立中文副本，并改用相对路径 import")
+    s.add_argument("ids", nargs="+")
+    s.set_defaults(fn=cmd_snip)
 
     s = sub.add_parser("report", help="某个提交区间内英文文档的变更报告（Markdown）")
     s.add_argument("--from", dest="from_rev", required=True)

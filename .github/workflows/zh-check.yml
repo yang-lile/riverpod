@@ -1,0 +1,87 @@
+# Fork-only (yang-lile/riverpod): validate the zh-Hans translation on every
+# push / PR to master that touches it.
+#
+# Docs whose translation changed (the .mdx or one of its code snippet copies)
+# must be complete: every paragraph translated, structure identical to English,
+# code comments in code blocks and snippet copies translated, snippet copies
+# identical to the English code once comments are stripped, `mark`ed, term
+# footnotes up to date. The zh-Hans site must build. Other docs are only listed
+# in the job summary. Nothing here touches the upstream repository.
+name: zh-Hans translation check
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "website/i18n/zh-Hans/**"
+      - "zh-sync/**"
+  pull_request:
+    branches: [master]
+    paths:
+      - "website/i18n/zh-Hans/**"
+      - "zh-sync/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository != 'rrousselGit/riverpod'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine the comparison base
+        id: base
+        run: |
+          case "${{ github.event_name }}" in
+            pull_request) base="${{ github.event.pull_request.base.sha }}" ;;
+            push)         base="${{ github.event.before }}" ;;
+            *)            base="" ;;
+          esac
+          if [ -n "$base" ] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then base=""; fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          if [ -n "$base" ] && git diff --quiet "$base" HEAD -- website/i18n/zh-Hans; then
+            echo "zh_changed=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "zh_changed=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check changed translations (incl. code comments and snippet copies)
+        run: |
+          if [ -n "${{ steps.base.outputs.base }}" ]; then
+            python3 zh-sync/zh_sync.py check --changed-from "${{ steps.base.outputs.base }}"
+          else
+            # manual run: every translated doc must be up to date
+            python3 zh-sync/zh_sync.py check
+          fi
+
+      - name: Translation status summary
+        if: always()
+        run: |
+          {
+            echo "## zh-Hans 翻译状态"
+            echo
+            python3 zh-sync/zh_sync.py status --all
+            echo
+            echo "### 界面文案"
+            echo
+            python3 zh-sync/zh_sync.py ui
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v4
+        if: steps.base.outputs.zh_changed == '1'
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: website/yarn.lock
+
+      - name: Build the zh-Hans site
+        if: steps.base.outputs.zh_changed == '1'
+        working-directory: website
+        run: |
+          yarn install --frozen-lockfile
+          npx docusaurus build --locale zh-Hans

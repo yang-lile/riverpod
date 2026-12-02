@@ -59,7 +59,7 @@ class WidgetState extends ConsumerState<MyWidget> {
   @override
   void initState() {
     super.initState();
-    // Bad: the provider should initialize itself
+    // 错误：提供者程序应该自行初始化
     ref.read(myProvider).init();
   }
 
@@ -205,7 +205,7 @@ see <Link documentID="concepts2/mutations"/>.
 final submitProvider = FutureProvider((ref) async {
   final formState = ref.watch(formStateProvider);
 
-  // Bad: Providers should not be used for "write" operations.
+  // 错误：提供者程序不应该用于“写”操作。
   return http.post(Uri.parse('https://my-api.com'), body: formState.toJson());
 });
 ```
@@ -239,7 +239,7 @@ final provider = Provider((ref) => 42);
 
 // ...
 
-// OK because the provider is known statically
+// 可以，因为提供者程序是静态已知的
 ref.watch(provider);
 ```
 
@@ -255,7 +255,7 @@ class Example extends ConsumerWidget {
 
   @override
   Widget build(context, ref) {
-    // Bad because static analysis cannot know what `provider` is
+    // 错误，因为静态分析无法知道 `provider` 是什么
     ref.watch(provider);
     // ...
     return const Placeholder();
@@ -289,7 +289,7 @@ final provider = Provider<String>((ref) => 'Hello world');
 
 ```dart
 class Example {
-  // Unsupported operation. Could cause memory leaks and unexpected behaviors.
+  // 不支持的操作，可能导致内存泄漏和意外行为。
   final provider = Provider<String>((ref) => 'Hello world');
 }
 ```

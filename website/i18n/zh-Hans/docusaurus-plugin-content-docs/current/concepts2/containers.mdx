@@ -5,8 +5,8 @@ import { Link } from "/src/components/Link";
 import {
   AutoSnippet,
 } from "/src/components/CodeSnippet";
-import allProviders from 'raw-loader!/docs/concepts2/containers/all_providers.dart';
-import familyProviders from 'raw-loader!/docs/concepts2/containers/all_providers_family.dart';
+import allProviders from 'raw-loader!./containers/all_providers.dart';
+import familyProviders from 'raw-loader!./containers/all_providers_family.dart';
 
 <!---
 [ProviderContainer] is _the_ central piece of Riverpod's architecture.  
@@ -55,7 +55,7 @@ void main() {
     });
     print('Counter starts at ${sub.read()}');
   } finally {
-    // Dispose the container when done
+    // 用完后释放容器
     container.dispose();
   }
 }
@@ -74,10 +74,10 @@ This will automatically dispose the container when the test ends.
 
 ```dart
 test('Counter starts at 0 and can be incremented', () {
-  // No need to dispose the container when the test ends
+  // 测试结束时无需手动释放容器
   final container = ProviderContainer.test();
 
-  // Use the container to test your providers
+  // 使用容器测试你的提供者程序
 });
 ```
 :::
@@ -140,7 +140,7 @@ void main() {
         builder: (context, ref, _) {
           final counter = ref.watch(counterProvider);
 
-          // TODO use "counter"
+          // TODO 使用 `counter`
           return const Placeholder();
         },
       ),
@@ -162,7 +162,7 @@ If we got rid of that requirement, we could imagine a world where we could write
 如果去掉这个限制，我们可以想象这样一种写法：
 
 ```dart no-analyze
-print(helloWorldProvider.value); // Prints "Hello world!"
+print(helloWorldProvider.value); // 打印 "Hello world!"
 ```
 
 <!---

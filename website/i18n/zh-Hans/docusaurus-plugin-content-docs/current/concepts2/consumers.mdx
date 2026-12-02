@@ -26,15 +26,15 @@ Consumers come in a few different flavors, mostly for personal preference. You w
 - [Consumer]，一个“builder”式的 widget（类似于 [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)）。
   它让 widget 无需继承 `StatelessWidget` 或 `StatefulWidget` 以外的类，就能与提供者程序交互。
   ```dart
-  // We subclass StatelessWidget as usual
+  // 照常继承 `StatelessWidget`
   class MyWidget extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
-      // A FutureBuilder-like widget
+      // 一个类似 `FutureBuilder` 的 widget
       return Consumer(
-        // The "builder" callback gives us a "ref" parameter
+        // `builder` 回调会提供一个 `ref` 参数
         builder: (context, ref, _) {
-          // We can use that "ref" to listen to providers
+          // 可以用这个 `ref` 来监听提供者程序
           final value = ref.watch(myProvider);
           return Text(value.toString());
         },
@@ -52,12 +52,12 @@ Consumers come in a few different flavors, mostly for personal preference. You w
   你不再继承 `StatelessWidget`，而是继承 `ConsumerWidget`。它的行为完全相同，
   只是 `build` 会额外接收一个 [WidgetRef] 参数。
   ```dart
-  // We subclass ConsumerWidget instead of StatelessWidget
+  // 继承 `ConsumerWidget`，而不是 `StatelessWidget`
   class MyWidget extends ConsumerWidget {
-    // "build" receives an extra parameter
+    // `build` 会多接收一个参数
     @override
     Widget build(BuildContext context, WidgetRef ref) {
-      // We can use that "ref" to listen to providers
+      // 可以用这个 `ref` 来监听提供者程序
       final value = ref.watch(myProvider);
       return Text(value.toString());
     }
@@ -75,17 +75,17 @@ Consumers come in a few different flavors, mostly for personal preference. You w
   也不再继承 `State`，而是继承 [ConsumerState]。
   唯一的不同之处在于 [ConsumerState] 拥有一个 `ref` 属性。
   ```dart
-  // We subclass ConsumerStatefulWidget instead of StatefulWidget
+  // 继承 `ConsumerStatefulWidget`，而不是 `StatefulWidget`
   class MyWidget extends ConsumerStatefulWidget {
     @override
     ConsumerState<MyWidget> createState() => _MyWidgetState();
   }
-  // We subclass ConsumerState instead of State
+  // 继承 `ConsumerState`，而不是 `State`
   class _MyWidgetState extends ConsumerState<MyWidget> {
-    // A "this.ref" property is available
+    // 可以使用 `this.ref` 属性
     @override
     Widget build(BuildContext context) {
-      // We can use that "ref" to listen to providers
+      // 可以用这个 `ref` 来监听提供者程序
       final value = ref.watch(myProvider);
       return Text(value.toString());
     }

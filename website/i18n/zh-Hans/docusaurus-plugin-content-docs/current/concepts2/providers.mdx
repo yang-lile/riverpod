@@ -63,9 +63,9 @@ to access the same value:
 <AutoSnippet
   language="dart"
   codegen={`
-  // The equivalent of our fetchUser function, but the result is cached.
-  // This will generate a "userProvider". Using it multiple times will
-  // return the same value.
+  // 相当于我们的 fetchUser 函数，但结果会被缓存。
+  // 这会生成一个 userProvider。多次使用它，
+  // 得到的都是同一个值。
   @riverpod
   Future<User> user(Ref ref) async {
     final response = await http.get(Uri.parse('https://api.example.com/user/123'));
@@ -73,8 +73,8 @@ to access the same value:
   }
   `}
   raw={`
-  // The equivalent of our fetchUser function, but the result is cached.
-  // Using userProvider multiple times will return the same value.
+  // 相当于我们的 fetchUser 函数，但结果会被缓存。
+  // 多次使用 userProvider，得到的都是同一个值。
   final userProvider = FutureProvider<User>((ref) async {
     final response = await http.get(Uri.parse('https://api.example.com/user/123'));
     return User.fromJson(response.body);
@@ -170,8 +170,8 @@ This is similar to a private setter ("unmodifiable" providers)
 则让它们可以从外部修改。  
 这类似于私有的 setter（“不可修改”的提供者程序）
 ```dart
-// _state is internally modifiable
-// but cannot be modified externally
+// `_state` 在内部可以修改，
+// 但在外部无法修改
 var _state = 0;
 int get state => _state;
 ```
@@ -181,7 +181,7 @@ VS a public setter ("modifiable" providers)
 -->
 与公开的 setter（“可修改”的提供者程序）之间的区别
 ```dart
-// Anything can modify "state"
+// 任何地方都可以修改 `state`
 var state = 0;
 ```
 
@@ -692,10 +692,10 @@ class Example extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer(
       builder: (context, ref, _) {
-        // Obtain the value of the provider
+        // 获取提供者程序的值
         final helloWorld = ref.watch(helloWorldProvider);
 
-        // Use the value in the UI
+        // 在 UI 中使用这个值
         return Text(helloWorld);
       },
     );

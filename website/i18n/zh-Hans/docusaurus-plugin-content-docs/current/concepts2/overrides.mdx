@@ -52,9 +52,9 @@ void main() {
   runApp(
     ProviderScope(
       overrides: [
-        // Your overrides are defined here.
-        // The following shows how to override a "counter provider"
-        // to use a different initial value.
+        // 在这里定义你的覆盖。
+        // 下面演示如何覆盖一个 “计数器提供者程序”，
+        // 让它使用不同的初始值。
         counterProvider.overrideWith((ref) => 42),
       ],
       child: MyApp(),
@@ -68,9 +68,9 @@ void main() {
 ```dart
 final container = ProviderContainer(
   overrides: [
-    // Your overrides are defined here.
-    // The following shows how to override a "counter provider"
-    // to use a different initial value.
+    // 在这里定义你的覆盖。
+    // 下面演示如何覆盖一个 “计数器提供者程序”，
+    // 让它使用不同的初始值。
     counterProvider.overrideWith((ref) => 42),
   ]
 );

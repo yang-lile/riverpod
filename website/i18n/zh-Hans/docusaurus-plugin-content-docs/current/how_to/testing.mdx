@@ -4,17 +4,17 @@ version: 4
 ---
 
 import { AutoSnippet } from "/src/components/CodeSnippet";
-import unitTest from "!!raw-loader!/docs/how_to/testing/unit_test.dart";
+import unitTest from "!!raw-loader!./testing/unit_test.dart";
 import widgetTest from "!!raw-loader!/docs/how_to/testing/widget_test.dart";
-import fullWidgetTest from "!!raw-loader!/docs/how_to/testing/full_widget_test.dart";
+import fullWidgetTest from "!!raw-loader!./testing/full_widget_test.dart";
 import testerContainer from "!!raw-loader!/docs/how_to/testing/tester_container.dart";
-import providerToMock from "/docs/how_to/testing/provider_to_mock";
-import mockProvider from "!!raw-loader!/docs/how_to/testing/mock_provider.dart";
-import autoDisposeListen from "!!raw-loader!/docs/how_to/testing/auto_dispose_listen.dart";
+import providerToMock from "./testing/provider_to_mock";
+import mockProvider from "!!raw-loader!./testing/mock_provider.dart";
+import autoDisposeListen from "!!raw-loader!./testing/auto_dispose_listen.dart";
 import listenProvider from "!!raw-loader!/docs/how_to/testing/listen_provider.dart";
-import awaitFuture from "!!raw-loader!/docs/how_to/testing/await_future.dart";
-import notifierMock from "/docs/how_to/testing/notifier_mock";
-import notifierUsage from "!!raw-loader!/docs/how_to/testing/notifier_usage.dart";
+import awaitFuture from "!!raw-loader!./testing/await_future.dart";
+import notifierMock from "./testing/notifier_mock";
+import notifierUsage from "!!raw-loader!./testing/notifier_usage.dart";
 
 <!---
 A core part of the Riverpod API is the ability to test your providers in isolation.
