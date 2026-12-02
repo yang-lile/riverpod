@@ -201,7 +201,7 @@ Let's go further down and highlight more differences and similarities.
 <!---
 Another important difference is how families and auto dispose is handled with the new APIs.
 -->
-另一个重要的区别在于新 API 处理 family 和自动处置的方式。
+另一个重要的区别在于新 API 处理 family 和自动释放的方式。
 
 <!---
 Modifications are explicitly stated inside the class; any parameters are directly injected in the
@@ -265,7 +265,7 @@ Finally, it is still possible to write `ref.onDispose` in its _provider_, showin
 sparse the logic can be with this API; potentially, the developer might have to look into eight (8!)
 different places to understand this Notifier behavior!
 -->
-在这里，如果 `durationProvider` 更新，`MyNotifier` 会进行处置：
+在这里，如果 `durationProvider` 更新，`MyNotifier` 会进行释放：
 然后重新实例化其实例，然后重新初始化其内部状态。  
 此外，与其他提供者程序不同的是，`dispose` 回调将在类中单独定义。  
 最后，仍然可以在其 _provider_ 中编写 `ref.onDispose`，
@@ -287,7 +287,7 @@ These ambiguities are solved with `Riverpod 2.0`.
 callback that gets called *before disposing of itself*.
 -->
 `StateNotifier` 的 `dispose` 方法指的是通知者程序本身的 dispose 事件，
-也就是*在自行处置之前*调用的回调。
+也就是*在自行释放之前*调用的回调。
 
 <!---
 `(Async)Notifier`s don't have this property, since *they don't get disposed of on rebuild*; only
@@ -297,8 +297,8 @@ In the new notifiers, dispose lifecycles are taken care of in only _one_ place, 
 This simplifies the API, and hopefully the DX, so that there is only _one_ place to look at to
 understand lifecycle side-effects: its `build` method.
 -->
-`(Async)Notifier` 没有此属性，因为*它们在重建时不会被处置*；只有他们的内部状态是。  
-在新的通知者程序中，处置生命周期仅在_一个_地方处理，通过 `ref.onDispose`
+`(Async)Notifier` 没有此属性，因为*它们在重建时不会被释放*；只有他们的内部状态是。  
+在新的通知者程序中，释放生命周期仅在_一个_地方处理，通过 `ref.onDispose`
 （和其他），就像任何其他提供者程序一样。
 这简化了 API，希望也提高了开发体验，这样只需查看_一个_地方
 即可了解生命周期的副作用：它的 `build` 方法。

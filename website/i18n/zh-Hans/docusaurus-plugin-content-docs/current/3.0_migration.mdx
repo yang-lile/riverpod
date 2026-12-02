@@ -160,7 +160,7 @@ class MyWidget extends StatelessWidget {
 <!---
 ## Using a Ref after the provider is disposed now throws
 -->
-## 在提供者程序处置后使用 Ref 现在会抛出异常 {#using-a-ref-after-the-provider-is-disposed-now-throws}
+## 在提供者程序释放后使用 Ref 现在会抛出异常 {#using-a-ref-after-the-provider-is-disposed-now-throws}
 
 <!---
 In Riverpod 3.0, using a [Ref] after its provider has been disposed throws an
@@ -168,16 +168,16 @@ In Riverpod 3.0, using a [Ref] after its provider has been disposed throws an
 an `await`, if the provider was disposed (for example rebuilt, or no longer
 listened) while the asynchronous operation was still pending.
 -->
-在 Riverpod 3.0 中，在提供者程序被处置后继续使用其 [Ref]，会抛出
+在 Riverpod 3.0 中，在提供者程序被释放后继续使用其 [Ref]，会抛出
 `UnmountedRefException`。最常见的情形是在 `await` 之后使用 `Ref`，
-而提供者程序在异步操作尚未完成时就已经被处置了（例如被重建，或不再被监听）。
+而提供者程序在异步操作尚未完成时就已经被释放了（例如被重建，或不再被监听）。
 
 <!---
 In Riverpod 2.0, this did not throw. The new behavior is intentional: continuing
 to use a disposed `Ref` would otherwise silently run stale logic and hide
 life-cycle bugs.
 -->
-在 Riverpod 2.0 中，这不会抛出异常。新行为是有意为之的：否则继续使用已处置的
+在 Riverpod 2.0 中，这不会抛出异常。新行为是有意为之的：否则继续使用已释放的
 `Ref` 会悄无声息地执行过时的逻辑，掩盖生命周期相关的 bug。
 
 <!---
@@ -301,7 +301,7 @@ In the scenario where you didn't use a `Notifier`, you can refactor your provide
 For the sake of [mutations](./whats_new.mdx#mutations-experimental), 
 the [ProviderObserver] interface has changed slightly.
 -->
-为了支持[变更（mutation）](./whats_new.mdx#mutations-experimental)，
+为了支持[突变（mutation）](./whats_new.mdx#mutations-experimental)，
 [ProviderObserver] 的接口略有调整。
 
 <!---
@@ -311,7 +311,7 @@ This object contains both the container, provider, and extra information (such a
 -->
 原先 [ProviderContainer] 和 [ProviderBase] 是两个独立的参数，
 现在改为传入单个 `ProviderObserverContext` 对象。
-该对象包含容器、提供者程序以及额外信息（例如关联的变更）。
+该对象包含容器、提供者程序以及额外信息（例如关联的突变）。
 
 <!---
 To migrate, you need to update all methods of your observers like so:
@@ -459,7 +459,7 @@ The auto-dispose feature is simplified. Instead of relying on a clone of all int
 interfaces are unified. In short, instead of `AutoDisposeProvider`, `AutoDisposeNotifier`, 
 etc, you now have `Provider`, `Notifier`, etc. The behavior is the same, but the API is simplified.
 -->
-自动处置功能得到了简化。不再为每个接口都复制一份自动处置版本，
+自动释放功能得到了简化。不再为每个接口都复制一份自动释放版本，
 而是把接口统一了起来。简而言之，不再有 `AutoDisposeProvider`、`AutoDisposeNotifier`
 等，现在只有 `Provider`、`Notifier` 等。行为不变，但 API 更简单。
 

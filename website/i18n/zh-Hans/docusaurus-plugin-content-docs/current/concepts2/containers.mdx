@@ -70,7 +70,7 @@ This will automatically dispose the container when the test ends.
 -->
 在测试中，不要直接使用 [ProviderContainer]，
 而应改用 [ProviderContainer.test](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/ProviderContainer/ProviderContainer.test.html)。
-它会在测试结束时自动处置容器。
+它会在测试结束时自动释放容器。
 
 ```dart
 test('Counter starts at 0 and can be incremented', () {

@@ -68,7 +68,7 @@ when called with the same parameters.
 
 ## 4. 术语
 
-沿用现有中文译文的用法，首次出现可以括注英文。API 名、类名、方法名一律保留英文并放在反引号里。
+沿用现有中文译文的用法，首次出现可以括注英文。每个译名的理由（结合函数式编程语境）见 `TERMINOLOGY.md`，修改译名时两边同步。API 名、类名、方法名一律保留英文并放在反引号里。
 
 | 英文 | 中文 |
 | --- | --- |
@@ -80,12 +80,13 @@ when called with the same parameters.
 | scope / scoping | 作用域 |
 | override | 覆盖 |
 | family | family（不翻译，例如「family 提供者程序」） |
-| (auto) dispose / disposal | （自动）处置 |
+| (auto) dispose / disposal | （自动）释放 |
 | invalidate | 使失效 |
 | refresh | 刷新 |
 | rebuild | 重建 |
 | listen / watch / read | 监听 / 观察（`ref.watch`）/ 读取（`ref.read`） |
-| mutation | 变更（mutation） |
+| mutation | 突变（mutation）；一般意义的「原地修改」按上下文译「修改」 |
+| breaking change / change | 破坏性变更 / 变更（「变更」只用于 change） |
 | offline persistence | 离线持久化 |
 | retry | 重试 |
 | observer | 观察者（`ProviderObserver` 保留原名） |

@@ -183,7 +183,7 @@ Riverpod 带来的好处远不止于此，但至少它根本不可能抛出这�
 <!---
 ### Disposing of state is difficult
 -->
-### 难以处置状态 {#disposing-of-state-is-difficult}
+### 难以释放状态 {#disposing-of-state-is-difficult}
 
 <!---
 `InheritedWidget` [can't react when a consumer stops listening to them].  
@@ -194,7 +194,7 @@ But this isn't easy, as it gets tricky when state is shared between pages.
 -->
 `InheritedWidget` [无法在消费者停止监听时做出响应][can't react when a consumer stops listening to them]。  
 这使得 Provider 无法在提供者程序不再被使用时自动销毁其状态。  
-使用 Provider 时，[我们只能][we have to]依靠为提供者程序划定作用域，在状态不再使用时将其处置。  
+使用 Provider 时，[我们只能][we have to]依靠为提供者程序划定作用域，在状态不再使用时将其释放。  
 但这并不容易，当状态在多个页面之间共享时，情况会变得很棘手。
 
 <!---
@@ -310,7 +310,7 @@ Both packages fill a similar role. Both try to:
 - offer a way to mock those objects during tests;
 - offer a way for Widgets to listen to those objects in a simple way.
 -->
-- 缓存并处置一些有状态的对象；
+- 缓存并释放一些有状态的对象；
 - 提供在测试中模拟这些对象的方法；
 - 为 widget 提供一种简单的方式来监听这些对象。
 

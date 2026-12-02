@@ -108,7 +108,7 @@ Be careful when using `container.read` when providers are automatically disposed
 If your provider is not listened to, chances are that its state will get destroyed
 in the middle of your test.
 -->
-当提供者程序会被自动处置时，使用 `container.read` 要格外小心。  
+当提供者程序会被自动释放时，使用 `container.read` 要格外小心。  
 如果你的提供者程序没有被监听，它的状态很可能会在测试进行到一半时被销毁。
 
 <!---
@@ -118,7 +118,7 @@ but will also ensure that the provider is not disposed in the middle of your tes
 -->
 这种情况下，可以考虑使用 `container.listen`。  
 它的返回值同样可以读取提供者程序的当前值，
-而且还能确保提供者程序不会在测试中途被处置：
+而且还能确保提供者程序不会在测试中途被释放：
 
 <AutoSnippet raw={autoDisposeListen} />
 :::

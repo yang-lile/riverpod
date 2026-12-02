@@ -1,5 +1,5 @@
 ---
-title: 自动处置
+title: 自动释放
 version: 2
 ---
 import { Link } from "/src/components/Link";
@@ -21,13 +21,13 @@ destroy resources associated with a provider when it is no longer used.
 <!---
 ## Enabling/disabling automatic disposal
 -->
-## 启用/禁用自动处置 {#enablingdisabling-automatic-disposal}
+## 启用/禁用自动释放 {#enablingdisabling-automatic-disposal}
 
 <!---
 If you're using code-generation, this is enabled by default, and can be opted
 out in the annotation:
 -->
-如果使用代码生成，自动处置默认是启用的，可以在注解中关闭：
+如果使用代码生成，自动释放默认是启用的，可以在注解中关闭：
 ```dart
 // Disable automatic disposal
 @Riverpod(keepAlive: true)
@@ -54,7 +54,7 @@ Enabling/disabling automatic disposal has no impact on whether or not
 the state is destroyed when the provider is recomputed.  
 The state will always be destroyed when the provider is recomputed.
 -->
-启用或禁用自动处置，不会影响提供者程序重新计算时状态是否被销毁。  
+启用或禁用自动释放，不会影响提供者程序重新计算时状态是否被销毁。  
 提供者程序重新计算时，状态总是会被销毁。
 :::
 
@@ -65,7 +65,7 @@ When providers receive parameters, it is recommended to enable automatic disposa
 That is because otherwise, one state per parameter combination will be created,
 which can lead to memory leaks.
 -->
-当提供者程序接收参数时，建议启用自动处置。
+当提供者程序接收参数时，建议启用自动释放。
 否则每一种参数组合都会创建一份状态，
 可能导致内存泄漏。
 :::
@@ -73,14 +73,14 @@ which can lead to memory leaks.
 <!---
 ## When is automatic disposal triggered?
 -->
-## 自动处置在什么时候触发？ {#when-is-automatic-disposal-triggered}
+## 自动释放在什么时候触发？ {#when-is-automatic-disposal-triggered}
 
 <!---
 When automatic disposal is enabled, Riverpod will track whether a provider has listeners or not.
 This happens by tracking [Ref.watch](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/watch.html)/[Ref.listen](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/listen.html)
 calls (and a few others).  
 -->
-启用自动处置后，Riverpod 会跟踪提供者程序是否有监听者。
+启用自动释放后，Riverpod 会跟踪提供者程序是否有监听者。
 具体做法是跟踪 [Ref.watch](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/watch.html)/[Ref.listen](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/listen.html)
 等调用。  
 
@@ -102,7 +102,7 @@ will be triggered.
 <!---
 ## Reacting to state disposal
 -->
-## 响应状态的处置 {#reacting-to-state-disposal}
+## 响应状态的释放 {#reacting-to-state-disposal}
 
 <!---
 In Riverpod, there are a few built-in ways for state to be destroyed:
@@ -114,10 +114,10 @@ In Riverpod, there are a few built-in ways for state to be destroyed:
 -->
 在 Riverpod 中，状态有以下几种内置的销毁方式：
 
-- 提供者程序不再被使用，并且处于「自动处置」模式（后文详述）。
+- 提供者程序不再被使用，并且处于「自动释放」模式（后文详述）。
   这种情况下，与该提供者程序关联的所有状态都会被销毁。
 - 提供者程序重新计算，例如因为 `ref.watch`。
-  这种情况下，旧状态会被处置，并创建新状态。
+  这种情况下，旧状态会被释放，并创建新状态。
 
 <!---
 In both cases, you may want to execute some logic when that happens.  
@@ -168,8 +168,8 @@ Feel free to call it once per disposable object in your provider. This practice
 makes it easier to spot when we forget to dispose of something.
 -->
 `ref.onDispose` 可以调用任意多次。
-你可以为提供者程序中的每个可处置对象各调用一次。
-这样更容易发现是否忘了处置某个对象。
+你可以为提供者程序中的每个可释放对象各调用一次。
+这样更容易发现是否忘了释放某个对象。
 :::
 
 <!---
@@ -227,13 +227,13 @@ or all parameter combinations at once:
 <!---
 ## Fine-tuned disposal with `ref.keepAlive`
 -->
-## 使用 `ref.keepAlive` 精细控制处置 {#fine-tuned-disposal-with-refkeepalive}
+## 使用 `ref.keepAlive` 精细控制释放 {#fine-tuned-disposal-with-refkeepalive}
 
 <!---
 As mentioned above, when automatic disposal is enabled, the state is destroyed
 when the provider has no listeners for a full frame.
 -->
-如前所述，启用自动处置后，当提供者程序在一整帧内都没有监听者时，
+如前所述，启用自动释放后，当提供者程序在一整帧内都没有监听者时，
 状态就会被销毁。
 
 <!---
@@ -249,8 +249,8 @@ but not cache failed requests.
 This can be achieved with `ref.keepAlive`, after enabling automatic disposal.
 Using it, you can decide _when_ the state stops being automatically disposed.
 -->
-在启用自动处置后，可以用 `ref.keepAlive` 实现这一点。
-借助它，你可以决定状态 _何时_ 不再被自动处置。
+在启用自动释放后，可以用 `ref.keepAlive` 实现这一点。
+借助它，你可以决定状态 _何时_ 不再被自动释放。
 
 <AutoSnippet {...keepAlive} />
 
@@ -259,14 +259,14 @@ Using it, you can decide _when_ the state stops being automatically disposed.
 <!---
 If the provider is recomputed, automatic disposal will be re-enabled.
 -->
-如果提供者程序重新计算，自动处置会重新启用。
+如果提供者程序重新计算，自动释放会重新启用。
 
 <!---
 It is also possible to use the return value of `ref.keepAlive` to
 revert to automatic disposal.
 -->
 也可以利用 `ref.keepAlive` 的返回值
-恢复自动处置。
+恢复自动释放。
 :::
 
 <!---

@@ -6,6 +6,7 @@
 | 文件 | 作用 |
 | --- | --- |
 | `STYLE.md` | 翻译规范：双语注释格式、import 路径、锚点、术语表 |
+| `TERMINOLOGY.md` | 术语对照与译名理由（结合函数式编程语境） |
 | `zh_sync.py` | 比对英文与中文、记录同步点、生成变更报告（只依赖 Python 3 标准库） |
 | `state.json` | 每篇译文最后同步到的英文 commit；界面文案的专有名词白名单 |
 | `STATUS.md` | 自动生成的全部文档翻译状态 |
@@ -65,7 +66,7 @@ python3 zh-sync/zh_sync.py ui                # 界面文案（侧边栏、首页
 ```
 
 状态含义：🆕 未翻译 / ⚠️ 需更新（内容或结构与英文不一致）/ 🔍 待确认（比对一致但英文 commit 比记录的新，
-通常只是代码或格式改动，确认后 `mark`）/ ✅ 已同步 / 🗑️ 英文已删除（上游旧版文档的遗留译文，上游也保留着，暂不删除）。
+通常只是代码或格式改动，确认后 `mark`）/ ✅ 已同步 / 🗑️ 英文已删除（英文原文已被上游删除，上游不归档旧文档，对应译文应直接删除）。
 
 本地预览：`cd website && yarn && yarn docusaurus start --locale zh-Hans`；提交前建议 `yarn docusaurus build --locale zh-Hans`，
 可以发现 MDX 语法错误和失效链接。

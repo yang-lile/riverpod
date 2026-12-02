@@ -52,7 +52,7 @@ Some of the key highlights include:
 - [Statically safe scoping](#statically-safe-scoping-code-generation-only) - New lint rules are added to detect when an override is missing
 -->
 - [离线持久化（实验性）](#offline-persistence-experimental)：提供者程序现在可以选择将状态持久化到数据库
-- [变更（实验性）](#mutations-experimental)：一种让界面能够响应副作用的新机制
+- [突变（实验性）](#mutations-experimental)：一种让界面能够响应副作用的新机制
 - [自动重试](#automatic-retry)：提供者程序失败时会以指数退避的方式自动刷新
 - [`Ref.mounted`](#refmounted)：类似于 `BuildContext.mounted`，只不过是给 `Ref` 用的
 - [泛型支持（代码生成）](#generic-support-code-generation)：生成的提供者程序现在可以定义类型参数
@@ -60,7 +60,7 @@ Some of the key highlights include:
 - [公共 API 的统一](#unification-of-the-public-apis)：行为得到统一，重复的接口被合并
 - [提供者程序生命周期的变化](#provider-life-cycle-changes)：对提供者程序的行为做了些微调，以更好地适应现代代码
 - [新的测试工具](#new-testing-utilities)：
-  - [`ProviderContainer.test`](#providercontainertest)：创建一个容器，并在测试结束后自动处置它的测试工具
+  - [`ProviderContainer.test`](#providercontainertest)：创建一个容器，并在测试结束后自动释放它的测试工具
   - [`NotifierProvider.overrideWithBuild`](#notifierprovideroverridewithbuild)：只模拟 `Notifier.build`，而无需模拟整个通知者程序
   - [`Future/StreamProvider.overrideWithValue`](#futurestreamprovideroverridewithvalue)：旧的工具方法回来了
   - [`WidgetTester.container`](#widgettestercontainer)：在 widget 测试中获取 `ProviderContainer` 的辅助方法
@@ -250,7 +250,7 @@ As a short demo, here's how you can use offline persistence:
 <!---
 ## Mutations (experimental)
 -->
-## 变更（实验性） {#mutations-experimental}
+## 突变（实验性） {#mutations-experimental}
 
 :::info
 
@@ -271,13 +271,13 @@ This feature solves two problems:
 - It solves an issue where `onPressed` callbacks combined with [Ref.read] and <Link documentID="concepts2/auto_dispose" />
   could cause providers to be disposed while a side-effect is still in progress.
 -->
-Riverpod 3.0 引入了一项名为「变更（mutation）」的新功能。  
+Riverpod 3.0 引入了一项名为「突变（mutation）」的新功能。  
 它解决了两个问题：
 - 让 UI 能够对「副作用」（例如表单提交、按钮点击等）做出响应，
   从而显示加载中/成功/失败的提示。
   比如「表单提交成功后弹出一条 toast」。
 - 解决了 `onPressed` 回调与 [Ref.read] 以及 <Link documentID="concepts2/auto_dispose" /> 结合使用时，
-  提供者程序可能在副作用仍在进行时就被处置的问题。
+  提供者程序可能在副作用仍在进行时就被释放的问题。
 
 <!---
 The TL;DR is, a new [Mutation] object is added. It is declared as a top-level final variable,
@@ -293,7 +293,7 @@ final addTodoMutation = Mutation<void>();
 <!---
 After that, your UI can use `ref.listen`/`ref.watch` to listen to the state of mutations:
 -->
-之后，你的 UI 就可以使用 `ref.listen`/`ref.watch` 来监听变更的状态：
+之后，你的 UI 就可以使用 `ref.listen`/`ref.watch` 来监听突变的状态：
 
 ```dart
 class AddTodoButton extends ConsumerWidget {
@@ -359,7 +359,7 @@ The retry is done with an exponential backoff, and the provider will be retried
 until it succeeds or is disposed, up to 10 times by default. This helps when an operation fails due to a temporary issue, such as a lack of network connection.
 -->
 从 3.0 开始，在初始化过程中失败的提供者程序会自动重试。
-重试采用指数退避策略，提供者程序会一直重试，直到成功或被处置为止，默认最多重试 10 次。
+重试采用指数退避策略，提供者程序会一直重试，直到成功或被释放为止，默认最多重试 10 次。
 当操作因网络断开等临时问题而失败时，这会很有帮助。
 
 <!---
@@ -644,8 +644,8 @@ In 2.0, all providers, Refs and Notifiers were duplicated for the sake of auto-d
 This was done for the sake of having a compilation error in some edge-cases, but came
 at the cost of a worse API.
 -->
-不，「自动处置」功能并没有被移除，这里说的只是接口。
-在 2.0 中，为了支持自动处置，所有的提供者程序、Ref 和 Notifier 都有两份
+不，「自动释放」功能并没有被移除，这里说的只是接口。
+在 2.0 中，为了支持自动释放，所有的提供者程序、Ref 和 Notifier 都有两份
 （`Ref` 与 `AutoDisposeRef`、`Notifier` 与 `AutoDisposeNotifier` 等）。
 这样做是为了在某些边缘情况下产生编译错误，但代价是 API 变得更难用。
 
@@ -854,19 +854,19 @@ use a custom implementation:
 <!---
 ### Refs and Notifiers can no-longer be interacted with after they have been disposed
 -->
-### Ref 和 Notifier 被处置后不能再与之交互 {#refs-and-notifiers-can-no-longer-be-interacted-with-after-they-have-been-disposed}
+### Ref 和 Notifier 被释放后不能再与之交互 {#refs-and-notifiers-can-no-longer-be-interacted-with-after-they-have-been-disposed}
 
 <!---
 In 2.0, in some edge-cases you could still interact with things like [Ref] or [Notifier]
 after they were disposed. This was not intended and caused various severe bugs.
 -->
-在 2.0 中，某些边缘情况下，你仍然可以在 [Ref] 或 [Notifier] 被处置后与之交互。
+在 2.0 中，某些边缘情况下，你仍然可以在 [Ref] 或 [Notifier] 被释放后与之交互。
 这并非有意为之，并导致了各种严重的 bug。
 
 <!---
 In 3.0, Riverpod will throw an error if you try to interact with a disposed Ref/Notifier.
 -->
-在 3.0 中，如果你尝试与已处置的 Ref/Notifier 交互，Riverpod 会抛出错误。
+在 3.0 中，如果你尝试与已释放的 Ref/Notifier 交互，Riverpod 会抛出错误。
 
 <!---
 You can use [Ref.mounted] to check if a Ref/Notifier is still usable.
@@ -1195,14 +1195,14 @@ In 3.0, this is fixed. If a provider is only used by paused providers, it is pau
 In 2.0, there was a known inconvenience when using asynchronous providers
 combined with 'auto-dispose'.
 -->
-在 2.0 中，异步提供者程序与「自动处置」结合使用时，存在一个已知的不便之处。
+在 2.0 中，异步提供者程序与「自动释放」结合使用时，存在一个已知的不便之处。
 
 <!---
 Specifically, when an asynchronous provider watches an auto-dispose provider
 after an `await`, the "auto dispose" could be triggered unexpectedly.
 -->
-具体来说，当异步提供者程序在 `await` 之后观察一个自动处置的提供者程序时，
-可能会意外触发「自动处置」。
+具体来说，当异步提供者程序在 `await` 之后观察一个自动释放的提供者程序时，
+可能会意外触发「自动释放」。
 
 <!---
 Consider:  
@@ -1310,7 +1310,7 @@ A workaround was to move the `ref.watch` call before the `await` statement.
 But this is error prone, not very intuitive, and not always possible.
 -->
 可以看到，它每秒都在打印 `0`，
-因为 `autoDispose` 提供者程序在异步间隙中被反复处置。
+因为 `autoDispose` 提供者程序在异步间隙中被反复释放。
 一种变通办法是把 `ref.watch` 调用移到 `await` 语句之前。
 但这种做法容易出错、不够直观，而且并非总是可行。
 
@@ -1319,7 +1319,7 @@ In 3.0, this is fixed by delaying the disposal of listeners.
 When a provider rebuilds, instead of immediately removing all of its listeners,
 it [pauses](#pauseresume-support) them.
 -->
-3.0 通过延迟处置监听器修复了这个问题。  
+3.0 通过延迟释放监听器修复了这个问题。  
 提供者程序重建时，不会立即移除它的所有监听器，
 而是先将它们[暂停](#pauseresume-support)。
 
@@ -1399,7 +1399,7 @@ It creates a new container, and automatically disposes it after the test ends.
 -->
 在 2.0 中，典型的测试代码会依赖一个自己编写的工具方法 `createContainer`。  
 在 3.0 中，这个工具已经成为 Riverpod 的一部分，名为 `ProviderContainer.test`。
-它会创建一个新的容器，并在测试结束后自动将其处置。
+它会创建一个新的容器，并在测试结束后自动将其释放。
 
 ```dart
 void main() {
@@ -1835,7 +1835,7 @@ It is now possible to "unsubscribe" to the various life-cycles listeners:
 <!---
 ### Weak listeners - listen to a provider without preventing auto-dispose.
 -->
-### 弱监听器：监听提供者程序而不阻止其自动处置 {#weak-listeners---listen-to-a-provider-without-preventing-auto-dispose}
+### 弱监听器：监听提供者程序而不阻止其自动释放 {#weak-listeners---listen-to-a-provider-without-preventing-auto-dispose}
 
 <!---
 When using `Ref.listen`, you can optionally specify `weak: true`:
@@ -1877,7 +1877,7 @@ Specifying this flag will tell Riverpod that it can still dispose
 the listened provider if it stops being used.
 -->
 指定这个标志后，Riverpod 就知道：如果被监听的提供者程序不再被使用，
-仍然可以将其处置。
+仍然可以将其释放。
 
 <!---
 This flag is an advanced feature to help with some niche use-cases

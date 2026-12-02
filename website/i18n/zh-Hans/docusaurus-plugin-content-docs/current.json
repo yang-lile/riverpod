@@ -180,7 +180,7 @@
     "description": "The label for category Offline persistence (experimental) in sidebar Sidebar"
   },
   "sidebar.Sidebar.category.Mutations (experimental)": {
-    "message": "变更（实验性）",
+    "message": "突变（实验性）",
     "description": "The label for category Mutations (experimental) in sidebar Sidebar"
   },
   "sidebar.Sidebar.category.core": {
