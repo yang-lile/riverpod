@@ -7,7 +7,7 @@ extension DebounceAndCancelExtension on Ref {
   /// 等待 [duration]（默认为 500ms），然后返回一个 [http.Client]，
   /// 可以用它发起请求。
   ///
-  /// 提供者程序被释放时，该 client 会自动关闭。
+  /// 提供者程序被释放时，该客户端会自动关闭。
   // {@endtemplate}
   Future<http.Client> getDebouncedHttpClient([Duration? duration]) async {
     // {@template didDispose}
@@ -31,13 +31,13 @@ extension DebounceAndCancelExtension on Ref {
     }
 
     // {@template client}
-    // 现在创建 client，并在提供者程序被释放时关闭它。
+    // 现在创建客户端，并在提供者程序被释放时关闭它。
     // {@endtemplate}
     final client = http.Client();
     onDispose(client.close);
 
     // {@template return}
-    // 最后返回 client，让提供者程序用它发起请求。
+    // 最后返回客户端，让提供者程序用它发起请求。
     // {@endtemplate}
     return client;
   }

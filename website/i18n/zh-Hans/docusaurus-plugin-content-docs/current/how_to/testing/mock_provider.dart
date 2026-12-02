@@ -28,7 +28,7 @@ void main() {
           // 这个函数就是提供者程序常见的初始化函数，
           // 通常会在这里调用 `ref.watch` 并返回初始状态。
 
-          // 我们把默认的 “Hello world” 换成自定义的值。
+          // 我们把默认的“Hello world”换成自定义的值。
           // 之后与 `exampleProvider` 交互时，得到的就是这个值。
           // {@endtemplate}
           return 'Hello from tests';

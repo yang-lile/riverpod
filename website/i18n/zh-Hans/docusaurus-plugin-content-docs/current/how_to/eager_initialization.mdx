@@ -28,7 +28,7 @@ read the providers you want to eagerly initialize at the root of your applicatio
 <!---
 The recommended approach is to simply "watch" a provider in a Consumer placed right under your `ProviderScope`:
 -->
-推荐的做法是在紧挨着 `ProviderScope` 下方放置一个 Consumer，并在其中“观察（watch）”该提供者程序：
+推荐的做法是在紧挨着 `ProviderScope` 的下方放一个 `Consumer`，在其中“观察（watch）”该提供者程序：
 
 <AutoSnippet raw={consumerExample} />
 
@@ -38,8 +38,8 @@ The recommended approach is to simply "watch" a provider in a Consumer placed ri
 Consider putting the initialization consumer in your "MyApp" or in a public widget.
 This enables your tests to use the same behavior, by removing logic from your main.
 -->
-可以考虑把负责初始化的消费者放在你的“MyApp”或某个公开的 widget 中。
-这样逻辑就不在 main 里了，你的测试也能复用同样的行为。
+可以考虑把负责初始化的 `Consumer` 放在 `MyApp` 或某个公开的 widget 中。
+这样逻辑就不在 `main` 里了，测试也能复用同样的行为。
 :::
 
 <!---
@@ -58,7 +58,7 @@ In the sample given above, the consumer responsible for eagerly initializing
 is a separate widget, which does nothing but return a `child`.
 -->
 不会。
-在上面的示例中，负责预先初始化的消费者是一个单独的 widget，它除了返回 `child` 之外什么也不做。
+在上面的示例中，负责预先初始化的 `Consumer` 是一个单独的 widget，它除了返回 `child` 之外什么也不做。
 
 <!---
 The key part is that it returns a `child`, rather than instantiating `MaterialApp` itself.
@@ -101,8 +101,8 @@ instead have your widgets use `AsyncValue.requireValue`.
 This will read the data without having to do pattern matching. And in case a bug slips through,
 it will throw an exception with a clear message.
 -->
-与其设法让提供者程序*不*暴露 `AsyncValue`，不如让你的 widget 使用 `AsyncValue.requireValue`。  
-这样无需模式匹配就能读取数据。而且万一有 bug 漏网，它会抛出一个带有清晰信息的异常。
+与其设法让提供者程序*不*对外提供 `AsyncValue`，不如让 widget 使用 `AsyncValue.requireValue`。  
+这样无需模式匹配就能读取数据。而且万一有 bug 漏网，`requireValue` 会抛出一个提示信息清晰的异常。
 
 <AutoSnippet {...requireValue} />
 
@@ -113,6 +113,6 @@ Although there are ways to not expose the loading/error states in those cases (r
 it is generally discouraged to do so.  
 The added complexity of making two providers and using overrides is not worth the trouble.
 -->
-虽然在这些情况下也有办法不暴露加载/错误状态（借助作用域），但通常不建议这么做。  
+虽然在这些情况下也有办法不对外提供加载/错误状态（借助作用域），但通常不建议这么做。  
 为此创建两个提供者程序并使用覆盖所带来的额外复杂度得不偿失。
 :::

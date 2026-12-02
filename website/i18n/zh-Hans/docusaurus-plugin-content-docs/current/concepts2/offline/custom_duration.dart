@@ -34,7 +34,7 @@ class TodoList extends _$TodoList {
       // 告诉 Riverpod 永久持久化该提供者程序的状态。
       // highlight-next-line
       options: const StorageOptions(
-        // 除了 “unsafe_forever”，也可以指定一个 `Duration`。
+        // 除了 `unsafe_forever`，也可以指定一个 `Duration`。
         cacheTime: StorageCacheTime.unsafe_forever,
       ),
       // ...

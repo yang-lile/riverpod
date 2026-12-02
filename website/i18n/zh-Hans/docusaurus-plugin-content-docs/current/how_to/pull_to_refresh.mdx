@@ -16,7 +16,7 @@ import fullApp from "/docs/how_to/pull_to_refresh/full_app";
 <!---
 Riverpod natively supports pull-to-refresh thanks to its declarative nature.
 -->
-得益于其声明式的特性，Riverpod 原生支持下拉刷新。
+Riverpod 是声明式的，因此原生就支持下拉刷新。
 
 <!---
 In general, pull-to-refreshes can be complex due as there are multiple
@@ -47,7 +47,7 @@ And doing a pull-to-refresh will fetch a new one:
 下拉刷新时会获取一家新的啤酒厂：
 
 <img
-  alt="前面所描述的应用运行时的 gif"
+  alt="上文所述应用的运行效果（gif）"
   src="/img/how_to/pull_to_refresh/app.gif"
 />
 
@@ -136,8 +136,8 @@ the `onRefresh` callback. We can use that callback to refresh our data.
 In there, we can use `ref.refresh` to refresh the provider of our choice.
 -->
 当用户下拉屏幕时，`RefreshIndicator` 会调用 `onRefresh` 回调。
-我们可以利用这个回调来刷新数据：
-在其中使用 `ref.refresh` 刷新我们想要刷新的提供者程序。
+我们可以利用这个回调来刷新数据，
+在回调里用 `ref.refresh` 刷新想要刷新的提供者程序。
 
 <!---
 **Note**: `onRefresh` is expected to return a `Future`.
@@ -151,7 +151,7 @@ To obtain such a future, we can read our provider's `.future` property.
 This will return a future which completes when our provider has resolved.
 -->
 要得到这样的 future，可以读取提供者程序的 `.future` 属性。
-它会返回一个在提供者程序得出结果时完成的 future。
+这个 future 会在提供者程序得出结果时完成。
 
 <!---
 We can therefore update our `RefreshIndicator` to look like this:

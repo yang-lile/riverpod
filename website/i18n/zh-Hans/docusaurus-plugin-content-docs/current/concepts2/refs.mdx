@@ -29,7 +29,7 @@ Think "initState" and "dispose", but for providers. This includes methods such a
 
 - etc.
 -->
-除此之外，[Ref] 还能让提供者程序观察自身状态的生命周期。
+除此之外，[Ref] 还能让提供者程序监听自身状态的生命周期。
 可以把它理解为提供者程序版的“initState”和“dispose”。相关方法包括：
 - [onDispose]
 - [onCancel]
@@ -51,7 +51,7 @@ Providers naturally have access to a Ref. You can find it as parameter of
 the initializer function, or as a property of Notifier classes.
 -->
 提供者程序天然就能拿到 Ref。它是初始化函数的参数，
-或者是 Notifier 类的一个属性。
+或者是通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>类的一个属性。
 
 <AutoSnippet
   codegen={`
@@ -110,9 +110,9 @@ Consumer(
 If you are neither inside widgets nor providers, chances are whatever you are using
 is still loosely connected to a widget/provider.
 -->
-**我既不在 widget 中，也不在提供者程序中，该怎么获取 Ref？**  
-即使你既不在 widget 中也不在提供者程序中，
-你所用的东西很可能仍然和某个 widget/提供者程序间接相关。
+**代码既不在 widget 中，也不在提供者程序中，该怎么获取 Ref？**  
+即使代码既不在 widget 中也不在提供者程序中，
+它很可能仍然和某个 widget/提供者程序间接相关。
 
 <!---
 In that case, simply pass the ref you obtained from your widget/provider to your function/object of choice:
@@ -219,9 +219,9 @@ and will rebuild whenever the `Theme` changes. Similarly, when you call `ref.wat
 your widget/provider subscribes to `myProvider`, and will rebuild whenever `myProvider` changes.
 -->
 使用 [Ref.watch] 和在 Flutter 中使用 `InheritedWidget` 类似。
-在 Flutter 中调用 `Theme.of(context)` 时，你的 widget 会订阅 `Theme`，
+在 Flutter 中调用 `Theme.of(context)` 时，widget 会订阅 `Theme`，
 并在 `Theme` 变化时重建。同样，调用 `ref.watch(myProvider)` 时，
-你的 widget/提供者程序会订阅 `myProvider`，并在 `myProvider` 变化时重建。
+当前的 widget/提供者程序会订阅 `myProvider`，并在 `myProvider` 变化时重建。
 
 <!---
 The following code shows a <Link documentID="concepts2/consumers"/> that automatically updates whenever our `Tick` provider updates:
@@ -242,7 +242,7 @@ The most interesting part of [Ref.watch] is that providers can use it too!
 For example, we could create a provider that returns "is tick divisible by 4?":
 -->
 [Ref.watch] 最有意思的地方在于，提供者程序也可以使用它！  
-例如，我们可以创建一个返回“tick 能否被 4 整除？”的提供者程序：
+例如，可以创建一个返回“tick 能否被 4 整除？”的提供者程序：
 
 <AutoSnippet
   codegen={`
@@ -424,13 +424,13 @@ A last use-case is to interact with a provider's state inside button clicks.
 In this scenario, we do not want to "listen" to the state. For this case, [Ref.read] exists.
 -->
 最后一种用例是在按钮点击时操作提供者程序的状态。
-这种场景下我们并不想“监听”状态，[Ref.read] 正是为此而存在的。
+这种场景下并不需要“监听”状态，[Ref.read] 正是为此而设计的。
 
 <!---
 You can safely call [Ref.read] button clicks to perform work. The following example
 will print the current tick value when the button is clicked:
 -->
-你可以放心地在按钮点击中调用 [Ref.read] 来完成工作。下面的示例
+你可以放心地在按钮的点击回调里调用 [Ref.read]。下面的示例
 会在点击按钮时打印当前的 tick 值：
 
 ```dart

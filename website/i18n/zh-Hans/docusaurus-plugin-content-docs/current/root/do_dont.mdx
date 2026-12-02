@@ -42,7 +42,7 @@ Providers should initialize themselves.
 They should not be initialized by an external element such as a widget.
 -->
 提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>应当自行完成初始化。  
-它们不应该由 widget 之类的外部元素来初始化。
+不应该由 widget 之类的外部元素来初始化提供者程序。
 
 <!---
 Failing to do so could cause possible race conditions and unexpected behaviors.
@@ -133,7 +133,7 @@ Failing to do so could break your app's back button, due to a new page overridin
 the state of a previous page.
 -->
 不推荐这样做的原因之一是，这类状态的作用域通常局限于某个路由。  
-如果不这样处理，新页面可能会覆盖前一个页面的状态，从而破坏应用的返回按钮。
+如果不把这类状态限定在路由内，新页面可能会覆盖前一个页面的状态，导致返回按钮的行为出错。
 
 <!---
 For instance say we were to store the currently selected `book` in a provider:
@@ -187,7 +187,7 @@ Using providers for such operations could have unexpected behaviors, such as
 skipping a side-effect if a previous one was performed.
 -->
 将提供者程序用于这类操作可能会产生意料之外的行为，
-例如由于之前已经执行过一次，导致副作用被跳过。
+例如之前已经执行过一次，这次的副作用就被跳过了。
 
 <!---
 If you are looking at a way to handle loading/error states of a side-effect,
@@ -227,7 +227,7 @@ Riverpod 强烈建议（通过 `riverpod_lint`）启用 lint 规则。
 Failing to do so could make it harder to spot bugs or cause
 false positives with lints.
 -->
-否则可能会让 bug 更难被发现，或者导致 lint 误报。
+否则 bug 可能更难发现，lint 也可能出现误报。
 
 <!---
 **Do**:
@@ -271,7 +271,7 @@ class Example extends ConsumerWidget {
 <!---
 Providers should exclusively be top-level final variables.
 -->
-提供者程序只应该是顶层的 final 变量。
+提供者程序只应定义为顶层的 final 变量。
 
 <!---
 **Do**:

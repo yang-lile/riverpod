@@ -26,11 +26,11 @@ class TodoList extends AsyncNotifier<List<Todo>> {
       // 不要对它使用 `await`，Riverpod 会替你处理。
       ref.watch(storageProvider.future),
       // 该状态的唯一标识符。
-      // 如果你的提供者程序接收参数，
+      // 如果提供者程序接收参数，
       // 记得把参数也编码进 key 中。
       key: 'todo_list',
       // 对状态进行编码/解码。这里使用的是基础的 JSON 编码。
-      // 只要你的 `Storage` 支持，可以使用任意编码方式。
+      // 只要 `Storage` 支持，可以使用任意编码方式。
       encode: (todos) => todos.map((todo) => {'task': todo.task}).toList(),
       decode:
           (json) =>

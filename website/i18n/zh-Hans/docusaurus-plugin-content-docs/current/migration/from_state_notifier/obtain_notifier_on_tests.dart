@@ -27,7 +27,7 @@ void main(List<String> args) {
     /* highlight-end */
 
     // {@template state}
-    // 获取它暴露的状态
+    // 获取它对外提供的状态
     // {@endtemplate}
     /* highlight-start */
     final int state = container.read(myNotifierProvider);

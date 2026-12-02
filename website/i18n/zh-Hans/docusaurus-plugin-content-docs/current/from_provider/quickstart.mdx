@@ -1,5 +1,5 @@
 ---
-title: 快速开始
+title: 快速上手
 version: 2
 ---
 
@@ -7,25 +7,25 @@ version: 2
 This section is designed for people familiar with the [Provider] package who
 wants to learn about Riverpod.
 -->
-本节面向熟悉 [Provider] 包、并希望了解 Riverpod 的读者。
+本节写给熟悉 [Provider] 包、想要了解 Riverpod 的读者。
 
 <!---
 Before anything, read the short [getting started] article and try out the small
 [sandbox] example to test Riverpod's features out. If you like what you see there, you should then
 definitively consider a migration.
 -->
-首先，请阅读简短的[快速上手][getting started]一文，并试试这个小小的[沙盒][sandbox]示例，体验一下 Riverpod 的功能。
-如果你喜欢所看到的内容，那就绝对值得考虑迁移。
+开始之前，先读一读简短的[入门指南][getting started]，再动手试试这个小小的[沙盒][sandbox]示例，体验一下 Riverpod 的功能。
+如果你喜欢它的表现，那就非常值得考虑迁移。
 
 <!---
 Indeed, migrating from Provider to Riverpod can be very straightforward.  
 -->
-事实上，从 Provider 迁移到 Riverpod 可以非常简单。
+实际上，从 Provider 迁移到 Riverpod 可以非常直接。
 
 <!---
 Migrating basically consists in a few steps that can be done in an *incremental* way.
 -->
-迁移基本上只需要几个步骤，而且可以*逐步*完成。
+迁移大体上只有几个步骤，而且可以*逐步*进行。
 
 <!---
 ## Start with `ChangeNotifierProvider`
@@ -36,12 +36,12 @@ Migrating basically consists in a few steps that can be done in an *incremental*
 It's fine to keep using `ChangeNotifier` while transitioning towards Riverpod,
 and not use its latest fancy features ASAP.
 -->
-在向 Riverpod 过渡期间，继续使用 `ChangeNotifier` 完全没问题，不必急于使用 Riverpod 最新的花哨功能。
+向 Riverpod 过渡期间，完全可以继续使用 `ChangeNotifier`，不必急着用上 Riverpod 最新的那些花哨功能。
 
 <!---
 Indeed, the following is perfectly fine to start with:
 -->
-实际上，像下面这样开始是完全可以的：
+事实上，用下面这种写法起步完全没问题：
 
 ```dart name=my_notifier
 // 如果你有这样的代码……
@@ -64,14 +64,14 @@ final myNotifierProvider = ChangeNotifierProvider<MyNotifier>((ref) {
 As you can see Riverpod exposes a [ChangeNotifierProvider] class,
 which is there precisely to support migrations from pkg:Provider.
 -->
-可以看到，Riverpod 提供了一个 [ChangeNotifierProvider] 类，它正是为了支持从 pkg:Provider 迁移而存在的。
+可以看到，Riverpod 提供了一个 [ChangeNotifierProvider] 类，它就是专门用来支持从 pkg:Provider 迁移的。
 
 <!---
 Keep in mind that this provider is not recommended when writing new code,
 and it is not the best way to use Riverpod, but it's a gentle and very easy way to start your migration.
 -->
-请记住，编写新代码时不推荐使用这个提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>，它也不是使用 Riverpod 的最佳方式，
-但它是开始迁移的一种平缓且非常简单的方式。
+注意，编写新代码时不推荐使用这个提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>，它也不是使用 Riverpod 的最佳方式；
+但用它来开始迁移，过渡平缓，也非常容易。
 
 :::tip
 
@@ -79,15 +79,15 @@ and it is not the best way to use Riverpod, but it's a gentle and very easy way 
 There is no rush to *immediately* try to change your `ChangeNotifier`s into the more modern [Notifiers].
 Some require a bit of a paradigm shift, so it may be difficult to do initially.  
 -->
-不必急于*立刻*把 `ChangeNotifier` 改写成更现代的 [Notifier][Notifiers]。
-有些改写需要转变一下思维方式，所以一开始可能会比较困难。
+不必急于*马上*把 `ChangeNotifier` 改写成更现代的[通知者程序][Notifiers]。
+其中有些改写需要转变一下思路，一开始可能会比较难。
 
 <!---
 Take your time, as it is important to get yourself familiar with Riverpod first;
 you'll quickly find out that *almost* all Providers from pkg:provider have a strict equivalent in pkg:riverpod.
 -->
-慢慢来，先熟悉 Riverpod 才是最重要的；
-你很快就会发现，pkg:provider 中*几乎*所有的提供者程序在 pkg:riverpod 中都有严格的对应物。
+慢慢来，先熟悉 Riverpod 才是关键；
+你很快会发现，pkg:provider 里*几乎*所有的提供者程序，在 pkg:riverpod 里都能找到严格对应的写法。
 :::
 
 <!---
@@ -99,18 +99,18 @@ you'll quickly find out that *almost* all Providers from pkg:provider have a str
 Start with Providers that do not depend on anything else, i.e. start with the *leaves* in your dependency tree.  
 Once you have migrated all of the leaves, you can then move on to the providers that depend on leaves.
 -->
-先从不依赖其他任何东西的提供者程序开始，也就是从依赖树中的*叶子*开始。  
-迁移完所有叶子之后，再继续迁移依赖这些叶子的提供者程序。
+先迁移不依赖任何其他东西的提供者程序，也就是依赖树里的*叶子*。  
+所有叶子都迁移完后，再接着迁移依赖这些叶子的提供者程序。
 
 <!---
 In other words, avoid migrating `ProxyProvider`s at first; tackle them once all of their dependencies have been migrated.
 -->
-换句话说，一开始不要迁移 `ProxyProvider`；等它们的所有依赖都迁移完之后再处理它们。
+换句话说，先不要迁移 `ProxyProvider`；等 `ProxyProvider` 的所有依赖都迁移完，再来处理它。
 
 <!---
 This should boost and simplify the migration process, while also minimizing / tracking down any errors.
 -->
-这样可以加快并简化迁移过程，同时尽量减少错误，也更容易定位错误。
+这样能加快迁移、简化流程，同时尽量减少错误，出了错也更容易定位。
 
 
 <!---
@@ -118,26 +118,26 @@ This should boost and simplify the migration process, while also minimizing / tr
 *Keep in mind that it is entirely possible to use both Provider and Riverpod at the same time.*
 -->
 ## Riverpod 和 Provider 可以共存 {#riverpod-and-provider-can-coexist}
-*请记住，同时使用 Provider 和 Riverpod 是完全可行的。*
+*记住，完全可以同时使用 Provider 和 Riverpod。*
 
 <!---
 Indeed, using import aliases, it is possible to use the two APIs altogether.  
 This is also great for readability and it removes any ambiguous API usage.
 -->
 事实上，借助导入别名（import alias），可以同时使用这两套 API。  
-这对可读性也很有好处，并且能消除 API 用法上的歧义。
+这样做也很有利于可读性，还能消除 API 用法上的任何歧义。
 
 <!---
 If you plan on doing this, consider using import aliases for each Provider import in your codebase.
 -->
-如果你打算这样做，可以考虑在代码库中为每个 Provider 的导入都使用导入别名。
+如果你打算这么做，可以考虑给代码库里每一处 Provider 的导入都加上导入别名。
 
 :::info
 
 <!---
 A full guide onto how to effectively implement import aliases is incoming soon.
 -->
-关于如何有效使用导入别名的完整指南即将推出。
+关于如何高效地使用导入别名，完整的指南即将推出。
 :::
 
 <!---
@@ -148,21 +148,21 @@ A full guide onto how to effectively implement import aliases is incoming soon.
 <!---
 If you have an existing app, don't try to migrate all your providers at once!
 -->
-如果你已经有一个现成的应用，不要试图一次性迁移所有提供者程序！
+如果是已有的应用，不要试图一次性迁移所有提供者程序！
 
 <!---
 While you should strive toward moving all your application to Riverpod in the long-run, 
 **don't burn yourself out**.  
 Do it one provider at a time.  
 -->
-虽然从长远来看，你应该努力把整个应用迁移到 Riverpod，
-但**不要把自己累垮**。  
+虽然从长远看，你应该努力把整个应用都迁到 Riverpod，
+但**别把自己累垮**。  
 一次只迁移一个提供者程序。
 
 <!---
 Take the above example. **Fully** migrating that `myNotifierProvider` to Riverpod means writing the following:
 -->
-以上面的例子为例。把 `myNotifierProvider` **完全**迁移到 Riverpod，意味着要写成下面这样：
+拿上面的例子来说，要把 `myNotifierProvider` **完整**迁移到 Riverpod，需要这样写：
 
 ```dart
 class MyNotifier extends Notifier<int> {
@@ -178,12 +178,12 @@ final myNotifierProvider = NotifierProvider<MyNotifier, int>(MyNotifier.new);
 <!---
 .. and it's _also_ needed to change how that provider is consumed, i.e. writing `ref.watch` in the place of each `context.watch` for this provider.
 -->
-……而且*还*需要修改该提供者程序的使用方式，也就是把读取这个提供者程序的每一处 `context.watch` 都改成 `ref.watch`。
+……*而且*还要修改这个提供者程序的使用方式，也就是把这个提供者程序的每一处 `context.watch` 都换成 `ref.watch`。
 
 <!---
 This operation might take some time and might lead to some errors, so don't rush doing this all at once.
 -->
-这项工作可能需要一些时间，也可能引入一些错误，所以不要急于一次性完成。
+这项工作可能要花些时间，也可能引入一些错误，所以别急着一次全部做完。
 
 <!---
 ## Migrating `ProxyProvider`s
@@ -191,27 +191,27 @@ Within pkg:Provider, `ProxyProvider` is used to combine values from other Provid
 its build depends on the value of other providers, reactively.
 -->
 ## 迁移 `ProxyProvider` {#migrating-proxyproviders}
-在 pkg:Provider 中，`ProxyProvider` 用于组合来自其他提供者程序的值；
-它的构建以响应式的方式依赖于其他提供者程序的值。
+在 pkg:Provider 中，`ProxyProvider` 用来组合其他提供者程序的值；
+其他提供者程序的值一变，它就会响应式地重新构建。
 
 <!---
 With Riverpod, instead, Providers [are composable by default]; therefore, when migrating a `ProxyProvider`
 you'll simply need to write `ref.watch` if you want to declare a direct dependency from a Provider to another.
 -->
-而在 Riverpod 中，提供者程序[默认就是可组合的][are composable by default]；因此，迁移 `ProxyProvider` 时，
-如果想声明一个提供者程序对另一个提供者程序的直接依赖，只需写 `ref.watch` 即可。
+而在 Riverpod 中，提供者程序[默认就可以组合][are composable by default]。所以迁移 `ProxyProvider` 时，
+想声明一个提供者程序直接依赖另一个提供者程序，只需要写 `ref.watch` 就行。
 
 <!---
 If anything, combining values with Riverpod should feel simpler and straightforward; thus, the migration should greatly
 simplify your code.
 -->
-要说有什么区别，那就是用 Riverpod 组合值会更简单直接；因此，迁移应该会大大简化你的代码。
+要说有什么不同，那就是在 Riverpod 中组合值会更简单、更直接；所以迁移之后，代码应该会简化不少。
 
 <!---
 Furthermore, there are no shenanigans about combining more than two providers together:
 just add another `ref.watch` and you'll be good to go.
 -->
-此外，组合两个以上的提供者程序也没有任何花招：再加一个 `ref.watch` 就行了。
+此外，组合两个以上的提供者程序也不用费什么周折：再加一个 `ref.watch` 就行了。
 
 <!---
 ## Eager initialization
@@ -221,26 +221,26 @@ just add another `ref.watch` and you'll be good to go.
 <!---
 Since Notifiers are final global variables, they are lazy by default.
 -->
-由于 Notifier 是全局 final 变量，所以它们默认是惰性的。
+由于通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>是全局的 final 变量，它们默认是惰性初始化的。
 
 <!---
 If you need to initialize some warm-up data or a useful service on startup,
 the best way to do it is to first read your provider in the place where you used to put `MultiProvider`.
 -->
 如果需要在启动时初始化一些预热数据或某个有用的服务，
-最好的办法是在原先放置 `MultiProvider` 的地方先读取一次你的提供者程序。
+最好的做法是在原来放 `MultiProvider` 的地方，先读取一次对应的提供者程序。
 
 <!---
 In other words, since Riverpod can't be forced to be eager initialized, they can be read and cached
 in your startup phase, so that they're warm and ready when needed inside the rest of your application.
 -->
-换句话说，由于无法强制 Riverpod 预先初始化，可以在启动阶段读取并缓存它们，
-这样在应用的其他地方需要时，它们就已经预热完毕、随时可用。
+换句话说，既然无法强制提供者程序预先初始化，那就在启动阶段先读取并缓存它们，
+这样应用的其他地方需要用到时，它们已经预热完毕、随时可用。
 
 <!---
 A full guide about eager initialization of pkg:Notifiers [is available here].
 -->
-关于 pkg:Notifiers 预先初始化的完整指南，[请参阅这里][is available here]。
+关于 pkg:Notifiers 预先初始化的完整指南，[请看这里][is available here]。
 
 <!---
 ## Code Generation
@@ -248,15 +248,15 @@ A full guide about eager initialization of pkg:Notifiers [is available here].
 As a side note, chances are that when metaprogramming will be a thing, codegen will be default for Riverpod.
 -->
 ## 代码生成 {#code-generation}
-推荐使用[代码生成][Code generation]，以一种*面向未来*的方式使用 Riverpod。  
-顺带一提，等到元编程成为现实时，代码生成很可能会成为 Riverpod 的默认方式。
+推荐使用[代码生成][Code generation]，这是使用 Riverpod 的一种*面向未来*的方式。  
+顺带一提，等元编程真正落地后，代码生成很可能会成为 Riverpod 的默认写法。
 
 <!---
 Unluckily, `@riverpod` can't generate code for `ChangeNotifierProvider`.  
 To overcome this, you can use the following utility extension method:
 -->
 遗憾的是，`@riverpod` 无法为 `ChangeNotifierProvider` 生成代码。  
-为了解决这个问题，可以使用下面这个工具扩展方法：
+可以用下面这个工具扩展方法来绕过这个限制：
 ```dart
 extension ChangeNotifierWithCodeGenExtension on Ref {
   T listenAndDisposeChangeNotifier<T extends ChangeNotifier>(T notifier) {
@@ -271,7 +271,7 @@ extension ChangeNotifierWithCodeGenExtension on Ref {
 <!---
 And then, you can expose your `ChangeNotifier` with the following codegen syntax:
 -->
-然后，就可以用下面的代码生成语法暴露你的 `ChangeNotifier`：
+然后，就可以用下面的代码生成语法对外提供 `ChangeNotifier`：
 ```dart continued
 // ignore_for_file: unsupported_provider_value
 @riverpod
@@ -285,8 +285,8 @@ Once the "base" migration is done, you can change your `ChangeNotifier` to `Noti
 thus eliminating the need for temporary extensions.  
 Taking up the previous examples, a "fully migrated" `Notifier` becomes:
 -->
-完成“基础”迁移后，就可以把 `ChangeNotifier` 改成 `Notifier`，从而不再需要这个临时扩展。  
-沿用前面的例子，“完全迁移”后的 `Notifier` 如下：
+完成“基础”迁移后，就可以把 `ChangeNotifier` 改成 `Notifier`，这样就不再需要那个临时扩展了。  
+沿用前面的例子，“完全迁移”后的 `Notifier` 是这样的：
 
 ```dart no-analyze
 @riverpod
@@ -302,7 +302,7 @@ class MyNotifier extends _$MyNotifier {
 Once this is done, and you're positive that there are no more `ChangeNotifierProvider`s 
 in your codebase, you can get rid of the temporary extension definitively.
 -->
-完成之后，如果确定代码库中已经没有任何 `ChangeNotifierProvider` 了，就可以彻底删除这个临时扩展。
+完成这一步后，如果确定代码库里已经没有任何 `ChangeNotifierProvider` 了，就可以彻底删掉这个临时扩展。
 
 <!---
 Keep in mind that, while being recommended, codegen is not *mandatory*.  
@@ -310,14 +310,14 @@ It's good to reason about migrations incrementally:
 if you feel like that implementing this migration *while* transitioning to
 the code generation syntax in one single take might be too much, *that's fine*.
 -->
-请记住，代码生成虽然是推荐做法，但并不是*必需的*。  
-以渐进的方式考虑迁移是个好主意：
-如果你觉得一次性完成迁移*同时*切换到代码生成语法负担太大，*那也没关系*。
+记住，代码生成虽然是推荐做法，但不是*必须*的。  
+迁移最好一步一步来考虑：
+如果你觉得在迁移的*同时*一口气切换到代码生成语法负担太大，*那也没关系*。
 
 <!---
 Following this guide, you *can* migrate towards codegen as a further step forward, later on.
 -->
-按照本指南，你*可以*之后再把迁移到代码生成作为下一步。
+按照本指南，你*可以*以后再把切换到代码生成当作下一步来做。
 
 [getting started]: /docs/introduction/getting_started
 [sandbox]: https://dartpad.dev/?null_safety=true&id=ef06ab3ce0b822e6cc5db0575248e6e2

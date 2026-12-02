@@ -26,7 +26,7 @@ Before doing any optimization, make sure to benchmark your application.
 The added complexity of the optimizations may not be worth minor gains.
 -->
 在进行任何优化之前，请务必先对应用做基准测试。
-为了微小的收益而引入优化带来的额外复杂度，可能并不值得。
+优化会增加代码的复杂度，为了一点点收益可能并不值得。
 :::
 
 <!---
@@ -43,13 +43,13 @@ the consumer to rebuild if the "age" changes.
 -->
 你可能已经注意到，默认情况下，只要对象的*任何*属性发生变化，
 使用 `ref.watch` 都会导致消费者/提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>重建。  
-例如，观察一个 `User` 却只用到了它的 name，那么当 age 变化时，消费者仍然会重建。
+例如，观察一个 `User` 却只用到了它的 `name`，那么当 `age` 变化时，消费者仍然会重建。
 
 <!---
 But in case you have a consumer using only a subset of the properties,
 you want to avoid rebuilding the widget when the other properties change.
 -->
-但如果某个消费者只用到了部分属性，你会希望在其他属性变化时避免重建该 widget。
+但如果某个消费者只用到了部分属性，你会希望其他属性变化时不要重建这个 widget。
 
 <!---
 This can be achieved by using the `select` functionality of providers.  
@@ -105,7 +105,7 @@ rarely change.
 In case you are trying to optimize a provider listening to another provider,
 chances are that other provider is asynchronous.
 -->
-如果你想优化一个监听其他提供者程序的提供者程序，那么被监听的那个提供者程序很可能是异步的。
+如果你要优化的提供者程序监听了另一个提供者程序，那么后者多半是异步的。
 
 <!---
 Normally, you would `ref.watch(anotherProvider.future)` to get the value.  
@@ -113,7 +113,7 @@ The issue is, `select` will apply on an `AsyncValue` – which is not something
 you can await.
 -->
 通常，你会用 `ref.watch(anotherProvider.future)` 来获取值。  
-问题在于，`select` 作用的对象是 `AsyncValue`，而它是无法被 await 的。
+问题在于，`select` 作用的对象是 `AsyncValue`，而 `AsyncValue` 是不能 await 的。
 
 <!---
 For this purpose, you can instead use `selectAsync`. It is unique to asynchronous

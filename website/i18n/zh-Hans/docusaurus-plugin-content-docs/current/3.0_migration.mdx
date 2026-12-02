@@ -16,7 +16,7 @@ Riverpod 3.0 introduces a number of breaking changes that may require you to upd
 They should in general be relatively minor, but we recommend you to read this page carefully.
 -->
 Riverpod 3.0 引入了一些破坏性变更，可能需要你更新代码。
-这些变更总体上影响较小，但仍建议你仔细阅读本页。
+这些变更总体上影响较小，但仍建议仔细阅读本页。
 
 :::info
 
@@ -25,7 +25,7 @@ This migration is supposed to be smooth.
 If there is anything that is unclear, or if you encountered a scenario that is difficult
 to migrate, please [open an issue](https://github.com/rrousselGit/riverpod/issues/new/choose).
 -->
-这次迁移应当是平滑的。  
+这次迁移应该会很顺利。  
 如果有任何不清楚的地方，或者遇到了难以迁移的场景，
 请[提交 issue](https://github.com/rrousselGit/riverpod/issues/new/choose)。
 
@@ -146,8 +146,8 @@ class MyWidget extends StatelessWidget {
       enabled: true, // 永不暂停任何后代监听器。
       child: Consumer(
         builder: (context, ref, child) {
-          // 这里的 “watch” 不会遵循自动暂停行为，
-          // 直到移除 `TickerMode` 为止。
+          // 在移除 `TickerMode` 之前，
+          // 这里的 `watch` 都不会自动暂停。
           final value = ref.watch(myProvider);
           return Text(value.toString());
         },
@@ -168,7 +168,7 @@ In Riverpod 3.0, using a [Ref] after its provider has been disposed throws an
 an `await`, if the provider was disposed (for example rebuilt, or no longer
 listened) while the asynchronous operation was still pending.
 -->
-在 Riverpod 3.0 中，在提供者程序被释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>后继续使用其 [Ref]，会抛出
+在 Riverpod 3.0 中，提供者程序被释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>后，如果继续使用它的 [Ref]，就会抛出
 `UnmountedRefException`。最常见的情形是在 `await` 之后使用 `Ref`，
 而提供者程序在异步操作尚未完成时就已经被释放了（例如被重建，或不再被监听）。
 
@@ -184,7 +184,7 @@ life-cycle bugs.
 To migrate, guard any usage of `Ref` that happens after an async gap with
 `ref.mounted`, or cancel the pending work with `ref.onDispose`:
 -->
-迁移时，请用 `ref.mounted` 保护所有发生在异步间隙之后的 `Ref` 调用，
+迁移时，凡是在异步间隙（例如 `await`）之后使用 `Ref` 的地方，都先用 `ref.mounted` 检查一下，
 或者用 `ref.onDispose` 取消尚未完成的工作：
 
 ```dart no-analyze
@@ -250,7 +250,7 @@ The most likely way for you to be impacted by this change is when using
 If you need to, you can override `Notifier.updateShouldNotify` to customize the behavior.
 -->
 这项变更最可能影响到你的场景是使用
-[StreamProvider]/[StreamNotifier] 时，因为现在 stream 的值会经过 `==` 过滤。
+[StreamProvider]/[StreamNotifier] 时，因为现在 Stream 发出的值也会经过 `==` 过滤。
 如有需要，可以重写 `Notifier.updateShouldNotify` 来自定义这一行为。
 
 <AutoSnippet
@@ -498,7 +498,7 @@ Then, you will need to:
 -->
 然后还需要：
 - 去掉 `build` 方法的参数
-- 为你的 Notifier 添加构造函数
+- 为通知者程序添加构造函数
 
 <!---
 An example of this migration is as follows:
@@ -531,10 +531,10 @@ With code generation, a `@riverpod` class keeps its parameters on `build`
 exposes them as getters, so other methods can read `arg` too.
 See [Family](concepts2/family) for an example.
 -->
-以上适用于手写的 Notifier。
+以上适用于手写的通知者程序。
 使用代码生成时，`@riverpod` 类的参数仍然写在 `build` 上
 （例如 `int build(String arg)`），生成的基类还会把这些参数
-暴露为 getter，因此其他方法也能读取 `arg`。
+以 getter 的形式对外提供，因此其他方法也能读取 `arg`。
 示例请参阅 [Family](concepts2/family)。
 :::
 

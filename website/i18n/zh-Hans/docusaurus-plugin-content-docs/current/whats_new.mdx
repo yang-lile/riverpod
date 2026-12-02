@@ -18,7 +18,7 @@ This update includes many long-due features, bug fixes, and simplifications of t
 <!---
 This version is a transition period toward a simpler, unified Riverpod.  
 -->
-这个版本是向更简单、更统一的 Riverpod 过渡的阶段。  
+这个版本是迈向更简单、更统一的 Riverpod 的过渡版本。  
 
 :::caution
 
@@ -26,7 +26,7 @@ This version is a transition period toward a simpler, unified Riverpod.
 This version contains a few life-cycle changes. Those could break your app in subtle ways. Upgrade carefully.  
 For the migration guide, please refer to the [migration page](3.0_migration).
 -->
-这个版本包含一些生命周期方面的变化，它们可能会以不易察觉的方式破坏你的应用，请谨慎升级。  
+这个版本包含一些生命周期方面的变化，它们可能会让应用出现不易察觉的问题，请谨慎升级。  
 迁移指南请参阅[迁移页面](3.0_migration)。
 :::
 
@@ -60,7 +60,7 @@ Some of the key highlights include:
 - [公共 API 的统一](#unification-of-the-public-apis)：行为得到统一，重复的接口被合并
 - [提供者程序生命周期的变化](#provider-life-cycle-changes)：对提供者程序的行为做了些微调，以更好地适应现代代码
 - [新的测试工具](#new-testing-utilities)：
-  - [`ProviderContainer.test`](#providercontainertest)：创建一个容器，并在测试结束后自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>它的测试工具
+  - [`ProviderContainer.test`](#providercontainertest)：一个测试工具，用来创建容器，并在测试结束后自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>它
   - [`NotifierProvider.overrideWithBuild`](#notifierprovideroverridewithbuild)：只模拟 `Notifier.build`，而无需模拟整个通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>
   - [`Future/StreamProvider.overrideWithValue`](#futurestreamprovideroverridewithvalue)：旧的工具方法回来了
   - [`WidgetTester.container`](#widgettestercontainer)：在 widget 测试中获取 `ProviderContainer` 的辅助方法
@@ -89,7 +89,7 @@ and regardless of if you use code generation or not.
 -->
 离线持久化是一项新功能，它可以把提供者程序缓存在设备本地。
 这样，当应用关闭后再次打开时，提供者程序就可以从缓存中恢复。  
-离线持久化需要主动启用（opt-in），所有“Notifier”类提供者程序都支持它，
+离线持久化需要主动启用（opt-in），所有基于通知者程序的提供者程序都支持它，
 无论你是否使用代码生成。
 
 <!---
@@ -299,7 +299,7 @@ After that, your UI can use `ref.listen`/`ref.watch` to listen to the state of m
 class AddTodoButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // 监听 “addTodo” 副作用的状态
+    // 监听 `addTodo` 副作用的状态
     final addTodo = ref.watch(addTodoMutation);
 
     return switch (addTodo) {
@@ -572,7 +572,7 @@ At the same time, Riverpod now pauses providers in various situations:
 与此同时，Riverpod 现在会在多种情况下暂停提供者程序：
 - 当提供者程序不再可见时，它会被暂停
   （基于 [TickerMode] 判断）。
-- 当提供者程序重建时，它的订阅会被暂停，直到重建完成。
+- 提供者程序重建时，它的订阅会暂停，到重建完成后再恢复。
 - 当提供者程序被暂停时，它的所有订阅也会被暂停。
 
 <!---
@@ -644,8 +644,8 @@ In 2.0, all providers, Refs and Notifiers were duplicated for the sake of auto-d
 This was done for the sake of having a compilation error in some edge-cases, but came
 at the cost of a worse API.
 -->
-不，“自动释放”功能并没有被移除，这里说的只是接口。
-在 2.0 中，为了支持自动释放，所有的提供者程序、Ref 和 Notifier 都有两份
+别担心，“自动释放”功能并没有被移除，移除的只是接口。
+在 2.0 中，为了支持自动释放，所有的提供者程序、`Ref` 和 `Notifier` 都有两份
 （`Ref` 与 `AutoDisposeRef`、`Notifier` 与 `AutoDisposeNotifier` 等）。
 这样做是为了在某些边缘情况下产生编译错误，但代价是 API 变得更难用。
 
@@ -672,7 +672,7 @@ final provider = NotifierProvider.autoDispose<MyNotifier, int>(
 <!---
 ### "FamilyNotifier" and "Notifier" are fused
 -->
-### “FamilyNotifier”与“Notifier”合并 {#familynotifier-and-notifier-are-fused}
+### `FamilyNotifier` 与 `Notifier` 合并 {#familynotifier-and-notifier-are-fused}
 
 <!---
 Similarly to the previous point, the `FamilyNotifier` and `Notifier` interfaces
@@ -938,7 +938,7 @@ Before, if a provider threw an error, Riverpod would sometimes rethrow that erro
 In 3.0, this is changed. Instead, the error will be encapsulated in a `ProviderException`
 that contains both the original error and its stack trace.
 -->
-3.0 改变了这一点。错误会被封装在一个 `ProviderException` 中，
+3.0 改变了这一点。错误会被包装在一个 `ProviderException` 中，
 其中同时包含原始错误及其堆栈跟踪。
 
 :::info
@@ -1028,7 +1028,7 @@ As a concrete example, consider an application with two routes:
 In typical applications, a user first opens the home page _and then_ opens the settings page.
 This means that while the settings page is open, the homepage is also open, but not visible.
 -->
-在典型的应用中，用户会先打开首页，_然后_再打开设置页。
+在典型的应用中，用户会先打开首页，*然后*再打开设置页。
 也就是说，设置页打开时，首页仍然处于打开状态，只是不可见。
 
 <!---
@@ -1044,7 +1044,7 @@ Riverpod relies on [TickerMode] to determine if a widget is visible or not. And 
 false, all listeners of a [Consumer] are paused.
 -->
 **工作原理：**  
-Riverpod 依靠 [TickerMode] 来判断 widget 是否可见。当其为 false 时，
+Riverpod 依靠 [TickerMode] 来判断 widget 是否可见。当 `TickerMode` 为 false 时，
 [Consumer] 的所有监听器都会被暂停。
 
 <!---
@@ -1063,8 +1063,8 @@ class MyWidget extends StatelessWidget {
       enabled: false, // 这会暂停监听器
       child: Consumer(
         builder: (context, ref, child) {
-          // 这里的 “watch” 会被暂停，
-          // 直到 `TickerMode` 被设为 true
+          // 在 `TickerMode` 被设为 true 之前，
+          // 这里的 `watch` 会一直暂停
           final value = ref.watch(myProvider);
           return Text(value.toString());
         },
@@ -1225,7 +1225,7 @@ Consider:
     print('Before async gap');
     // 提供者程序内部的异步间隙，通常是一次 API 调用。
     // 这会在异步操作完成之前
-    // 释放 “autoDispose” 提供者程序
+    // 释放“autoDispose”提供者程序
     await null;
     
     print('after async gap');
@@ -1257,7 +1257,7 @@ Consider:
     print('Before async gap');
     // 提供者程序内部的异步间隙，通常是一次 API 调用。
     // 这会在异步操作完成之前
-    // 释放 “autoDispose” 提供者程序
+    // 释放“autoDispose”提供者程序
     await null;
     
     print('after async gap');
@@ -1309,7 +1309,7 @@ because the `autoDispose` provider repeatedly gets disposed during the async gap
 A workaround was to move the `ref.watch` call before the `await` statement.
 But this is error prone, not very intuitive, and not always possible.
 -->
-可以看到，它每秒都在打印 `0`，
+可以看到，它每秒打印出来的始终是 `0`，
 因为 `autoDispose` 提供者程序在异步间隙中被反复释放。
 一种变通办法是把 `ref.watch` 调用移到 `await` 语句之前。
 但这种做法容易出错、不够直观，而且并非总是可行。
@@ -1428,7 +1428,7 @@ This is useful when you want to initialize your notifier with a specific state, 
 use the original implementation of the notifier.
 -->
 现在可以只模拟 `Notifier.build` 方法，而无需模拟整个通知者程序。
-当你想用特定状态初始化通知者程序，同时又想保留通知者程序的原始实现时，这非常有用。
+当你想用特定状态初始化通知者程序，同时又想保留它的原始实现时，这非常有用。
 
 <AutoSnippet
   language="dart"
@@ -1630,7 +1630,7 @@ Consider:
 考虑以下代码：
 
 ```dart name=my_future
-// 一个典型的 “作用域提供者程序”
+// 一个典型的“作用域提供者程序”
 @Riverpod(dependencies: [])
 Future<int> myFuture(Ref ref) => throw UnimplementedError();
 ```
@@ -1700,7 +1700,7 @@ If neither of the following options are used, the provider will throw an error a
       );
     }
     ```
-  - 要么在所有使用 `MyWidget` 的地方标注 `@Dependencies`，表明它们依赖于它。
+  - 要么在所有使用 `MyWidget` 的地方标注 `@Dependencies`，表明它们依赖于 `MyWidget`。
     ```dart continued name=scoped_app
     @Dependencies([myFuture])
     class MyApp extends ConsumerWidget {
@@ -1758,7 +1758,7 @@ If neither of the following options are used, the provider will throw an error a
   旧的 `value` 已被移除，因为它在处理错误时的行为很奇怪。
   迁移时，全局搜索并把 `valueOrNull` 替换为 `value` 即可。
 * 新增了 `AsyncValue.isFromCache`。  
-  当值是通过离线持久化获得时，这个标志会被设置。
+  当值来自离线持久化时，这个标志为 true。
   它让你的 UI 可以区分来自数据库的状态和来自服务器的状态。
 * `AsyncLoading` 新增了可选的 `progress` 属性。
   它让你的提供者程序可以标明某个请求的当前进度：
@@ -1797,7 +1797,7 @@ If neither of the following options are used, the provider will throw an error a
 <!---
 ### All Ref listeners now return a way to remove the listener
 -->
-### 所有 Ref 监听器现在都会返回一个移除监听器的方法 {#all-ref-listeners-now-return-a-way-to-remove-the-listener}
+### 所有 Ref 监听器现在都会返回一个用于移除监听器的函数 {#all-ref-listeners-now-return-a-way-to-remove-the-listener}
 
 <!---
 It is now possible to "unsubscribe" to the various life-cycles listeners:
@@ -1884,7 +1884,7 @@ This flag is an advanced feature to help with some niche use-cases
 regarding combining multiple "sources of truth" in a single provider.
 -->
 这个标志是一项高级功能，用于帮助处理一些小众场景，
-比如在单个提供者程序中组合多个“数据源（source of truth）”。
+比如在单个提供者程序中组合多个“事实来源（source of truth）”。
 
 [ProviderContainer]: https://pub.dev/documentation/flutter_riverpod/latest/flutter_riverpod/ProviderContainer-class.html
 [ProviderScope]: https://pub.dev/documentation/flutter_riverpod/latest/flutter_riverpod/ProviderScope-class.html

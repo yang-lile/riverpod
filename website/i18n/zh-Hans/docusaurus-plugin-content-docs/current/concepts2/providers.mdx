@@ -49,7 +49,7 @@ One issue with this function is, if we were to try using it inside widgets,
 we'd have to cache the result ourselves ; then figure out a way to share 
 the value across all widgets that need it.
 -->
-这个函数的问题在于：如果要在 widget 中使用它，我们就得自己缓存结果，
+这个函数的问题在于：如果要在 widget 中使用它，就得自己缓存结果，
 还得想办法把这个值共享给所有需要它的 widget。
 
 <!---
@@ -63,7 +63,7 @@ to access the same value:
 <AutoSnippet
   language="dart"
   codegen={`
-  // 相当于我们的 fetchUser 函数，但结果会被缓存。
+  // 相当于前面的 fetchUser 函数，但结果会被缓存。
   // 这会生成一个 userProvider。多次使用它，
   // 得到的都是同一个值。
   @riverpod
@@ -73,7 +73,7 @@ to access the same value:
   }
   `}
   raw={`
-  // 相当于我们的 fetchUser 函数，但结果会被缓存。
+  // 相当于前面的 fetchUser 函数，但结果会被缓存。
   // 多次使用 userProvider，得到的都是同一个值。
   final userProvider = FutureProvider<User>((ref) async {
     final response = await http.get(Uri.parse('https://api.example.com/user/123'));
@@ -86,7 +86,7 @@ to access the same value:
 On top of basic caching, providers then add various features to make
 them more powerful:
 -->
-在基本的缓存之上，提供者程序还提供了许多功能，让它们更加强大：
+除了基本的缓存，提供者程序还提供了许多功能，让它更加强大：
 
 <!---
 - **Built-in cache invalidation mechanisms**  
@@ -117,7 +117,7 @@ them more powerful:
   有了提供者程序，就不再需要 [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)
   或 [StreamBuilder](https://api.flutter.dev/flutter/widgets/StreamBuilder-class.html)。
 - **自动错误处理**  
-  提供者程序可以自动捕获错误，并将其暴露给 UI。
+  提供者程序可以自动捕获错误，并把错误提供给 UI。
 - **支持模拟（mock）**  
   为了便于测试以及其他用途，所有提供者程序都可以被模拟。
   参见 <Link documentID="concepts2/overrides" />。
@@ -166,9 +166,9 @@ providers make them externally modifiable.
 This is similar to a private setter ("unmodifiable" providers)
 -->
 **不可修改与可修改**：  
-默认情况下，widget 无法修改提供者程序。提供者程序的“Notifier”变体
-则让它们可以从外部修改。  
-这类似于私有的 setter（“不可修改”的提供者程序）
+默认情况下，widget 无法修改提供者程序。而提供者程序的“通知者程序（Notifier）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>”变体
+可以从外部修改。  
+两者的区别，就像私有 setter（对应“不可修改”的提供者程序）
 ```dart
 // `_state` 在内部可以修改，
 // 但在外部无法修改
@@ -179,7 +179,7 @@ int get state => _state;
 <!---
 VS a public setter ("modifiable" providers)
 -->
-与公开的 setter（“可修改”的提供者程序）之间的区别
+和公开 setter（对应“可修改”的提供者程序）的区别：
 ```dart
 // 任何地方都可以修改 `state`
 var state = 0;
@@ -220,7 +220,7 @@ as per the table above.
 创建提供者程序的语法取决于它是“可修改”还是“不可修改”的，参见上表。
 
 <Tabs>
-<TabItem value="Unmodifiable" label="Unmodifiable (functional)">
+<TabItem value="Unmodifiable" label="不可修改（函数式）">
 
 <Tabs groupId="riverpod">
 <TabItem value="riverpod" label="riverpod">
@@ -237,7 +237,7 @@ as per the table above.
       label: "提供者程序变量",
         description: <>
 
-我们将通过这个变量与提供者程序交互。  
+你将通过这个变量与提供者程序交互。  
 这个变量必须是 final 的，并且是“顶层”（全局）变量。
 
 :::note
@@ -293,7 +293,7 @@ as per the table above.
 
 用于与其他提供者程序交互的对象。  
 所有提供者程序都有一个 ref：要么作为提供者程序函数的参数，
-要么作为 Notifier 的属性。
+要么作为通知者程序的属性。
 
 </>
     },
@@ -331,7 +331,7 @@ as per the table above.
 这个注解可以放在全局函数或类上。通过这个注解，
 可以对提供者程序进行配置。
 
-例如，我们可以通过 `@Riverpod(keepAlive: true)` 禁用“自动释放”（后面会介绍）。
+例如，你可以通过 `@Riverpod(keepAlive: true)` 禁用“自动释放”（后面会介绍）。
 
 </>
     },
@@ -361,7 +361,7 @@ as per the table above.
 
 用于与其他提供者程序交互的对象。  
 所有提供者程序都有一个 ref：要么作为提供者程序函数的参数，
-要么作为 Notifier 的属性。  
+要么作为通知者程序的属性。  
 这个对象的类型由函数或类的名字决定。
 
 </>
@@ -373,7 +373,7 @@ as per the table above.
 
 </TabItem>
 
-<TabItem value="Modifiable" label="Modifiable (notifier)">
+<TabItem value="Modifiable" label="可修改（通知者程序）">
 <Tabs groupId="riverpod">
 <TabItem value="riverpod" label="riverpod">
 <Legend
@@ -394,7 +394,7 @@ class MyNotifier extends SomeNotifier<Result> {
       label: "提供者程序变量",
        description: <>
 
-我们将通过这个变量与提供者程序交互。  
+你将通过这个变量与提供者程序交互。  
 这个变量必须是 final 的，并且是“顶层”（全局）变量。
 
 :::note
@@ -445,18 +445,18 @@ class MyNotifier extends SomeNotifier<Result> {
     {
       offset: 67,
       length: 14,
-      label: "Notifier 的构造函数",
+      label: "通知者程序的构造函数",
       description: <>
 
-通知者程序类的提供者程序（notifier provider）的参数是一个函数，它负责实例化“通知者程序（notifier）”。  
-通常应该是一个“构造函数拆分（constructor tear-off）”。
+基于通知者程序的提供者程序（notifier provider）的参数是一个函数，用来创建通知者程序（notifier）实例。  
+这个函数通常应该是一个“构造函数拆分（constructor tear-off）”。
 
 </>
     },
     {
       offset: 86,
       length: 16,
-      label: "Notifier",
+      label: "通知者程序",
       description: <>
 
 如果说 `NotifierProvider` 相当于 `StatefulWidget`，那么这一部分就是
@@ -473,14 +473,14 @@ class MyNotifier extends SomeNotifier<Result> {
 ```dart no-analyze
 class MyNotifier extends ... {
   MyNotifier() {
-    // ❌ Don't do this
-    // This will throw an exception
+    // ❌ 不要这样做
+    // 这会抛出异常
     state = AsyncValue.data(42);
   }
 
   @override
   Future<int> build() {
-    // ✅ Do this instead
+    // ✅ 应该这样做
     state = AsyncValue.data(42);
   }
 }
@@ -492,7 +492,7 @@ class MyNotifier extends ... {
     {
       offset: 111,
       length: 12,
-      label: "Notifier 类型",
+      label: "通知者程序类型",
       description: <>
 
 通知者程序所继承的基类应与提供者程序的类型相对应（如果使用了 family，还要加上 family）。
@@ -511,7 +511,7 @@ class MyNotifier extends ... {
       description: <>
 
 所有通知者程序都必须重写 `build` 方法。  
-这个方法相当于非通知者程序的提供者程序中通常放置逻辑的地方。
+在不带通知者程序的提供者程序里，逻辑一般写在提供者程序函数中；`build` 方法就相当于那个位置。
 
 不应该直接调用这个方法。
 
@@ -542,14 +542,14 @@ class MyNotifier extends _$MyNotifier {
 这个注解可以放在全局函数或类上。  
 通过这个注解，可以对提供者程序进行配置。
 
-例如，我们可以通过 `@Riverpod(keepAlive: true)` 禁用“自动释放”（后面会介绍）。
+例如，你可以通过 `@Riverpod(keepAlive: true)` 禁用“自动释放”（后面会介绍）。
 
 </>
     },
     {
       offset: 10,
       length: 16,
-      label: "Notifier",
+      label: "通知者程序",
        description: <>
 
 当 `@riverpod` 注解放在类上时，这个类就称为“通知者程序（Notifier）”。  
@@ -566,14 +566,14 @@ class MyNotifier extends _$MyNotifier {
 ```dart no-analyze
 class MyNotifier extends ... {
   MyNotifier() {
-    // ❌ Don't do this
-    // This will throw an exception
+    // ❌ 不要这样做
+    // 这会抛出异常
     state = AsyncValue.data(42);
   }
 
   @override
   Future<int> build() {
-    // ✅ Do this instead
+    // ✅ 应该这样做
     state = AsyncValue.data(42);
   }
 }
@@ -589,7 +589,7 @@ class MyNotifier extends ... {
       description: <>
 
 所有通知者程序都必须重写 `build` 方法。  
-这个方法相当于非通知者程序的提供者程序中通常放置逻辑的地方。
+在不带通知者程序的提供者程序里，逻辑一般写在提供者程序函数中；`build` 方法就相当于那个位置。
 
 不应该直接调用这个方法。
 
@@ -610,7 +610,7 @@ As opposed to when using `package:provider`, Riverpod allows creating multiple
 providers exposing a state of the same "type":
 -->
 你可以不受限制地声明任意多个提供者程序。
-与使用 `package:provider` 时不同，Riverpod 允许创建多个暴露相同“类型”状态的提供者程序：
+与使用 `package:provider` 时不同，Riverpod 允许创建多个提供者程序，对外提供相同“类型”的状态：
 
 <AutoSnippet language="dart" {...declaringManyProviders}></AutoSnippet>
 
@@ -633,10 +633,10 @@ of the state.
 Surprisingly, a provider is fully stateless, and could be instantiated as `const`
 if not for the fact that this would make the syntax a bit more verbose.
 -->
-提供者程序和 widget 类似：它们本身什么也不做。  
+提供者程序和 widget 类似，本身什么也不做。  
 就像 widget 是对 UI 的描述一样，提供者程序是对状态的描述。  
-出人意料的是，提供者程序是完全无状态的；要不是那样会让语法变得啰嗦一些，
-它们甚至可以用 `const` 来实例化。
+出人意料的是，提供者程序是完全无状态的，
+甚至可以用 `const` 来实例化，只是那样写语法会更啰嗦一些。
 
 <!---
 To use a provider, you need a separate object: [ProviderContainer]. 
@@ -649,7 +649,7 @@ See <Link documentID="concepts2/containers" /> for more information.
 Long story short, before you can use a provider, wrap your Flutter applications
 in a [ProviderScope]:
 -->
-简而言之，在使用提供者程序之前，需要用 [ProviderScope] 包裹你的 Flutter 应用：
+简而言之，在使用提供者程序之前，需要用 [ProviderScope] 包裹 Flutter 应用：
 
 ```dart
 void main() {
@@ -674,7 +674,7 @@ In short, there are two ways to obtain a [Ref]:
 -->
 简单来说，获取 [Ref] 的方式有两种：
 - 提供者程序天然就能拿到一个。  
-  它就是提供者程序函数的第一个参数，或者 Notifier 的 `ref` 属性。
+  它就是提供者程序函数的第一个参数，或者通知者程序的 `ref` 属性。
   这让提供者程序之间可以相互通信。
 - 在 widget 树中，则需要一种特殊的 widget，称为 <Link documentID="concepts2/consumers" />。
   这些 widget 通过提供 [WidgetRef]，在 widget 树和提供者程序树之间架起桥梁。

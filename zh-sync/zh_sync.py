@@ -630,10 +630,12 @@ def analyze(i: str, state: dict) -> Analysis:
         a.structure.append(f"缺少 import：{t}")
     for t in sorted(zh_imp - en_imp):
         a.structure.append(f"多余 import（英文已删除？）：{t}")
-    zh_jsx = [t for _, t in zh_p.jsx]
+    # compare the tag skeleton only: text between tags (<td>Before</td>) is translatable
+    skel = lambda s: re.sub(r'\b(label|title)="[^"]*"', r'\1=""', re.sub(r">[^<>{}]*<", "><", s))
+    zh_jsx = [skel(t) for _, t in zh_p.jsx]
     for ln, t in en_p.jsx:
-        if t in zh_jsx:
-            zh_jsx.remove(t)
+        if skel(t) in zh_jsx:
+            zh_jsx.remove(skel(t))
         else:
             a.structure.append(f"英文第 {ln} 行的组件标签在译文中找不到：{t}")
     zh_ids = {e.group(1) for _, t in zh_p.prose if HEADING.match(t) and (e := EXPLICIT_ID.search(t))}
@@ -658,6 +660,17 @@ def analyze(i: str, state: dict) -> Analysis:
         if left:
             a.comments_left += len(left)
             a.structure.append(f"译文第 {ln} 行的代码块还有 {len(left)} 行英文注释未翻译（{left[0][1][:60]}）")
+    # fenced code blocks nested in multi-line components (e.g. <Legend items={[...]} />),
+    # which parse() skips as a whole
+    seen = {ln for ln, _ in zh_p.code}
+    zh_text = zh.read_text("utf-8")
+    for m in re.finditer(r"^([ \t]*)(`{3,})[^\n]*\n(.*?)^\1\2[ \t]*$", zh_text, re.S | re.M):
+        ln = zh_text[: m.start()].count("\n") + 1
+        if ln in seen or zh_text[: m.start()].count("<!---") > zh_text[: m.start()].count("-->"):
+            continue
+        left = untranslated_comments(m.group(3).split("\n"), keep)
+        if left:
+            a.structure.append(f"译文第 {ln} 行（组件内）的代码块还有 {len(left)} 行英文注释未翻译（{left[0][1][:60]}）")
     # code passed inline to components: <AutoSnippet raw={`...`} />, <Legend code={`...`} />
     inline = re.compile(r"=\{\s*`(.*?)`\s*\}", re.S)
     en_inline = [split_comments(m.group(1).split("\n"))[0] for m in inline.finditer(en.read_text("utf-8"))]

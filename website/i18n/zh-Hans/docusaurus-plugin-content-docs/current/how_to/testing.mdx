@@ -19,7 +19,7 @@ import notifierUsage from "!!raw-loader!./testing/notifier_usage.dart";
 <!---
 A core part of the Riverpod API is the ability to test your providers in isolation.
 -->
-Riverpod API 的一个核心部分，就是能够独立地测试你的提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>。
+Riverpod API 的一个核心部分，就是能够独立地测试提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>。
 
 <!---
 For a proper test suite, there are a few challenges to overcome:
@@ -46,7 +46,7 @@ Fortunately, Riverpod makes it easy to achieve all of these goals.
 <!---
 ## Setting up a test
 -->
-## 编写测试 {#setting-up-a-test}
+## 搭建测试环境 {#setting-up-a-test}
 
 <!---
 When defining a test with Riverpod, there are two main scenarios:
@@ -80,7 +80,7 @@ a `ProviderContainer` object. This object will enable our test to interact
 with providers.
 -->
 与其他测试的主要区别在于，我们需要创建一个 `ProviderContainer` 对象。
-测试将通过这个对象与提供者程序进行交互。
+测试会通过这个对象与提供者程序交互。
 
 <!---
 A typical test using `ProviderContainer` will look like:
@@ -92,7 +92,7 @@ A typical test using `ProviderContainer` will look like:
 <!---
 Now that we have a ProviderContainer, we can use it to read providers using:
 -->
-有了 ProviderContainer 之后，就可以通过以下方式读取提供者程序：
+有了 `ProviderContainer` 之后，就可以通过以下方式读取提供者程序：
 
 <!---
 - `container.read`, to read the current value of a provider.
@@ -109,7 +109,7 @@ If your provider is not listened to, chances are that its state will get destroy
 in the middle of your test.
 -->
 当提供者程序会被自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>时，使用 `container.read` 要格外小心。  
-如果你的提供者程序没有被监听，它的状态很可能会在测试进行到一半时被销毁。
+如果提供者程序没有被监听，它的状态很可能会在测试进行到一半时被销毁。
 
 <!---
 In that case, consider using `container.listen`.  
@@ -205,7 +205,7 @@ We can mock it using:
 <!---
 ## Spying on changes in a provider
 -->
-## 侦听提供者程序的变化 {#spying-on-changes-in-a-provider}
+## 监视提供者程序的变化 {#spying-on-changes-in-a-provider}
 
 <!---
 Since we obtained a `ProviderContainer` in our tests, it is possible to
@@ -235,7 +235,7 @@ In that case, chances are that our tests need to await for that asynchronous ope
 to be completed.
 -->
 在 Riverpod 中，提供者程序返回 Future/Stream 是非常常见的。  
-这种情况下，我们的测试很可能需要等待该异步操作完成。
+这种情况下，测试很可能需要等待异步操作完成。
 
 <!---
 One way to do so is to read the `.future` of a provider:
@@ -253,7 +253,7 @@ One way to do so is to read the `.future` of a provider:
 It is generally discouraged to mock Notifiers. This is because Notifiers cannot be
 instantiated on their own, and only work when used as part of a Provider.
 -->
-通常不建议模拟通知者程序（Notifier）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>。这是因为 Notifier 不能被单独实例化，
+通常不建议模拟通知者程序（Notifier）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>。这是因为通知者程序不能单独实例化，
 只有作为提供者程序的一部分使用时才能正常工作。
 
 <!---
@@ -262,21 +262,21 @@ Notifier, such that you can mock that abstraction.
 For instance, rather than mocking a Notifier, you could mock a "repository"
 that the Notifier uses to fetch data from.
 -->
-相反，你或许应该在 Notifier 的逻辑中引入一层抽象，然后去模拟这层抽象。
-例如，与其模拟 Notifier，不如模拟 Notifier 用来获取数据的“仓库（repository）”。
+更好的做法通常是在通知者程序的逻辑中引入一层抽象，然后模拟这层抽象。
+例如，与其模拟通知者程序，不如模拟它用来获取数据的“仓库（repository）”。
 
 <!---
 If you insist on mocking a Notifier, there is a special consideration
 to create such a mock: Your mock must subclass the original Notifier
 base class: You cannot "implement" Notifier, as this would break the interface.
 -->
-如果你坚持要模拟 Notifier，创建这种 mock 时有一点需要特别注意：
-你的 mock 必须继承原始 Notifier 的基类。不能“implement”Notifier，因为这会破坏其接口。
+如果你坚持要模拟通知者程序，创建这种 mock 时有一点需要特别注意：
+mock 必须继承原始通知者程序的基类，不能用 `implements` 去实现 `Notifier`，否则会破坏它的接口。
 
 <!---
 As such, when mocking a Notifier, instead of writing the following mockito code:
 -->
-因此，模拟 Notifier 时，不要写下面这样的 mockito 代码：
+因此，模拟通知者程序时，不要写下面这样的 mockito 代码：
 
 ```dart
 class MyNotifierMock with Mock implements MyNotifier {}
@@ -296,7 +296,7 @@ If using code-generation, for the above to work, your mock will have to
 be placed in the same file as the Notifier you are mocking.
 Otherwise you would not have access to the `_$MyNotifier` class.
 -->
-如果使用了代码生成，要让上面的代码生效，你的 mock 必须和被模拟的 Notifier 放在同一个文件中，
+如果使用了代码生成，要让上面的代码生效，mock 必须和被模拟的通知者程序放在同一个文件中，
 否则将无法访问 `_$MyNotifier` 类。
 :::
 

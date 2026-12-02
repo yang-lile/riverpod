@@ -16,9 +16,9 @@ class BreweryView extends ConsumerWidget {
       appBar: AppBar(title: const Text('Pull to refresh')),
       body: RefreshIndicator(
         // {@template onRefresh}
-        // 通过刷新 `breweryProvider.future` 并返回其结果，
-        // 刷新指示器会一直显示，直到新的酒厂数据
-        // 获取完成。
+        // 刷新 `breweryProvider.future` 并返回其结果，
+        // 这样刷新指示器就会一直显示，
+        // 直到获取到新的啤酒厂数据。
         // {@endtemplate}
         /* highlight-start */
         onRefresh: () => ref.refresh(breweryProvider.future),

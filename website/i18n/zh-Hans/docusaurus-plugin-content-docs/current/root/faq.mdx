@@ -53,7 +53,7 @@ This logic is automatically enforced through lint rules.
 If you tried to use `ref.refresh` without using the returned value,
 you would get a warning.
 -->
-这一规则会由 lint 规则自动检查。  
+lint 规则会自动检查这一点。  
 如果你调用了 `ref.refresh` 却没有使用它的返回值，
 就会收到一条警告。
 :::
@@ -67,7 +67,7 @@ then the update will trigger _later_.
 两者行为上的主要区别在于：使提供者程序失效后立刻读取它，
 提供者程序会**立即**重新计算。  
 而如果只调用 `invalidate`、之后没有马上读取，
-更新会_稍后_才触发。
+更新会*稍后*才触发。
 
 <!---
 That "later" update is generally at the start of the next frame.
@@ -76,7 +76,7 @@ it will not be updated until it is listened to again.
 -->
 这个“稍后”通常是指下一帧开始时。
 不过，如果被失效的提供者程序当前没有被监听，
-那么直到它再次被监听之前，都不会更新。
+那么它要等到再次被监听时才会更新。
 
 <!---
 ## Why is there no shared interface between Ref and WidgetRef?
@@ -89,7 +89,7 @@ This is done on purpose to avoid writing code which conditionally
 depends on one or the other.
 -->
 Riverpod 有意将 `Ref` 和 `WidgetRef` 分开。  
-这样做是为了避免写出视情况依赖其中某一个的代码。
+这样做是为了避免写出有时依赖 `Ref`、有时依赖 `WidgetRef` 的代码。
 
 <!---
 One issue is that `Ref` and `WidgetRef`, although similar looking,
@@ -98,7 +98,7 @@ Code relying on both would be unreliable in ways that are difficult to spot.
 -->
 问题之一在于，`Ref` 和 `WidgetRef` 虽然看起来相似，
 却存在细微的差别。  
-同时依赖两者的代码会以难以察觉的方式变得不可靠。
+同时依赖两者的代码可能会出现难以察觉的问题。
 
 <!---
 At the same time, relying on `WidgetRef` is equivalent to relying on `BuildContext`.
@@ -150,7 +150,7 @@ ref.read(yourNotifierProvider.notifier).yourMethod();
 <!---
 This is due to an unfortunate limitation in the API of `InheritedWidget`.
 -->
-这是由于 `InheritedWidget` 的 API 存在一个遗憾的限制。
+这是因为 `InheritedWidget` 的 API 有一个令人遗憾的限制。
 
 <!---
 There are a few problems:
@@ -191,7 +191,7 @@ There are a few problems:
   当页码偏移量变化时，你不会希望 widget 继续监听之前可见的那些页面。
 
 - `InheritedWidget` 无法追踪 widget 何时停止监听它。
-  而 Riverpod 有时需要依赖于追踪某个提供者程序是否正在被监听。
+  而 Riverpod 有时要靠追踪某个提供者程序是否正在被监听来工作。
 
 <!---
 This functionality is crucial for both the auto dispose mechanism and the ability to
@@ -325,7 +325,7 @@ When a provider's dependency changes, every dependent provider that still has a
 listener recomputes **immediately**, before the next frame in which the listening
 widgets would rebuild or be removed.
 -->
-当某个提供者程序的依赖发生变化时，每个仍有监听者的依赖方提供者程序都会**立即**重新计算，
+当某个提供者程序的依赖发生变化时，每个仍有监听器的依赖方提供者程序都会**立即**重新计算，
 而这发生在下一帧之前——正是在下一帧，那些监听它的 widget 才会重建或被移除。
 
 <!---
@@ -334,8 +334,8 @@ shrinking a list), the dependent still recomputes once against the new value
 before its widget is unmounted. If that computation assumed the previous value,
 it throws:
 -->
-因此，如果正是这次变化导致监听者被移除（例如退出登录，或筛选条件使列表变短），
-那么在其 widget 被卸载之前，依赖方仍会基于新值重新计算一次。
+因此，如果正是这次变化导致监听器被移除（例如退出登录，或筛选条件使列表变短），
+那么在对应的 widget 被卸载之前，依赖方仍会基于新值重新计算一次。
 如果这次计算假定的还是之前的值，就会抛出异常：
 
 ```dart
@@ -353,7 +353,7 @@ recommended workaround is to make the computation total: return `null` (or a
 sentinel) for the transient state instead of throwing.
 -->
 目前没有办法跳过这最后一次重新计算。在此之前，
-推荐的变通方法是让计算覆盖所有情况：对于这种短暂的中间状态，返回 `null`（或某个哨兵值），
+推荐的变通方法是让计算成为全函数（total，即对所有输入都有返回值）：对于这种短暂的中间状态，返回 `null`（或某个哨兵值），
 而不是抛出异常。
 :::
 

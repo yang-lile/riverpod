@@ -21,7 +21,7 @@ This is useful for:
 它适用于以下场景：
 - 针对特定页面或 widget 的定制（例如只为某个页面更改应用的主题）
 - 性能优化（例如在 `ListView` 中只重建发生变化的那一项）
-- 避免到处传递参数（比如代替 <Link documentID="concepts2/family" />）
+- 避免到处传递参数（比如给 <Link documentID="concepts2/family" /> 传参）
 
 <!---
 Scoping is achieved using <Link documentID="concepts2/overrides" />, by 
@@ -36,7 +36,7 @@ overriding a provider in <Link documentID="concepts2/containers" /> that are _no
 The scoping feature is highly complex and will likely be
 reworked in the future to be more ergonomic.  
 -->
-作用域功能非常复杂，将来很可能会重新设计，使其更易用。  
+作用域功能非常复杂，将来很可能会重新设计，变得更易用。  
 
 <!---
 Thread carefully.
@@ -54,15 +54,15 @@ Thread carefully.
 By default, Riverpod will not allow you to scope a provider. You need to opt-in to this feature by
 specifying `dependencies` on the provider.
 -->
-默认情况下，Riverpod 不允许为提供者程序设置作用域。你需要在提供者程序上指定 `dependencies`，
-主动启用这个功能。
+默认情况下，Riverpod 不允许为提供者程序设置作用域。要启用这个功能，
+需要在提供者程序上指定 `dependencies`。
 
 <!---
 The first scoped provider in your app will typically specify `dependencies: []`.  
 The following snippet defines a scoped provider that exposes the current item ID that is being displayed:
 -->
 应用中的第一个带作用域的提供者程序通常会指定 `dependencies: []`。  
-下面的代码片段定义了一个带作用域的提供者程序，它暴露当前正在显示的条目 ID：
+下面的代码片段定义了一个带作用域的提供者程序，它对外提供当前正在显示的条目 ID：
 
 <AutoSnippet {...usage} />
 

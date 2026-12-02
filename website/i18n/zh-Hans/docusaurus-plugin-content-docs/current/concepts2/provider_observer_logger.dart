@@ -29,7 +29,7 @@ void main() {
       // 将 `ProviderObserver` 传给 `ProviderScope`/`ProviderContainer` 来使用
       observers: [
         // 添加 `ProviderScope` 为整个项目启用 Riverpod
-        // 把我们的 `Logger` 添加到观察者列表中
+        // 把自定义的 `Logger` 添加到观察者列表中
         Logger(),
       ],
       child: const MyApp(),

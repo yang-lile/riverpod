@@ -64,7 +64,7 @@ For functional providers, the syntax is as follows:
 <!---
 And for notifier providers, the syntax is:
 -->
-而对于通知者程序（notifier）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>提供者程序，语法是：
+而对于基于通知者程序（notifier）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>的提供者程序，语法是：
 
 <AutoSnippet {...notifierFamily} />
 
@@ -79,7 +79,7 @@ when using families.
 <!---
 This avoids memory leaks in case the parameter changes and the previous state is no longer needed.
 -->
-这样可以在参数变化、之前的状态不再需要时避免内存泄漏。
+这样，当参数变化、之前的状态不再需要时，就不会造成内存泄漏。
 :::
 
 <!---
@@ -168,8 +168,8 @@ class Example extends ConsumerWidget {
 Using <Link documentID="concepts2/containers" />, you can access all the providers that are
 linked to a `Family` thanks to its `allProviders` method:
 -->
-借助 <Link documentID="concepts2/containers" />，你可以通过 `Family` 的 `allProviders` 方法，
-访问所有与该 `Family` 关联的提供者程序：
+借助 <Link documentID="concepts2/containers" />，你可以通过容器的 `allProviders` 方法，
+访问所有与某个 `Family` 关联的提供者程序：
 
 <AutoSnippet raw={activeProviders} />
 

@@ -176,7 +176,7 @@ flutter pub add flutter_riverpod dio
 <!---
 This will add the latest version of Riverpod to your project, along with Dio.
 -->
-这会把最新版本的 Riverpod 以及 Dio 添加到你的项目中。
+这会把最新版本的 Riverpod 和 Dio 添加到项目中。
 
 <!---
 ### (Optional) Adding riverpod_lint
@@ -307,7 +307,7 @@ Since our API returns a JSON object, we need a way to convert JSON data into our
 This constructor takes a `Map<String, Object?>` and returns a `Joke` instance.
 -->
 注意其中的 `fromJson` 工厂构造函数。  
-由于 API 返回的是 JSON 对象，我们需要一种方式把 JSON 数据转换成 `Joke` 类。
+由于 API 返回的是 JSON 对象，我们需要一种方式把 JSON 数据转换成 `Joke` 对象。
 这个构造函数接收一个 `Map<String, Object?>`，并返回一个 `Joke` 实例。
 
 <!---
@@ -510,7 +510,7 @@ Now that we have a `Consumer`, we can use its `ref` parameter to read our provid
 Using this object, we can call `ref.watch(randomJokeProvider)` to obtain the current value of the provider.
 But there are other ways to interact with providers! See <Link documentID="concepts2/refs" /> for more information.
 -->
-有了 `Consumer` 之后，就可以用它的 `ref` 参数来读取我们的提供者程序。  
+有了 `Consumer` 之后，就可以用它的 `ref` 参数来读取提供者程序。  
 通过这个对象，我们可以调用 `ref.watch(randomJokeProvider)` 获取提供者程序的当前值。
 不过与提供者程序交互的方式还有很多！更多信息请参见 <Link documentID="concepts2/refs" />。
 
@@ -556,7 +556,7 @@ A convenient way to handle the different states is to use Dart's `switch` featur
 `if`/`else if` chain, but tailored for handling conditions on one specific object.
 -->
 处理这些不同状态的一种便捷方式是使用 Dart 的 `switch` 特性。它类似于
-`if`/`else if` 链，但专门用于针对某个特定对象进行条件判断。
+`if`/`else if` 链，但专门用来对同一个对象做多分支判断。
 
 <!---
 A common way to use it when combined with `AsyncValue` is as follows:
@@ -585,7 +585,7 @@ If using the syntax used above, it is important to check for values
 _before_ checking for errors and to handle the loading state last.
 -->
 判断的顺序很重要！  
-如果使用上面的语法，必须 _先_ 检查值、再检查错误，并且最后处理加载状态。
+如果使用上面的语法，必须*先*检查值、再检查错误，最后才处理加载状态。
 
 <!---
 If using a different order, you may see incorrect behavior, such as
@@ -645,14 +645,14 @@ button does nothing. Let's update the button to fetch a new joke when clicked.
 We _could_ use a pattern similar to [ChangeNotifier] and manually handle the state.  
 Riverpod supports such patterns, but it is not necessary here.
 -->
-我们 _可以_ 使用类似 [ChangeNotifier] 的模式来手动管理状态。  
+我们*可以*用类似 [ChangeNotifier] 的模式来手动管理状态。  
 Riverpod 也支持这类模式，但在这里并没有必要。
 
 <!---
 Instead, we can tell Riverpod to re-execute the logic of our provider when the button is clicked.
 This can be done by using [Ref.invalidate] like so:
 -->
-我们可以让 Riverpod 在按钮被点击时重新执行提供者程序的逻辑。
+我们可以换个做法：让 Riverpod 在点击按钮时重新执行提供者程序的逻辑。
 像下面这样使用 [Ref.invalidate] 即可：
 
 ```dart
@@ -696,7 +696,7 @@ However, UIs may want to handle those cases and show both a loading indicator an
 A [LinearProgressIndicator] is a common way to do so. To add this indicator, we can check
 [AsyncValue.isRefreshing]. This flag is `true` when old data is available and a new request is being made.
 -->
-不过，UI 可能希望处理这种情况，同时显示加载指示器和上一个笑话。
+不过，我们可能希望处理这种情况：在显示上一个笑话的同时，也显示一个加载指示器。
 [LinearProgressIndicator] 是常见的做法。要添加这个指示器，可以检查
 [AsyncValue.isRefreshing]。当旧数据可用、同时正在发起新请求时，这个标志为 `true`。
 

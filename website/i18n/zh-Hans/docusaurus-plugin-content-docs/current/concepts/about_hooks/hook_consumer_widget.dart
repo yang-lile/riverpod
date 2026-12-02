@@ -17,7 +17,7 @@ class MyValue {}
 class Example extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // 这里既可以使用钩子，也可以使用提供者程序
+    // 这里既可以使用 hooks，也可以使用提供者程序
     final counter = useState(0);
     final value = ref.watch(myProvider);
 

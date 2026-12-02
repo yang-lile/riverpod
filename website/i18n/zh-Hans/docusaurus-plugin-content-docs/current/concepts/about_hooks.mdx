@@ -14,7 +14,7 @@ import { Link } from "/src/components/Link";
 <!---
 This page explains what hooks are and how they are related to Riverpod.
 -->
-本页介绍什么是 hooks，以及它们与 Riverpod 的关系。
+本页介绍 hooks 是什么，以及它和 Riverpod 有什么关系。
 
 <!---
 "Hooks" are utilities common from a separate package, independent from Riverpod:
@@ -23,50 +23,50 @@ Although [flutter_hooks] is a completely separate package and does not have anyt
 to do with Riverpod (at least directly), it is common to pair Riverpod
 and [flutter_hooks] together.
 -->
-“Hooks”是来自一个独立于 Riverpod 的单独包 [flutter_hooks] 的常用工具。  
-虽然 [flutter_hooks] 是一个完全独立的包，与 Riverpod 没有任何（至少是直接的）关系，
-但人们经常把 Riverpod 和 [flutter_hooks] 搭配在一起使用。
+“Hooks”是一类常用的工具函数，来自独立于 Riverpod 的另一个包：[flutter_hooks]。  
+虽然 [flutter_hooks] 是一个完全独立的包，和 Riverpod 没有（至少没有直接的）关系，
+但人们常常把 Riverpod 和 [flutter_hooks] 搭配在一起使用。
 
 <!---
 ## Should you use hooks?
 -->
-## 你应该使用 hooks 吗？ {#should-you-use-hooks}
+## 该不该使用 hooks？ {#should-you-use-hooks}
 
 <!---
 Hooks are a powerful tool, but they are not for everyone.  
 If you are a newcomer to Riverpod, **avoid using hooks**.
 -->
-Hooks 是一个强大的工具，但并不适合所有人。  
-如果你是 Riverpod 的新手，**请避免使用 hooks**。
+Hooks 是一种强大的工具，但并不适合每个人。  
+如果你刚接触 Riverpod，**先不要使用 hooks**。
 
 <!---
 Although useful, hooks are not necessary for Riverpod.  
 You shouldn't start using hooks because of Riverpod. Rather, you should start
 using hooks because you want to use hooks.
 -->
-虽然 hooks 很有用，但它们对 Riverpod 来说并不是必需的。  
-你不应该因为 Riverpod 而开始使用 hooks；而应该是因为你本身想用 hooks，才开始使用它们。
+Hooks 虽然好用，但使用 Riverpod 并不需要它。  
+不要因为用了 Riverpod 才去用 hooks，而应该是你自己想用 hooks 时再去用。
 
 <!---
 Using hooks is a tradeoff. They can be great for producing robust and reusable
 code, but they are also a new concept to learn, and they can be confusing at first.
 Hooks aren't a core Flutter concept. As such, they will feel out of place in Flutter/Dart.
 -->
-使用 hooks 是一种权衡。它们非常适合编写健壮且可复用的代码，
-但它们也是一个需要学习的新概念，一开始可能会令人困惑。
-Hooks 不是 Flutter 的核心概念，因此在 Flutter/Dart 中会显得有些格格不入。
+使用 hooks 需要权衡取舍。借助 hooks 能写出健壮、可复用的代码，
+但它也是一个需要额外学习的新概念，刚开始可能会让人困惑。
+Hooks 不是 Flutter 的核心概念，所以在 Flutter/Dart 里会显得有些格格不入。
 
 <!---
 ## What are hooks?
 -->
-## 什么是 hooks？ {#what-are-hooks}
+## hooks 是什么？ {#what-are-hooks}
 
 <!---
 Hooks are functions used inside widgets. They are designed as an alternative
 to [StatefulWidget]s, to make logic more reusable and composable.
 -->
-Hooks 是在 widget 内部使用的函数。它们被设计为 [StatefulWidget] 的替代方案，
-让逻辑更易于复用和组合。
+Hooks 是在 widget 内部使用的函数。设计 hooks 是为了替代 [StatefulWidget]，
+让逻辑更容易复用和组合。
 
 <!---
 Hooks are a concept coming from [React](https://reactjs.org/), and [flutter_hooks]
@@ -75,10 +75,10 @@ As such, yes, hooks may feel a bit out of place in Flutter. Ideally,
 in the future we would have a solution to the problem that hooks solves,
 designed specifically for Flutter.
 -->
-Hooks 是来自 [React](https://reactjs.org/) 的概念，[flutter_hooks]
-只是把 React 的实现移植到了 Flutter。  
-所以没错，hooks 在 Flutter 中可能显得有点格格不入。理想情况下，
-将来我们会有一个专门为 Flutter 设计的方案，来解决 hooks 所解决的问题。
+Hooks 这个概念来自 [React](https://reactjs.org/)，[flutter_hooks]
+只是把 React 的实现移植到了 Flutter 上。  
+所以没错，hooks 在 Flutter 里可能显得有点格格不入。理想情况下，
+将来会出现一个专为 Flutter 设计的方案，来解决 hooks 所要解决的问题。
 
 <!---
 If Riverpod's providers are for "global" application state, hooks are for
@@ -89,17 +89,17 @@ They can also serve as a replacement to the "builder" pattern, replacing widgets
 such as [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)/[TweenAnimatedBuilder](https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder-class.html)
 by an alternative that does not involve "nesting" – drastically improving readability.
 -->
-如果说 Riverpod 的提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>用于“全局”应用状态，那么 hooks 就用于 widget 的局部状态。
-Hooks 通常用来处理有状态的 UI 对象，例如 [TextEditingController](https://api.flutter.dev/flutter/widgets/TextEditingController-class.html)、
+如果说 Riverpod 的提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>管的是“全局”的应用状态，那么 hooks 管的就是 widget 的局部状态。
+Hooks 通常用来处理有状态的 UI 对象，比如 [TextEditingController](https://api.flutter.dev/flutter/widgets/TextEditingController-class.html)、
 [AnimationController](https://api.flutter.dev/flutter/animation/AnimationController-class.html)。  
-它们也可以替代“builder”模式，用一种不需要“嵌套”的写法取代
+Hooks 还可以取代“builder”模式：用一种不需要“嵌套”的写法，替代
 [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)/[TweenAnimatedBuilder](https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder-class.html)
-等 widget，从而大幅提升可读性。
+这类 widget，大幅提升代码的可读性。
 
 <!---
 In general, hooks are helpful for:
 -->
-一般来说，hooks 适用于：
+总的来说，hooks 适合用在以下场景：
 
 <!---
 - Forms
@@ -116,12 +116,12 @@ In general, hooks are helpful for:
 As an example, we could use hooks to manually implement a fade-in animation,
 where a widget starts invisible and slowly appears.
 -->
-举个例子，我们可以用 hooks 手动实现一个淡入动画：widget 一开始不可见，然后慢慢显现。
+举个例子：可以用 hooks 手动实现一个淡入动画，让 widget 从不可见开始，慢慢显现出来。
 
 <!---
 If we were to use [StatefulWidget], the code would look like this:
 -->
-如果使用 [StatefulWidget]，代码会是这样：
+如果用 [StatefulWidget] 来实现，代码是这样的：
 
 ```dart
 class FadeIn extends StatefulWidget {
@@ -169,7 +169,7 @@ class _FadeInState extends State<FadeIn> with SingleTickerProviderStateMixin {
 <!---
 Using hooks, the equivalent would be:
 -->
-而使用 hooks，等价的写法是：
+换成 hooks，等价的代码是：
 
 ```dart
 class FadeIn extends HookWidget {
@@ -186,7 +186,7 @@ class FadeIn extends HookWidget {
     );
 
     // `useEffect` 相当于 `initState` + `didUpdateWidget` + `dispose`。
-    // 传给 `useEffect` 的回调会在钩子首次调用时执行，
+    // 传给 `useEffect` 的回调会在这个 hook 首次调用时执行，
     // 之后每当第二个参数传入的列表发生变化时再次执行。
     // 这里传的是空的常量列表，所以严格等价于 `initState`。
     useEffect(() {
@@ -211,21 +211,21 @@ class FadeIn extends HookWidget {
 <!---
 There are a few interesting things to note in this code:
 -->
-这段代码中有几点值得注意：
+这段代码有几个值得注意的地方：
 
 <!---
 - There is no memory leak. This code does not recreate a new `AnimationController` whenever the
   widget rebuilds, and the controller is correctly released when the widget is unmounted.
 -->
-- 没有内存泄漏。widget 重建时，这段代码不会重新创建新的 `AnimationController`，
-  并且在 widget 卸载时，控制器会被正确释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>。
+- 不会造成内存泄漏。widget 重建时，这段代码不会重新创建 `AnimationController`；
+  widget 卸载时，控制器也会被正确释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>。
 
 <!---
 - It is possible to use hooks as many time as we want within the same widget.
   As such, we can create multiple `AnimationController` if we want:
 -->
-- 在同一个 widget 中，hooks 想用多少次就可以用多少次。
-  因此，如果需要，我们可以创建多个 `AnimationController`：
+- 同一个 widget 里，hooks 想用几次就用几次。
+  所以只要需要，就可以创建多个 `AnimationController`：
 
   ```dart
   Widget build(BuildContext context) {
@@ -244,12 +244,12 @@ There are a few interesting things to note in this code:
   <!---
   This creates two controllers, without any sort of negative consequence.
   -->
-  这样会创建两个控制器，不会带来任何负面影响。
+  这样会创建两个控制器，而且不会带来任何负面影响。
 
 <!---
 - If we wanted, we could refactor this logic into a separate reusable function:
 -->
-- 如果愿意，我们还可以把这段逻辑重构成一个独立的、可复用的函数：
+- 只要愿意，还可以把这段逻辑重构成一个可复用的独立函数：
 
   ```dart
   double useFadeIn() {
@@ -268,7 +268,7 @@ There are a few interesting things to note in this code:
   <!---
   We could then use this function inside our widgets, as long as that widget is a [HookWidget]:
   -->
-  然后就可以在 widget 中使用这个函数，只要该 widget 是 [HookWidget]：
+  然后就能在 widget 里使用这个函数，前提是这个 widget 是 [HookWidget]：
 
   ```dart continued
   class FadeIn extends HookWidget {
@@ -291,23 +291,23 @@ There are a few interesting things to note in this code:
   If we wanted, we could use that `useFadeIn` function in a completely different
   widget, and it would still work!
   -->
-  注意，`useFadeIn` 函数与 `FadeIn` widget 是完全独立的。  
-  如果愿意，我们可以在一个完全不同的 widget 中使用 `useFadeIn`，它依然能正常工作！
+  注意，`useFadeIn` 函数和 `FadeIn` widget 是完全独立的。  
+  只要愿意，也可以在一个完全不同的 widget 里使用这个 `useFadeIn` 函数，它照样能正常工作！
 
 <!---
 ## The rules of hooks
 -->
-## hooks 的规则 {#the-rules-of-hooks}
+## hooks 的使用规则 {#the-rules-of-hooks}
 
 <!---
 Hooks comes with unique constraints:
 -->
-Hooks 有一些独特的限制：
+Hooks 有一些特有的限制：
 
 <!---
 - They can only be used within the `build` method of a widget that extends [HookWidget]:
 -->
-- 它们只能在继承自 [HookWidget] 的 widget 的 `build` 方法中使用：
+- 只能在继承自 [HookWidget] 的 widget 的 `build` 方法里使用：
 
   <!---
   **Good**:
@@ -366,7 +366,7 @@ Hooks 有一些独特的限制：
 <!---
 - They cannot be used conditionally or in a loop.
 -->
-- 它们不能在条件语句或循环中使用。
+- 不能在条件分支或循环里使用。
 
   <!---
   **Bad**:
@@ -380,7 +380,7 @@ Hooks 有一些独特的限制：
     @override
     Widget build(BuildContext context) {
       if (condition) {
-        // 钩子不能在 `if`、`for` 等语句中使用……
+        // hooks 不能在 `if`、`for` 等语句中使用……
         final controller = useAnimationController();
       }
       // ...
@@ -392,7 +392,7 @@ Hooks 有一些独特的限制：
 <!---
 For more information about hooks, see [flutter_hooks].
 -->
-有关 hooks 的更多信息，请参阅 [flutter_hooks]。
+想进一步了解 hooks，请参阅 [flutter_hooks]。
 
 <!---
 ## Hooks and Riverpod
@@ -410,9 +410,9 @@ separately. If you want to use them, installing [hooks_riverpod] is not
 enough. You will still need to add [flutter_hooks] to your dependencies.
 See <Link documentID="introduction/getting_started" hash="installing-the-package" /> for more information.
 -->
-由于 hooks 独立于 Riverpod，因此需要单独安装。
-如果想使用 hooks，仅安装 [hooks_riverpod] 是不够的，你还需要把 [flutter_hooks] 添加到依赖中。
-更多信息请参阅 <Link documentID="introduction/getting_started" hash="installing-the-package" />。
+由于 hooks 独立于 Riverpod，需要单独安装。想使用 hooks 的话，
+光安装 [hooks_riverpod] 还不够，还得把 [flutter_hooks] 加到依赖里。
+详见 <Link documentID="introduction/getting_started" hash="installing-the-package" />。
 
 <!---
 ### Usage
@@ -425,10 +425,10 @@ But as you may have already noticed, both hooks and Riverpod provide their
 own custom widget base type: [HookWidget] and [ConsumerWidget].  
 But classes can only extend one superclass at a time.
 -->
-有时，你可能想编写一个同时使用 hooks 和 Riverpod 的 widget。
-但你可能已经注意到，hooks 和 Riverpod 各自提供了自己的 widget 基类：
+有时你可能想写一个同时使用 hooks 和 Riverpod 的 widget。
+但你可能已经注意到，hooks 和 Riverpod 都提供了自己的 widget 基类：
 [HookWidget] 和 [ConsumerWidget]。  
-而一个类一次只能继承一个父类。
+而一个类同一时间只能继承一个父类。
 
 <!---
 To solve this problem, you can use the [hooks_riverpod] package.
@@ -436,9 +436,9 @@ This package provides a [HookConsumerWidget] class that combines both
 [HookWidget] and [ConsumerWidget] into a single type.  
 You can therefore subclass [HookConsumerWidget] instead of [HookWidget]:
 -->
-为了解决这个问题，你可以使用 [hooks_riverpod] 包。
-这个包提供了 [HookConsumerWidget] 类，它把 [HookWidget] 和 [ConsumerWidget] 合并成了一个类型。  
-因此，你可以继承 [HookConsumerWidget] 而不是 [HookWidget]：
+这个问题可以用 [hooks_riverpod] 包来解决。
+这个包提供了 [HookConsumerWidget] 类，把 [HookWidget] 和 [ConsumerWidget] 合并成了一个类型。  
+因此，你可以改为继承 [HookConsumerWidget]，而不是 [HookWidget]：
 
 <CodeSnippet snippet={hookConsumerWidget}></CodeSnippet>
 
@@ -447,8 +447,8 @@ Alternatively, you can use the "builders" provided by both packages.
 For example, we could stick to using `StatelessWidget`, and use both
 `HookBuilder` and `Consumer`.
 -->
-或者，你也可以使用两个包各自提供的“builder”。  
-例如，我们可以继续使用 `StatelessWidget`，同时使用 `HookBuilder` 和 `Consumer`。
+另一种做法是使用两个包各自提供的“builder”。  
+比如，可以继续使用 `StatelessWidget`，同时搭配 `HookBuilder` 和 `Consumer`。
 
 <CodeSnippet snippet={hookAndConsumer}></CodeSnippet>
 
@@ -458,14 +458,14 @@ For example, we could stick to using `StatelessWidget`, and use both
 This approach would work without using [hooks_riverpod]. Only [flutter_riverpod]
 is needed.
 -->
-这种方式不需要 [hooks_riverpod]，只需要 [flutter_riverpod] 即可。
+这种做法不需要 [hooks_riverpod]，只要有 [flutter_riverpod] 就够了。
 :::
 
 <!---
 If you like this approach, [hooks_riverpod] streamlines it by providing [HookConsumer],
 which is the combination of both builders in one:
 -->
-如果你喜欢这种方式，[hooks_riverpod] 提供了 [HookConsumer] 来进一步简化它，
+如果你喜欢这种做法，可以用 [hooks_riverpod] 提供的 [HookConsumer] 进一步简化，
 它把这两个 builder 合二为一：
 
 <CodeSnippet snippet={hookConsumer}></CodeSnippet>

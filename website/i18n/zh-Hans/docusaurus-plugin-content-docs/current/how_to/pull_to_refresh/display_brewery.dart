@@ -15,7 +15,7 @@ class BreweryView extends ConsumerWidget {
       appBar: AppBar(title: const Text('Pull to refresh')),
       body: Center(
         // {@template render}
-        // 如果已有酒厂数据就显示，否则等待
+        // 如果已有啤酒厂数据就显示，否则等待
         // {@endtemplate}
         child: Text(brewery.value?.name ?? ''),
       ),

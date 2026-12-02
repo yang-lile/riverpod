@@ -16,7 +16,7 @@ class MyValue {}
 class Example extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // 可以同时使用两个包提供的构建器
+    // 两个包提供的 builder 可以一起使用
     return Consumer(
       builder: (context, ref, child) {
         return HookBuilder(

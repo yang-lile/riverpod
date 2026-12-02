@@ -7,8 +7,8 @@ final provider = FutureProvider((_) async => 42);
 
 void main() {
   test('Some description', () async {
-    // Create a ProviderContainer for this test.
-    // DO NOT share ProviderContainers between tests.
+    // 为这个测试创建一个 `ProviderContainer`。
+    // 不要在测试之间共享 `ProviderContainer`。
     final container = ProviderContainer.test();
 
     /* SNIPPET START */

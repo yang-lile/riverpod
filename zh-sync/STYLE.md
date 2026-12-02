@@ -74,7 +74,14 @@ when called with the same parameters.
 | 英文 | 中文 |
 | --- | --- |
 | provider | 提供者程序（与现有译文一致；指具体类型时写 `FutureProvider` 等原名） |
-| notifier | 通知者程序 |
+| notifier | 通知者程序（正文统一用中文，不要和 “Notifier” 混用；指类时写 `Notifier`） |
+| notifier provider | 基于通知者程序的提供者程序（上下文清楚时可简称“这类提供者程序”；类名写 `NotifierProvider`） |
+| listener / listen | 监听器 / 监听 |
+| expose | 对外提供（“expose a value” → “对外提供一个值”），不要译成“暴露” |
+| reactive / reactivity | 响应式 / 响应式更新 |
+| annotation | 注解（`@riverpod`），不要和 comment（注释）混淆 |
+| boilerplate | 样板代码 |
+| modifier（`.family`、`.autoDispose`） | 修饰符 |
 | consumer | 消费者（`Consumer`、`ConsumerWidget` 保留原名） |
 | ref | ref / `Ref` |
 | container / ProviderContainer | 容器 / `ProviderContainer` |
@@ -144,3 +151,19 @@ when called with the same parameters.
   - 引用的英文片段有英文注释、却没有建立副本；
   - 文档的英文版本包括它 import 的所有片段，片段有提交时文档会变成“待确认”，`diff <id>` 也会显示片段的改动。
 - 确实应该保留英文的注释（例如示例数据），把它加进 `state.json` 的 `code_comment_keep_english` 列表。
+
+## 8. 行文要求（来自 2026-12 的全文审阅）
+
+审阅发现的问题大多不是单个词，而是整句照搬英文结构。翻译时注意：
+
+- **人称统一用“你”**，不用“您”；能省略的“你的”“我们的”就省略（“你的提供者程序” → “提供者程序”）。
+- **按中文语序重组句子**，不要逐词对应：
+  - until / once / by doing / in order to 这类结构，先说条件再说结果：
+    “The provider is disposed until no longer listened” → “提供者程序不再被监听后，就会被释放”。
+  - 长定语拆开：“一个在被监听时会自动重新计算其状态的提供者程序” → “这个提供者程序被监听时，会自动重新计算状态”。
+  - 被动句改主动句：“状态会被它读取” → “它会读取状态”。
+- **指代要清楚**：英文的 it / they / its 在中文里常常指代不明，必要时直接重复名词，不要满篇“其”“它们”。
+- **避免机翻腔**：“实用程序”（utilities → 工具方法）、“潜在地”、“派生程序”、“使用者程序”、“样板文件”、“处理掉”等。
+- **逻辑关系不要译丢或译反**：because / so / however / while / unless 等连接词要和原文一致，while 有时是“虽然”，有时是“与此同时”。
+- **表格、组件里的文字（TabItem 标签、Legend 说明）也要翻译**，标签名是代码时除外。单行组件标签之间的文字（如 `<td>Before</td>` → `<td>迁移前</td>`）可以翻译，组件的 `label` / `title` 属性同理（如 TabItem 的 `label="Modifiable (notifier)"`），类名、包名除外。`zh_sync.py` 只比对标签和其余属性的结构。
+- 代码注释里的标识符用反引号（组件内联代码 `raw={`...`}` 里除外，那里不能用反引号）。

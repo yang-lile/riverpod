@@ -7,13 +7,13 @@ version: 2
 With the release of version `0.14.0` of Riverpod, the syntax for using [StateNotifierProvider] changed
 (see https://github.com/rrousselGit/riverpod/issues/341 for the explanation).
 -->
-随着 Riverpod `0.14.0` 版本的发布，[StateNotifierProvider] 的使用语法发生了变化
-（详细解释请参阅 https://github.com/rrousselGit/riverpod/issues/341 ）。
+Riverpod `0.14.0` 发布后，[StateNotifierProvider] 的用法有所变化
+（原因参见 https://github.com/rrousselGit/riverpod/issues/341 ）。
 
 <!---
 For the entire article, consider the following [StateNotifier]:
 -->
-本文通篇以下面这个 [StateNotifier] 为例：
+本文的示例都基于下面这个 [StateNotifier]：
 
 ```dart
 class MyModel {}
@@ -32,7 +32,7 @@ class MyStateNotifier extends StateNotifier<MyModel> {
 - [StateNotifierProvider] takes an extra generic parameter, which should be
   the type of the state of your [StateNotifier].
 -->
-- [StateNotifierProvider] 多了一个泛型参数，它应当是你的 [StateNotifier] 的状态类型。
+- [StateNotifierProvider] 多了一个泛型参数，用来指定 [StateNotifier] 的状态类型。
 
   <!---
   Before:
@@ -119,7 +119,7 @@ class MyStateNotifier extends StateNotifier<MyModel> {
 With version 0.14.0 came the release of a command line tool for Riverpod,
 which can help you migrate your projects.
 -->
-随 0.14.0 版本一起发布的还有 Riverpod 的命令行工具，它可以帮助你迁移项目。
+0.14.0 版本同时发布了 Riverpod 的命令行工具，可以帮你迁移项目。
 
 <!---
 ### Installing the command line
@@ -138,7 +138,7 @@ dart pub global activate riverpod_cli
 <!---
 You should now be able to run:
 -->
-现在你应该可以运行：
+安装完成后，应该就可以运行：
 
 ```sh
 riverpod --help
@@ -152,7 +152,7 @@ riverpod --help
 <!---
 Now that the command line is installed, we can start using it.
 -->
-命令行工具安装好之后，就可以开始使用了。
+装好命令行工具后，就可以开始使用了。
 
 <!---
 - First, open the project you want to migrate in your terminal.
@@ -164,7 +164,7 @@ Now that the command line is installed, we can start using it.
 - 首先，在终端中打开你要迁移的项目。
 - **不要**自行升级 Riverpod。  
   迁移工具会替你升级 Riverpod 的版本。
-- 确保你的项目没有错误。
+- 确保项目中没有错误。
 - 执行：
   ```sh
   riverpod migrate
@@ -173,7 +173,7 @@ Now that the command line is installed, we can start using it.
 <!---
 The tool will then analyze your project and suggest changes. For example you may see:
 -->
-随后，该工具会分析你的项目并给出修改建议。例如你可能会看到：
+接着，工具会分析项目并给出修改建议，例如：
 
 ```diff
 Widget build(BuildContext context, ScopedReader watch) {
@@ -187,7 +187,7 @@ Accept change (y = yes, n = no [default], A = yes to all, q = quit)?
 <!---
 To accept the change, simply press <kbd>y</kbd>. Otherwise to reject it, press <kbd>n</kbd>.
 -->
-要接受修改，按 <kbd>y</kbd> 即可；要拒绝，则按 <kbd>n</kbd>。
+按 <kbd>y</kbd> 接受修改，按 <kbd>n</kbd> 拒绝。
 
 
 [statenotifierprovider]: https://pub.dev/documentation/hooks_riverpod/latest/legacy/StateNotifierProvider-class.html

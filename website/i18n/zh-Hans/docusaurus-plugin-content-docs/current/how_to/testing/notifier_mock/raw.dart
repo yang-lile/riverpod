@@ -10,8 +10,8 @@ class MyNotifier extends Notifier<int> {
 }
 
 // {@template mock}
-// 模拟类需要继承与你的通知者程序所用基类
-// 相对应的那个 `Notifier` 基类
+// 模拟类需要继承你的通知者程序
+// 所继承的那个 `Notifier` 基类
 // {@endtemplate}
 class MyNotifierMock extends Notifier<int> with Mock implements MyNotifier {}
 /* SNIPPET END */

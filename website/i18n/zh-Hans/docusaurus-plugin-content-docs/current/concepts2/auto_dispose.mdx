@@ -80,7 +80,7 @@ When automatic disposal is enabled, Riverpod will track whether a provider has l
 This happens by tracking [Ref.watch](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/watch.html)/[Ref.listen](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/listen.html)
 calls (and a few others).  
 -->
-启用自动释放后，Riverpod 会跟踪提供者程序是否有监听者。
+启用自动释放后，Riverpod 会跟踪提供者程序是否有监听器。
 具体做法是跟踪 [Ref.watch](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/watch.html)/[Ref.listen](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/listen.html)
 等调用。  
 
@@ -93,9 +93,9 @@ the provider is still not used, then the provider is destroyed and
 [Ref.onDispose](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/onDispose.html)
 will be triggered.
 -->
-当监听者计数降到零时，提供者程序被视为“未使用”，并触发
+当监听器的数量降到零时，提供者程序被视为“未使用”，并触发
 [Ref.onCancel](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/onCancel.html)。
-此时 Riverpod 会等待一帧（参见 `await null`）。如果这一帧过后，
+此时 Riverpod 会等待一帧（相当于 `await null`）。如果这一帧过后，
 提供者程序仍未被使用，它就会被销毁，并触发
 [Ref.onDispose](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/Ref/onDispose.html)。
 
@@ -116,7 +116,7 @@ In Riverpod, there are a few built-in ways for state to be destroyed:
 
 - 提供者程序不再被使用，并且处于“自动释放”模式（后文详述）。
   这种情况下，与该提供者程序关联的所有状态都会被销毁。
-- 提供者程序重新计算，例如因为 `ref.watch`。
+- 提供者程序重新计算，例如它通过 `ref.watch` 监听的提供者程序发生了变化。
   这种情况下，旧状态会被释放，并创建新状态。
 
 <!---
@@ -124,8 +124,8 @@ In both cases, you may want to execute some logic when that happens.
 This can be achieved with `ref.onDispose`. This method enables
 registering a listener for whenever the state is destroyed.
 -->
-在这两种情况下，你可能都希望在发生时执行一些逻辑。  
-这可以用 `ref.onDispose` 实现。该方法可以注册一个监听器，
+无论是哪种情况，你可能都希望在状态销毁时执行一些逻辑。  
+这可以用 `ref.onDispose` 实现。该方法可以注册一个回调，
 在状态被销毁时调用。
 
 <!---
@@ -155,8 +155,8 @@ There are other useful life-cycles such as:
 -->
 还有其他一些有用的生命周期，例如：
 
-- `ref.onCancel`：在提供者程序的最后一个监听者被移除时调用。
-- `ref.onResume`：在 `onCancel` 被调用之后、又添加了新的监听者时调用。
+- `ref.onCancel`：在提供者程序的最后一个监听器被移除时调用。
+- `ref.onResume`：在 `onCancel` 被调用之后、又添加了新的监听器时调用。
 
 :::
 
@@ -233,7 +233,7 @@ or all parameter combinations at once:
 As mentioned above, when automatic disposal is enabled, the state is destroyed
 when the provider has no listeners for a full frame.
 -->
-如前所述，启用自动释放后，当提供者程序在一整帧内都没有监听者时，
+如前所述，启用自动释放后，当提供者程序在一整帧内都没有监听器时，
 状态就会被销毁。
 
 <!---
@@ -250,7 +250,7 @@ This can be achieved with `ref.keepAlive`, after enabling automatic disposal.
 Using it, you can decide _when_ the state stops being automatically disposed.
 -->
 在启用自动释放后，可以用 `ref.keepAlive` 实现这一点。
-借助它，你可以决定状态 _何时_ 不再被自动释放。
+借助它，你可以决定状态*何时*不再被自动释放。
 
 <AutoSnippet {...keepAlive} />
 

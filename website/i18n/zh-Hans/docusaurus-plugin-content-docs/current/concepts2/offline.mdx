@@ -69,8 +69,8 @@ Offline persistence works using two parts:
 Before we start persisting notifiers, we need to instantiate an object that implements the
 [Storage] interface. This object will be responsible for connecting Riverpod with your database.
 -->
-在开始持久化通知者程序之前，我们需要实例化一个实现了 [Storage] 接口的对象。
-这个对象负责把 Riverpod 和你的数据库连接起来。
+在开始持久化通知者程序之前，需要先实例化一个实现了 [Storage] 接口的对象。
+这个对象负责把 Riverpod 和数据库连接起来。
 
 <!---
 You need have to either:
@@ -78,7 +78,7 @@ You need have to either:
 - Manually implement [Storage]
 -->
 你需要选择以下其中一种方式：
-- 下载一个能将 Riverpod 与你所选数据库连接起来的包。
+- 安装一个能将 Riverpod 与你所选数据库连接起来的包。
 - 手动实现 [Storage]
 
 <!---
@@ -107,7 +107,7 @@ Once we've created a [Storage], we can start persisting the state of providers.
 Currently, only "Notifiers" can be persisted. See <Link documentID="concepts2/providers" /> for more information about them.
 -->
 创建好 [Storage] 之后，就可以开始持久化提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>的状态了。  
-目前只有“通知者程序（Notifier）”可以被持久化。关于它们的更多信息，请参阅 <Link documentID="concepts2/providers" />。
+目前只有“通知者程序（Notifier）”可以被持久化。关于通知者程序的更多信息，请参阅 <Link documentID="concepts2/providers" />。
 
 <!---
 To persist the state of a notifier, you will typically need to call [AnyNotifier.persist] inside the `build` method of your notifier.
@@ -140,7 +140,7 @@ In some of the previous snippets, we've passed a `key` parameter to [AnyNotifier
 That key is there to enable your database to know where to store the state of a provider in the Database.
 Depending on the database, this key may be a unique row ID.
 -->
-在前面的一些代码片段中，我们向 [AnyNotifier.persist] 传入了 `key` 参数。
+在前面的一些代码片段中，向 [AnyNotifier.persist] 传入了 `key` 参数。
 这个键用于让数据库知道应该把提供者程序的状态存储在数据库中的什么位置。
 视数据库而定，这个键可能是一个唯一的行 ID。
 
@@ -207,7 +207,7 @@ manually delete the persisted state from the database if you ever delete the pro
 <!---
 For this, refer to your database's documentation.
 -->
-具体做法请参阅你所用数据库的文档。
+具体做法请参阅所用数据库的文档。
 :::
 
 
@@ -239,7 +239,7 @@ is released with a different destroyKey, the old persisted state will be discard
 and the provider will be initialized as if it was never persisted.
 -->
 销毁键让 Riverpod 知道何时应当丢弃旧的持久化状态，从而帮助完成简单的数据迁移。
-当新版本的应用以不同的 destroyKey 发布时，旧的持久化状态会被丢弃，
+当新版本的应用以不同的 `destroyKey` 发布时，旧的持久化状态会被丢弃，
 提供者程序会像从未被持久化过一样进行初始化。
 
 <!---
@@ -253,7 +253,7 @@ This is voluntary, as this allows the provider to start its network requests as 
 However, it means that the provider cannot easily access the persisted state
 right after calling `persist`.
 -->
-到目前为止，我们从未等待 [AnyNotifier.persist] 完成。  
+到目前为止，示例都没有等待 [AnyNotifier.persist] 完成。  
 这是有意为之，这样提供者程序就能尽早发起网络请求。
 但这也意味着，提供者程序在调用 `persist` 之后无法立刻方便地访问已持久化的状态。
 
@@ -267,7 +267,7 @@ you may want to initialize it with the persisted state.
 <!---
 In that case, you can await the result of `persist` as follows:
 -->
-这时，可以像下面这样 await `persist` 的结果：
+这时，可以像下面这样用 `await` 等待 `persist` 的结果：
 
 ```dart no-analyze
 await persist(...).future;

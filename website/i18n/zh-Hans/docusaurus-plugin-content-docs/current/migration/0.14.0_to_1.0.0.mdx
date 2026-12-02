@@ -47,7 +47,7 @@ dart pub global activate riverpod_cli
 <!---
 You should now be able to run:
 -->
-现在你应该可以运行：
+安装完成后，应该就可以运行：
 
 ```sh
 riverpod --help
@@ -61,7 +61,7 @@ riverpod --help
 <!---
 Now that the command line is installed, we can start using it.
 -->
-命令行工具安装好之后，就可以开始使用了。
+装好命令行工具后，就可以开始使用了。
 
 <!---
 - First, open the project you want to migrate in your terminal.
@@ -80,15 +80,15 @@ Now that the command line is installed, we can start using it.
   As such, make sure that you are properly using an older version before starting the tool.
   -->
   不升级 Riverpod 这一点很重要。  
-  如果你已经安装了 1.0.0 版本，该工具将无法正常运行。
-  因此，在启动工具之前，请确保你使用的确实是旧版本。
+  如果已经装上了 1.0.0 版本，这个工具就无法正常运行。
+  所以启动工具前，请确认项目用的确实还是旧版本。
   :::
 
 <!---
 - Make sure that your project does not contain errors.
 - Execute:
 -->
-- 确保你的项目没有错误。
+- 确保项目中没有错误。
 - 执行：
   ```sh
   riverpod migrate
@@ -97,7 +97,7 @@ Now that the command line is installed, we can start using it.
 <!---
 The tool will then analyze your project and suggest changes. For example you may see:
 -->
-随后，该工具会分析你的项目并给出修改建议。例如你可能会看到：
+接着，工具会分析项目并给出修改建议，例如：
 
 ```diff
 -Widget build(BuildContext context, ScopedReader watch) {
@@ -112,7 +112,7 @@ Accept change (y = yes, n = no [default], A = yes to all, q = quit)?
 <!---
 To accept the change, simply press <kbd>y</kbd>. Otherwise to reject it, press <kbd>n</kbd>.
 -->
-要接受修改，按 <kbd>y</kbd> 即可；要拒绝，则按 <kbd>n</kbd>。
+按 <kbd>y</kbd> 接受修改，按 <kbd>n</kbd> 拒绝。
 
 <!---
 ## The changes
@@ -138,8 +138,8 @@ such as `ref.watch(provider)` vs `useProvider(provider)` vs `watch(provider)`.
 With version 1.0.0, only one syntax remains: `ref.watch(provider)`. The
 others were removed.
 -->
-Riverpod 1.0.0 版本的重点是统一与提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>交互的语法。  
-以前，Riverpod 有许多相似但又不同的语法来读取提供者程序，
+Riverpod 1.0.0 的重点是统一与提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>交互的语法。  
+以前，读取提供者程序有好几种相似却不相同的写法，
 例如 `ref.watch(provider)`、`useProvider(provider)` 和 `watch(provider)`。  
 从 1.0.0 版本起，只保留一种语法：`ref.watch(provider)`，其他语法都已移除。
 
@@ -303,7 +303,7 @@ To migrate you have a few solutions.
 If your code only obtained the state without modifying it, you can change from:
 -->
 迁移的方式有几种。  
-如果你的代码只是获取状态而不修改它，可以把：
+如果代码只是获取状态、并不修改它，可以把：
 
 ```dart no-analyze
 final provider = StateProvider<int>((ref) => 0);
@@ -337,7 +337,7 @@ Consumer(
 <!---
 Alternatively you can use the new `StateProvider.state` to keep the old behavior.
 -->
-或者，你也可以使用新的 `StateProvider.state` 来保留原来的行为。
+也可以改用新的 `StateProvider.state`，保留原来的行为。
 
 ```dart no-analyze
 final provider = StateProvider<int>((ref) => 0);

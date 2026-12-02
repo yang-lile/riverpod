@@ -11,17 +11,17 @@ part 'codegen.g.dart';
 @riverpod
 Future<Brewery> brewery(Ref ref) async {
   // {@template client}
-  // 使用 package:http 创建一个 HTTP client
+  // 使用 package:http 创建一个 HTTP 客户端
   // {@endtemplate}
   final client = http.Client();
   // {@template onDispose}
-  // 释放时关闭 client。
-  // 这会取消该 client 上所有未完成的请求。
+  // 释放时关闭客户端。
+  // 这会取消该客户端上所有未完成的请求。
   // {@endtemplate}
   ref.onDispose(client.close);
 
   // {@template get}
-  // 现在改用 client 发起请求，而不是使用 `get` 函数。
+  // 现在改用客户端发起请求，而不是使用 `get` 函数。
   // {@endtemplate}
   final response = await client.get(
     Uri.https('api.openbrewerydb.org', '/v1/breweries/random'),

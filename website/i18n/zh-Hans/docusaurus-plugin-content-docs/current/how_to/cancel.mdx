@@ -93,7 +93,7 @@ We will then implement the following behaviors:
 <!---
 ## The application
 -->
-## 应用 {#the-application}
+## 示例应用 {#the-application}
 
 <img
   src="/img/how_to/cancel/app.gif"
@@ -163,7 +163,7 @@ We can therefore use this callback to cancel the request. When using `package:ht
 this can be done by closing our HTTP client.
 -->
 这里的关键在于，用户离开页面时 `ref.onDispose` 会被调用。
-这是因为我们的提供者程序不再被使用，于是在自动释放机制的作用下被释放了。  
+这是因为提供者程序不再被使用，于是被自动释放了。  
 因此，我们可以利用这个回调来取消请求。使用 `package:http` 时，
 关闭 HTTP 客户端即可做到这一点。
 
@@ -197,7 +197,7 @@ What we could instead do is delay our requests until the user stops refreshing
 the brewery for a fixed amount of time.
 -->
 但这并不理想。我们仍然发送了多个请求，浪费了带宽和服务器资源。  
-更好的做法是推迟请求，直到用户停止刷新一段固定的时间之后再发送。
+更好的做法是推迟请求：等用户停止刷新满一段固定时间后，再发送请求。
 
 <!---
 The logic here is very similar to the cancellation logic. We will again
@@ -209,8 +209,8 @@ Then, if the user refreshes the brewery again before the 500ms have elapsed,
 `onDispose` will be invoked, aborting the request.
 -->
 这里的逻辑与取消逻辑非常相似，我们同样会使用 `ref.onDispose`。
-不同之处在于，这次不是去关闭 HTTP 客户端，而是借助 `onDispose` 在请求开始之前就将其中止。  
-我们会先随意地等待 500 毫秒，然后再发送请求。
+不同之处在于，这次不是去关闭 HTTP 客户端，而是借助 `onDispose` 在请求开始之前就中止请求。  
+我们会先等待 500 毫秒（这个时长是随便选的），然后再发送请求。
 如果用户在这 500 毫秒内再次刷新，`onDispose` 就会被调用，从而中止该请求。
 
 :::info
@@ -221,7 +221,7 @@ It is safe to throw inside providers after the provider has been disposed.
 The exception will naturally be caught by Riverpod and be ignored.
 -->
 要中止请求，常见的做法是主动抛出异常。  
-在提供者程序被释放之后，在其中抛出异常是安全的。
+提供者程序被释放后，在提供者程序内部抛出异常是安全的。
 该异常自然会被 Riverpod 捕获并忽略。
 :::
 

@@ -21,12 +21,12 @@ import { DartPad } from "/src/components/DartPad";
 <!---
 ## Try Riverpod online
 -->
-## 在线尝试 Riverpod {#try-riverpod-online}
+## 在线体验 Riverpod {#try-riverpod-online}
 
 <!---
 To get a feel of Riverpod, try it online on [Dartpad](https://dartpad.dev/?null_safety=true&id=ef06ab3ce0b822e6cc5db0575248e6e2):
 -->
-想感受一下 Riverpod，可以在 [Dartpad](https://dartpad.dev/?null_safety=true&id=ef06ab3ce0b822e6cc5db0575248e6e2) 上在线试用：
+想先感受一下 Riverpod，可以直接在 [Dartpad](https://dartpad.dev/?null_safety=true&id=ef06ab3ce0b822e6cc5db0575248e6e2) 上在线试用：
 
 <DartPad id="ef06ab3ce0b822e6cc5db0575248e6e2" />
 
@@ -38,19 +38,19 @@ To get a feel of Riverpod, try it online on [Dartpad](https://dartpad.dev/?null_
 <!---
 Riverpod comes as a main "riverpod" package that’s self-sufficient, complemented by optional packages for using code generation (<Link documentID="concepts/about_code_generation" />) and hooks (<Link documentID="concepts/about_hooks" />).
 -->
-Riverpod 由一个可独立使用的主包“riverpod”组成，另外还有一些可选的包，用于支持代码生成（<Link documentID="concepts/about_code_generation" />）和 hooks（<Link documentID="concepts/about_hooks" />）。
+Riverpod 的主包是“riverpod”，它本身就能独立使用；此外还有几个可选的包，分别用于代码生成（<Link documentID="concepts/about_code_generation" />）和 hooks（<Link documentID="concepts/about_hooks" />）。
 
 <!---
 Once you know what package(s) you want to install, proceed to add the dependency to your app in a single line like this:
 -->
-确定要安装哪些包之后，只需一行命令即可把依赖添加到你的应用中：
+确定要安装哪些包之后，就可以像下面这样，用一行命令把依赖添加到应用中：
 
 <Tabs
   groupId="riverpod"
   defaultValue="flutter_riverpod"
   values={[
     { label: 'Flutter', value: 'flutter_riverpod', },
-    { label: 'Dart only', value: 'riverpod', },
+    { label: '纯 Dart', value: 'riverpod', },
   ]}
 >
 <TabItem value="flutter_riverpod">
@@ -70,14 +70,14 @@ Once you know what package(s) you want to install, proceed to add the dependency
 <!---
 Alternatively, you can manually add the dependency to your app from within your `pubspec.yaml`:
 -->
-或者，你也可以在 `pubspec.yaml` 中手动添加依赖：
+也可以在 `pubspec.yaml` 里手动添加依赖：
 
 <Tabs
   groupId="riverpod"
   defaultValue="flutter_riverpod"
   values={[
     { label: 'Flutter', value: 'flutter_riverpod', },
-    { label: 'Dart only', value: 'riverpod', },
+    { label: '纯 Dart', value: 'riverpod', },
   ]}
 >
 <TabItem value="flutter_riverpod">
@@ -87,7 +87,7 @@ Alternatively, you can manually add the dependency to your app from within your 
 <!---
 Then, install packages with `flutter pub get`.
 -->
-然后，使用 `flutter pub get` 安装这些包。
+然后运行 `flutter pub get` 安装这些包。
 
 
 </TabItem>
@@ -102,7 +102,7 @@ Then, install packages with `flutter pub get`.
 <!---
 Then, install packages with `dart pub get`.
 -->
-然后，使用 `dart pub get` 安装这些包。
+然后运行 `dart pub get` 安装这些包。
 
 </TabItem>
 </Tabs>
@@ -112,7 +112,7 @@ Then, install packages with `dart pub get`.
 <!---
 If using code-generation, you can now run the code-generator with:
 -->
-如果使用代码生成，现在可以通过以下命令运行代码生成器：
+如果使用代码生成，现在就可以用下面的命令运行代码生成器：
 ```sh
 dart run build_runner watch -d
 ```
@@ -121,7 +121,7 @@ dart run build_runner watch -d
 <!---
 That's it. You've added [Riverpod] to your app!
 -->
-就是这样，你已经把 [Riverpod] 添加到应用中了！
+大功告成，你已经把 [Riverpod] 添加到应用中了！
 
 <!---
 ## Enabling riverpod_lint
@@ -133,18 +133,18 @@ Riverpod comes with an optional [riverpod_lint]
 package that provides lint rules to help you write better code, and
 provide custom refactoring options.
 -->
-Riverpod 附带一个可选的 [riverpod_lint] 包，它提供了一些 lint 规则来帮助你写出更好的代码，
-还提供了自定义的重构选项。
+Riverpod 提供了一个可选的 [riverpod_lint] 包。它不仅提供一些 lint 规则，帮你写出更好的代码，
+还提供了一些 Riverpod 专用的重构操作。
 
 <!---
 Riverpod_lint is implemented using [analysis_server_plugin]. As such, it is installed through `analysis_options.yaml`
 -->
-`riverpod_lint` 是基于 [analysis_server_plugin] 实现的，因此需要通过 `analysis_options.yaml` 安装。
+`riverpod_lint` 基于 [analysis_server_plugin] 实现，所以要通过 `analysis_options.yaml` 来安装。
 
 <!---
 Long story short, create an `analysis_options.yaml` next to your `pubspec.yaml` and add:
 -->
-简而言之，在 `pubspec.yaml` 旁边创建一个 `analysis_options.yaml` 文件，并添加：
+简单来说，就是在 `pubspec.yaml` 旁边新建一个 `analysis_options.yaml` 文件，然后添加：
 
 ```yaml title="analysis_options.yaml"
 plugins:
@@ -155,12 +155,12 @@ plugins:
 You should now see warnings in your IDE if you made mistakes when using Riverpod
 in your codebase.
 -->
-现在，如果你在代码库中错误地使用了 Riverpod，IDE 中就会显示警告。
+这样一来，只要代码里有用错 Riverpod 的地方，IDE 就会显示警告。
 
 <!---
 To see the full list of warnings and refactorings, head to the [riverpod_lint] page.
 -->
-要查看完整的警告和重构列表，请前往 [riverpod_lint] 页面。
+完整的警告和重构操作列表，请查看 [riverpod_lint] 页面。
 
 <!---
 ## Usage example: Hello world
@@ -170,19 +170,19 @@ To see the full list of warnings and refactorings, head to the [riverpod_lint] p
 <!---
 Now that we have installed [Riverpod], we can start using it.
 -->
-现在我们已经安装了 [Riverpod]，可以开始使用它了。
+装好 [Riverpod] 之后，就可以开始使用它了。
 
 <!---
 The following snippets showcase how to use our new dependency to make a "Hello world":
 -->
-下面的代码片段展示了如何使用这个新依赖实现一个“Hello world”：
+下面的代码片段演示了如何用这个新依赖写一个“Hello world”：
 
 <Tabs
   groupId="riverpod"
   defaultValue="flutter_riverpod"
   values={[
     { label: "Flutter", value: "flutter_riverpod" },
-    { label: "Dart only", value: "riverpod" },
+    { label: "纯 Dart", value: "riverpod" },
   ]}
 >
 <TabItem value="flutter_riverpod">
@@ -197,8 +197,8 @@ The following snippets showcase how to use our new dependency to make a "Hello w
 Then, start the application with `flutter run`.  
 This will render "Hello world" on your device.
 -->
-然后，使用 `flutter run` 启动应用。  
-你的设备上会显示“Hello world”。
+然后用 `flutter run` 启动应用。  
+设备上就会显示“Hello world”。
 
 </TabItem>
 <TabItem value="riverpod">
@@ -213,8 +213,8 @@ This will render "Hello world" on your device.
 Then, start the application with `dart lib/main.dart`.  
 This will print "Hello world" in the console.
 -->
-然后，使用 `dart lib/main.dart` 启动应用。  
-控制台中会打印出“Hello world”。
+然后用 `dart lib/main.dart` 启动应用。  
+控制台里就会打印出“Hello world”。
 
 </TabItem>
 </Tabs>
@@ -224,12 +224,12 @@ This will print "Hello world" in the console.
 If you are using `Flutter` and `VS Code` , consider using [Flutter Riverpod Snippets](https://marketplace.visualstudio.com/items?itemName=robert-brunhage.flutter-riverpod-snippets)
 -->
 ## 更进一步：安装代码片段 {#going-further-installing-code-snippets}
-如果你使用 `Flutter` 和 `VS Code`，可以考虑使用 [Flutter Riverpod Snippets](https://marketplace.visualstudio.com/items?itemName=robert-brunhage.flutter-riverpod-snippets)。
+如果你用的是 `Flutter` 和 `VS Code`，可以试试 [Flutter Riverpod Snippets](https://marketplace.visualstudio.com/items?itemName=robert-brunhage.flutter-riverpod-snippets)。
 
 <!---
 If you are using `Flutter` and `Android Studio` or `IntelliJ`, consider using [Riverpod Gen Shortcuts](https://plugins.jetbrains.com/plugin/30670-riverpod-gen-shortcuts) OR [Flutter Riverpod Snippets](https://plugins.jetbrains.com/plugin/14641-flutter-riverpod-snippets)
 -->
-如果你使用 `Flutter` 和 `Android Studio` 或 `IntelliJ`，可以考虑使用 [Riverpod Gen Shortcuts](https://plugins.jetbrains.com/plugin/30670-riverpod-gen-shortcuts) 或 [Flutter Riverpod Snippets](https://plugins.jetbrains.com/plugin/14641-flutter-riverpod-snippets)。
+如果你用的是 `Flutter` 搭配 `Android Studio` 或 `IntelliJ`，可以试试 [Riverpod Gen Shortcuts](https://plugins.jetbrains.com/plugin/30670-riverpod-gen-shortcuts) 或 [Flutter Riverpod Snippets](https://plugins.jetbrains.com/plugin/14641-flutter-riverpod-snippets)。
 
 <!---
 **Example: Using Generator - Riverpod Stream (`riverpodStream`) **

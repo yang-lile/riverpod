@@ -146,7 +146,7 @@ In particular, it will not retry [Error]s and [ProviderException]s.
 Errors are not retried, because they are not recoverable. They indicate a bug in the code, and retrying
 would not help. Retrying in those cases would just pollute the logs with useless retry attempts.
 -->
-不重试 Error，是因为它们无法恢复。它们表示代码中存在 bug，重试也无济于事。
+不重试 Error，是因为 Error 无法恢复：它表示代码中存在 bug，重试也无济于事。
 在这种情况下重试，只会让无用的重试记录污染日志。
 
 <!---
@@ -220,7 +220,7 @@ will keep waiting until either:
 - all retries are exhausted, or
 - the provider succeeds.
 -->
-简而言之，当异步提供者程序失败并被重试时，与之关联的 future 会一直等待，直到：
+简而言之，当异步提供者程序失败并被重试时，与之关联的 future 不会马上完成，而是等到下面任一情况发生：
 - 所有重试次数都已用完，或者
 - 提供者程序成功。
 

@@ -13,7 +13,7 @@ import familyProviders from 'raw-loader!./containers/all_providers_family.dart';
 In Riverpod, <Link documentID="concepts2/providers" /> hold no state themselves. Instead,
 the state of a given provider is stored inside this container object.
 -->
-[ProviderContainer] 是 Riverpod 架构中_最_核心的部分。  
+[ProviderContainer] 是 Riverpod 架构中*最*核心的部分。  
 在 Riverpod 中，<Link documentID="concepts2/providers" /> 自身并不保存任何状态，
 提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>的状态都存储在这个容器对象中。
 
@@ -22,8 +22,8 @@ the state of a given provider is stored inside this container object.
 widget tree. Hence why, when you use Riverpod, you will always see a scope at the root of apps.  
 Without it, Riverpod would be unable to store the state of providers!
 -->
-[ProviderScope] 是一个 widget，它会创建一个 [ProviderContainer] 并将其暴露给 widget 树。
-这就是为什么使用 Riverpod 时，你总会在应用的根部看到一个 scope。  
+[ProviderScope] 是一个 widget，它会创建一个 [ProviderContainer]，并把这个容器提供给 widget 树。
+这就是为什么使用 Riverpod 时，你总会在应用的根部看到一个 `ProviderScope`。  
 没有它，Riverpod 就无法存储提供者程序的状态！
 
 <!---
@@ -159,7 +159,7 @@ One might wonder why providers don't store their state themselves.
 If we got rid of that requirement, we could imagine a world where we could write:
 -->
 你可能会好奇，为什么提供者程序不自己保存状态。
-如果去掉这个限制，我们可以想象这样一种写法：
+如果没有这个限制，就可以想象这样一种写法：
 
 ```dart no-analyze
 print(helloWorldProvider.value); // 打印 "Hello world!"
@@ -187,7 +187,7 @@ Riverpod 这样设计有几个原因，归根结底都出于同一个理念：�
 -->
 1. 更好的关注点分离。  
   如果 Riverpod 允许提供者程序自己保存状态，
-  就意味着_任何东西_都可以读写这个状态，
+  就意味着*任何东西*都可以读写这个状态，
   从而很难控制状态在何时、以何种方式被修改。
 
   在 Riverpod 的架构下，状态更新是集中管理的：修改提供者程序的所有逻辑
@@ -201,7 +201,7 @@ Riverpod 这样设计有几个原因，归根结底都出于同一个理念：�
   for each test, and a fresh state will be created for each provider:
 -->
 1. 更便于测试。
-  由于提供者程序的状态存储在容器中，我们不必担心在测试之间重置应用状态。
+  由于提供者程序的状态存储在容器中，你不必担心在测试之间重置应用状态。
   只需为每个测试创建一个新容器，每个提供者程序就都会获得全新的状态：
 
   ```dart
@@ -244,7 +244,7 @@ Riverpod 这样设计有几个原因，归根结底都出于同一个理念：�
       See <Link documentID="concepts2/overrides"/>.
 -->
 1. 集中配置应用的地方。  
-  通过 [ProviderContainer] 和 [ProviderScope]，我们可以配置 Riverpod 在整个应用范围内的各种行为。例如：
+  通过 [ProviderContainer] 和 [ProviderScope]，可以配置 Riverpod 在整个应用范围内的各种行为。例如：
     * 可以定义自定义的 [ProviderObserver] 来监听应用中所有的状态变化。
       参见 <Link documentID="concepts2/observers"/>。
     * 可以在局部或全局覆盖提供者程序。这在测试、
