@@ -377,6 +377,12 @@ def split_comments(lines: List[str]) -> Tuple[List[str], List[Tuple[int, str]]]:
     return code, comments
 
 
+NOTE_LABEL = re.compile(
+    r"(optional|alternatively|or|note|e\.g\.|for example|before|after|instead|otherwise)\s*:\s*\S",
+    re.I,
+)
+
+
 def is_prose_comment(text: str) -> bool:
     """English prose that a reader should get in Chinese, as opposed to
     commented-out code, a bare identifier or a URL."""
@@ -386,6 +392,8 @@ def is_prose_comment(text: str) -> bool:
     if len(words) < 2:
         return False
     s = text.strip()
+    if NOTE_LABEL.match(s):
+        return True  # "optional: state = ...;" — the label is prose even if code follows
     if re.search(r"(;|\{|\}|\(\)|=>)\s*$", s) or re.match(r"^(final|const|var|return|await|class|import|@\w+)\b", s):
         return False
     if re.search(r"\w\(.*\)\s*[,;]?\s*$", s) and not re.search(r"[.!?。]\s*$", s):

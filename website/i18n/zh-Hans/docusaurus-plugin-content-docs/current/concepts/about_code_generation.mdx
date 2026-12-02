@@ -291,7 +291,7 @@ dispose of themselves when there are no listeners attached to them (ref.watch/re
 This default setting better aligns with Riverpod's philosophy. Initially with the non-code generation variant,
 autoDispose was off by default to accommodate users migrating from `package:provider`.
 -->
-使用代码生成时，提供者程序默认是 autoDispose 的。也就是说，一旦没有任何监听器（ref.watch/ref.listen），
+使用代码生成时，提供者程序默认是 autoDispose 的。也就是说，一旦没有任何监听器（`ref.watch`/`ref.listen`），
 提供者程序就会自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>。  
 这个默认设置更符合 Riverpod 的理念。不使用代码生成的写法最初把 autoDispose 设为默认关闭，
 是为了照顾从 `package:provider` 迁移过来的用户。
@@ -316,8 +316,8 @@ Meaning either the values should be cached, or the parameters should override ==
 -->
 使用代码生成时，给提供者程序传参不再需要借助 `family` 修饰符。
 提供者程序的主函数可以直接接受任意数量的参数，包括命名参数、可选参数以及带默认值的参数。  
-不过要注意，这些参数的 == 仍然必须行为一致。
-也就是说，要么把参数值缓存起来重复使用，要么让参数类型重写 ==。
+不过要注意，这些参数仍然需要有一致的 `==`。
+也就是说，要么缓存参数值，保证每次传入的是同一个实例；要么让参数类型重写 `==`。
 
 <table>
   <colgroup>

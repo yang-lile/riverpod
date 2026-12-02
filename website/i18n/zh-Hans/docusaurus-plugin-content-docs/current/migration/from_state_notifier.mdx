@@ -192,7 +192,7 @@ Let's go further down and highlight more differences and similarities.
 <!---
 ## Explicit `.family` and `.autoDispose` modifications
 -->
-## 显式声明 `.family` 和 `.autoDispose` 修饰 {#explicit-family-and-autodispose-modifications}
+## 显式声明 `.family` 和 `.autoDispose` 修饰符 {#explicit-family-and-autodispose-modifications}
 
 <!---
 Another important difference is how families and auto dispose is handled with the new APIs.
@@ -204,7 +204,7 @@ Modifications are explicitly stated inside the class; any parameters are directl
 `build` method, so that they're available to the initialization logic.  
 This should bring better readability, more conciseness and overall less mistakes.
 -->
-这些修饰直接在类中显式声明；所有参数都会直接注入 `build` 方法，供初始化逻辑使用。  
+这些修饰符直接在类中显式声明；所有参数都会直接注入 `build` 方法，供初始化逻辑使用。  
 这样代码更易读、更简洁，总体上也更不容易出错。
 
 <!---
@@ -374,7 +374,7 @@ can be consumed and mutated.
 Consumers can obtain data from these three providers with the same syntax, which is great in case
 you're migrating away from `StateNotifier`; this applies for notifiers methods, too.
 -->
-消费者可以用相同的语法从这三种提供者程序获取数据，这对正在从 `StateNotifier` 迁移出来的你来说非常方便；调用通知者程序的方法也是如此。
+消费者可以用相同的语法从这三种提供者程序获取数据，如果你正在从 `StateNotifier` 迁移，这一点非常方便；调用通知者程序的方法也是如此。
 
 <AutoSnippet raw={consumersDontChange}></AutoSnippet>
 
@@ -465,7 +465,7 @@ interacted with by using its provider: failing to do so will *break* the notifie
 due to ref and family args not being initialized.
 -->
 事实上，`Notifier`/`AsyncNotifier` *不应该*手动实例化，而应该通过它们的提供者程序来使用。
-否则 ref 和 family 参数不会被初始化，通知者程序也就会被*破坏*。
+否则 `ref` 和 family 参数都不会初始化，通知者程序就*无法正常工作*。
 :::
 
 <!---

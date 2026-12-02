@@ -37,7 +37,7 @@ class MyStateNotifier extends StateNotifier<MyModel> {
   <!---
   Before:
   -->
-  之前：
+  迁移前：
 
   ```dart no-analyze
   final provider = StateNotifierProvider<MyStateNotifier>((ref) {
@@ -48,7 +48,7 @@ class MyStateNotifier extends StateNotifier<MyModel> {
   <!---
   After:
   -->
-  之后：
+  迁移后：
 
   ```dart continued
   final provider = StateNotifierProvider<MyStateNotifier, MyModel>((ref) {
@@ -64,7 +64,7 @@ class MyStateNotifier extends StateNotifier<MyModel> {
   <!---
   Before:
   -->
-  之前：
+  迁移前：
 
   ```dart no-analyze
   Widget build(BuildContext context, ScopedReader watch) {
@@ -75,7 +75,7 @@ class MyStateNotifier extends StateNotifier<MyModel> {
   <!---
   After:
   -->
-  之后：
+  迁移后：
 
   ```dart no-analyze
   Widget build(BuildContext context, ScopedReader watch) {
@@ -91,7 +91,7 @@ class MyStateNotifier extends StateNotifier<MyModel> {
   <!---
   Before:
   -->
-  之前：
+  迁移前：
 
   ```dart no-analyze
   Widget build(BuildContext context, ScopedReader watch) {
@@ -102,7 +102,7 @@ class MyStateNotifier extends StateNotifier<MyModel> {
   <!---
   After:
   -->
-  之后：
+  迁移后：
 
   ```dart no-analyze
   Widget build(BuildContext context, ScopedReader watch) {

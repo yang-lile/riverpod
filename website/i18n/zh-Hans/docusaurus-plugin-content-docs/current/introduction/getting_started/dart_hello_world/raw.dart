@@ -6,7 +6,7 @@ import 'package:riverpod/riverpod.dart';
 
 // {@template helloWorld}
 // 我们创建一个“提供者程序”，它会存储一个值（这里是 "Hello world"）。
-// 通过使用提供者程序，我们可以模拟或覆盖它暴露的值。
+// 用了提供者程序，就可以模拟或覆盖它对外提供的值。
 // {@endtemplate}
 final helloWorldProvider = Provider((_) => 'Hello world');
 
