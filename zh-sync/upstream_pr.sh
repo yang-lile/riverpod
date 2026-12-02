@@ -101,9 +101,19 @@ added=$(echo "$changes" | grep -c '^A' || true)
 modified=$(echo "$changes" | grep -c '^M' || true)
 deleted=$(echo "$changes" | grep -c '^D' || true)
 
+# description for the (manual) upstream PR, from zh-sync/UPSTREAM_PR.md
+docs=$(git ls-tree -r --name-only "$BRANCH" -- "$ZH/docusaurus-plugin-content-docs/current" | grep -c '\.mdx$' || true)
+snippets=$(git ls-tree -r --name-only "$BRANCH" -- "$ZH/docusaurus-plugin-content-docs/current" | grep -cE '\.(dart|ts|tsx)$' || true)
+upstream_body="$(mktemp)"
+sed '1,/^-->$/d' zh-sync/UPSTREAM_PR.md | sed -e "s#{{UP}}#${up:0:9}#g; s#{{H}}#${H}#g; s#{{FORK}}#${REPO}#g" \
+  -e "s#{{ADDED}}#${added}#g; s#{{MODIFIED}}#${modified}#g; s#{{DELETED}}#${deleted}#g" \
+  -e "s#{{DOCS}}#${docs}#g; s#{{SNIPPETS}}#${snippets}#g" > "$upstream_body"
+sed -i.bak '/^## docs(zh-Hans)/d' "$upstream_body" && rm -f "$upstream_body.bak"
+
 if [ "$PUSH" != 1 ]; then
   echo "已在本地生成分支 ${BRANCH}（新增 ${added} / 修改 ${modified} / 删除 ${deleted}），未推送。"
   echo "查看：git diff upstream/master ${BRANCH} --stat"
+  echo "上游 PR 说明：${upstream_body}"
   exit 0
 fi
 
@@ -127,15 +137,21 @@ old_prs="$(gh pr list -R "$REPO" --base "$MIRROR_BRANCH" --state open --json num
   echo
   echo "自动流程到此为止，不会向 \`rrousselGit/riverpod\` 做任何操作。确认要发布时："
   echo
-  echo "1. 打开 [GitHub 比较页面](https://github.com/rrousselGit/riverpod/compare/master...${REPO%%/*}:${REPO##*/}:${BRANCH}?expand=1)，"
-  echo "   检查 diff，填写说明后自己点 **Create pull request**；"
-  echo "2. 或在本地运行："
+  echo "1. 复制下面“上游 PR 说明”的全部内容，打开 [GitHub 比较页面](https://github.com/rrousselGit/riverpod/compare/master...${REPO%%/*}:${REPO##*/}:${BRANCH}?expand=1)，"
+  echo "   检查 diff，粘贴说明后自己点 **Create pull request**；"
+  echo "2. 或把说明存成 \`body.md\`，在本地运行："
   echo
   echo '```bash'
-  echo "gh pr create -R rrousselGit/riverpod --base master --head ${REPO%%/*}:${BRANCH} --title \"docs(zh-Hans): update Simplified Chinese translation\""
+  echo "gh pr create -R rrousselGit/riverpod --base master --head ${REPO%%/*}:${BRANCH} --title \"docs(zh-Hans): update Simplified Chinese translation\" --body-file body.md"
   echo '```'
   echo
   echo "发布后关闭本草稿 PR 即可（不要合并），分支 \`${BRANCH}\` 要保留到上游 PR 合并为止。"
+  echo
+  echo "### 上游 PR 说明（复制用，模板见 \`zh-sync/UPSTREAM_PR.md\`）"
+  echo
+  echo '````markdown'
+  cat "$upstream_body"
+  echo '````'
   echo
   echo "<details><summary>文件列表</summary>"
   echo
