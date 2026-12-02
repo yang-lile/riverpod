@@ -88,14 +88,20 @@ Riverpod 3.0 的 `Mutation` 把这种“写”从“读”（provider）里单�
 理由是：在 FP 语境里，这两种用法本来就是同一个概念，都是“对状态做了一次不是由纯函数派生出来的改变”。
 `Mutation` 功能只是把这个概念做成了一个可以被观察的对象。如果一般用法译“修改”、功能名译“突变”，
 读者就看不出 `Mutation` 名字的来由，也看不出“原地突变 List 不会触发重建”和“不可变性”之间的关系。
-所以只要英文是 mutate / mutation / mutable 的词根，正文统一用“突变”；要区分时，指功能本身就写 `Mutation` 或“突变（实验性）”。
+所以英文是 mutate / mutation 时，正文统一用“突变”；要区分时，指功能本身就写 `Mutation` 或“突变（实验性）”。
+
+**例外：mutable / immutable 译“可变 / 不可变”**，不译“可突变 / 不可突变”。
+mutation 指的是一次具体的“写”，是一个动作；mutable / immutable 说的是数据类型本身允不允许原地修改，是一种性质，
+在 Dart、Flutter 以及整个 FP 中文资料里，“可变 / 不可变（性）”已经是固定说法。
+硬套成“不可突变”，并不会让读者多理解一点，反而读着别扭，也会和“突变（实验性）”这个功能名混在一起。
+所以“突变”只用于动作（mutate、mutation），描述性质时用“可变 / 不可变”。
 
 和“突变”区分开的词：
 - change → 变更（“破坏性变更”）或 改变；
 - update → 更新；
 - modify / edit → 修改。
 
-这样读者看到“突变”，就知道原文一定是 mutation。
+这样读者看到“突变”，就知道原文一定是 mutate / mutation。
 
 ### side effect → 副作用
 
@@ -134,7 +140,7 @@ Riverpod 鼓励 provider 保持“纯”（只读取、只派生），副作用�
 | container / `ProviderContainer` | 容器 | 依赖图和全部状态的宿主 |
 | observer / `ProviderObserver` | 观察者 | 观察者模式；类名不译 |
 | cache / memoization | 缓存 / 记忆化 | memoization 是 FP 术语，指按参数缓存纯函数的结果 |
-| immutable / immutability | 不可变 / 不可变性 | |
+| mutable / immutable / immutability | 可变 / 不可变 / 不可变性 | 描述性质，不译“突变”，见上文“mutation → 突变”的例外 |
 | derived state | 派生状态 | |
 | state | 状态 | |
 | offline persistence | 离线持久化 | |

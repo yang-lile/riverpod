@@ -94,6 +94,7 @@ when called with the same parameters.
 | rebuild | 重建 |
 | listen / watch / read | 监听 / 观察（`ref.watch`）/ 读取（`ref.read`） |
 | mutation / mutate | 突变（mutation）；一般意义的 mutate 也译“突变”，不换成“修改” |
+| mutable / immutable | 可变 / 不可变（例外：描述性质，不译“突变”） |
 | breaking change / change | 破坏性变更 / 变更（“变更”只用于 change） |
 | offline persistence | 离线持久化 |
 | retry | 重试 |
