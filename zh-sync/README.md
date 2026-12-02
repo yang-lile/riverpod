@@ -100,7 +100,9 @@ python3 zh-sync/zh_sync.py ui                # 界面文案（侧边栏、首页
 状态含义：🆕 未翻译 / ⚠️ 需更新（内容或结构与英文不一致）/ 🔍 待确认（比对一致但英文 commit 比记录的新，
 通常只是代码或格式改动，确认后 `mark`）/ ✅ 已同步 / 🗑️ 英文已删除（英文原文已被上游删除，上游不归档旧文档，对应译文应直接删除）。
 
-本地预览：`cd website && npx docusaurus start --locale zh-Hans`；提交前建议 `npx docusaurus build --locale zh-Hans`，
+本地预览：`cd website && npm start -- --locale zh-Hans`（要用 `npm start`：它会先运行 `meta_generator.js`，
+直接运行 `npx docusaurus start` 会沿用 `master` 上上游版本的过时列表，已同步的页面也会显示“内容已过期”横幅）；
+提交前建议 `npm run build -- --locale zh-Hans`，
 可以发现 MDX 语法错误和失效链接。不要提交 `website/src/documents_meta.js` 的改动（`npm start` / `npm run build` 会重新生成它），
 `master` 上保持上游版本，只在 `zh-hans-upstream-*` 分支里重新生成，否则每次同步上游都会冲突。
 
