@@ -87,10 +87,10 @@ DRY_RUN=1 zh-sync/sync_upstream.sh   # 只在本地生成 zh-sync/upstream 分�
 zh-sync/sync_upstream.sh             # 推送分支并创建/更新 PR（需要 gh 已登录）
 ```
 
-## 仓库设置（已配置，换仓库时参考）
+## 仓库设置（首次需要手动配置）
 
 - Settings → Actions → General → Workflow permissions：Read and write，并勾选 *Allow GitHub Actions to create and approve pull requests*。
 - 上游改动 `.github/workflows/*` 时，默认 `GITHUB_TOKEN` 无权推送，workflow 会失败并提示。此时在本地运行
   `zh-sync/sync_upstream.sh`，或在 Secrets 里配置带 `repo` + `workflow` 权限的 `ZH_SYNC_TOKEN`。
-- 上游自带的 CI 等 workflow 在 fork 上已停用（`gh workflow list -a` 可查看，`gh workflow enable` 恢复），避免同步 PR 触发整套 Flutter 测试。
+- 建议在 fork 上停用上游自带的 CI 等 workflow（Actions 页面 → 选中 workflow → Disable，或 `gh workflow disable`），避免同步 PR 触发整套 Flutter 测试。
 - 合并冲突的自动处理：`website/i18n/zh-Hans`、`zh-sync/` 和本 workflow 保留 fork 的版本，其余文件采用上游版本，PR 正文会列出这些文件。
