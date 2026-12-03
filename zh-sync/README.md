@@ -40,6 +40,7 @@ zh-hans-upstream-<hash> 上游镜像 + 只覆盖 website/i18n/zh-Hans（+ 重新
 | `upstream_pr.sh` | 翻译有差异时生成 `zh-hans-upstream-<hash>`，检查后开 fork 内草稿 PR（`zh-upstream-pr.yml` 调用） |
 | `UPSTREAM_PR.md` | 给上游维护者的 PR 说明模板（为什么改动大、工具不随 PR 提交、后续如何维护、AI 辅助声明）；`upstream_pr.sh` 填好数字后放进草稿 PR，手动发布时复制使用 |
 | `UPSTREAM_PR_UPDATE.md` | 后续 PR 的简短说明模板：上游已有 `TERMINOLOGY.md`（说明首个 PR 已合并）时自动改用它，不再重复背景、版本号机制和 AI 声明 |
+| `update_upstream_pr.sh` | 上游 PR 已开出后，把 `master` 的新译文作为追加提交推到 PR 分支（只能手动运行，默认不推送） |
 | `merge_upstream.sh` | 同步 PR 有冲突时，在本地合并上游（翻译保留本仓库版本） |
 | `../.github/workflows/zh-sync.yml` | 每天运行 `sync_upstream.sh`，也可手动触发 |
 | `../.github/workflows/zh-check.yml` | 推送或 PR 改动译文时校验：改动过的文档必须完整（含代码注释和片段副本）并构建通过 |
@@ -115,6 +116,21 @@ python3 zh-sync/zh_sync.py ui                # 界面文案（侧边栏、首页
 4. 上游合并后，下一次同步会把这些提交带回 `master`，翻译差异归零，不会重复生成。
 
 本地也可以先预览：`zh-sync/upstream_pr.sh` 只在本地生成分支并做检查，不推送；`SKIP_BUILD=1` 跳过构建。
+
+## 上游 PR 已开出后追加修改（review 意见等）
+
+上游 PR 的源分支就是本 fork 的 `zh-hans-upstream-<hash>`。往这个分支推新提交，上游 PR 会自动更新，不需要关掉重开。
+
+1. **先改 `master`**：所有改动都在 `master` 上做（它是译文的唯一来源），照常 `check`、`terms`、提交并推送 `master`。
+   不要直接在 PR 分支上改，否则下次会被 `master` 的版本覆盖。
+2. **生成追加提交**：`zh-sync/update_upstream_pr.sh zh-hans-upstream-<hash>`。它会以 PR 分支为基础，换入 `master` 的最新 zh-Hans，
+   改写 fork 链接，重新生成 `documents_meta.js`，构建检查后在本地提交，并列出相对 PR 当前版本的改动。默认不推送。
+3. **手动推送**：确认无误后运行 `PUSH=1 zh-sync/update_upstream_pr.sh zh-hans-upstream-<hash>`。
+   这一步会更新上游 PR、通知维护者，所以只能手动执行，CI 不会运行它。脚本只追加提交，不 rebase、不强推，review 评论的上下文会保留。
+4. **回复 review**：在上游 PR 里简短回复每条意见（已修改，或说明为什么不改），然后 resolve。
+   改的是英文原文本身就有的问题（代码示例与英文一致的地方）时，不要只改中文：译文要和英文保持一致，应另外向上游报告英文问题。
+
+追加修改后，每日工作流仍可能为 `master` 的新版本生成一个新的 fork 内草稿 PR，它只是预览，关闭即可，不要再从它开新的上游 PR。
 
 ## 仓库设置（首次需要在 GitHub 网页上手动配置）
 
