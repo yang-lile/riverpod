@@ -13,7 +13,7 @@ rrousselGit/riverpod:master
         │  zh-sync.yml 每天 fast-forward（只读上游）
         ▼
 upstream               上游镜像：永远等于上游 master，不放任何自己的提交，不要往里合并任何东西
-        │  fork 内的同步 PR：upstream → master（Create a merge commit 合并）
+        │  fork 内的同步 PR：upstream → master（只在上游改了 website/ 时开出；Create a merge commit 合并）
         ▼
 master（默认分支）      上游 + website/i18n/zh-Hans 翻译 + zh-sync 工具 + zh-*.yml 工作流
         │  zh-upstream-pr.yml：翻译和上游有差异时自动生成
@@ -69,7 +69,7 @@ zh-hans-upstream-<hash> 上游镜像 + 只覆盖 website/i18n/zh-Hans（+ 重新
 
 ```
 每天 zh-sync.yml
-   │  upstream 镜像前进了 → 同步 PR“chore(zh-sync): 同步上游 xxxx”：改动的英文文档、需要处理的中文段落、英文 diff、新增界面文案
+   │  upstream 镜像每天前进；上游改了 website/（且 master 还没有）时 → 同步 PR“chore(zh-sync): 同步上游 xxxx”：改动的英文文档、需要处理的中文段落、英文 diff、新增界面文案
    │  有空时：用 Create a merge commit 合并（有冲突时本地运行 zh-sync/merge_upstream.sh）
    ▼
 本地翻译：show → 修改译文 → mark → 提交推送 master
@@ -83,6 +83,9 @@ zh-upstream-pr.yml（每次同步后自动运行，或在 Actions 页面手动�
 ```
 
 同步 PR 只追踪变更、不做翻译，可以放着不处理，镜像前进时它会自动更新。
+上游只改了 `packages/` 等与网站无关的内容时不会开同步 PR，所以 GitHub 首页的“落后 N 个提交”平时不为 0，这是正常的；
+等下一次文档改动时，同步 PR 会把中间积累的上游提交一起合进来。判断翻译是否都进了上游，看 `git diff upstream master -- website/i18n/zh-Hans`，不要看领先/落后的提交数。
+不要点 GitHub 首页的 **Sync fork**：有冲突时它只提供 “Discard commits”，会丢掉本 fork 的工具和翻译历史。
 
 ### 翻译 / 更新一篇文档
 

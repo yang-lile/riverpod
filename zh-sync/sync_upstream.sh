@@ -2,7 +2,9 @@
 # Daily upstream tracking (run by .github/workflows/zh-sync.yml, or locally).
 #
 #   1. Fast-forward the fork's mirror branch `upstream` to rrousselGit/riverpod:master.
-#   2. If master does not contain it yet, trial-merge upstream into master in a
+#   2. Only website/ matters for the translation: if upstream changed nothing
+#      there that master lacks, stop (the mirror is still fast-forwarded).
+#      Otherwise, if master does not contain it yet, trial-merge upstream into master in a
 #      throw-away worktree and build a report: which English docs changed, which
 #      zh-Hans paragraphs must follow, new UI strings, conflicts.
 #   3. Create or refresh the fork-internal PR `upstream` → `master` with that
@@ -46,6 +48,16 @@ if git merge-base --is-ancestor "$up" "$base"; then
   exit 0
 fi
 prev="$(git merge-base "$base" "$up")"
+
+# Only website/ matters. Compare contents, not commits: when upstream
+# squash-merges our translation PR, its zh-Hans becomes what master already has,
+# so that does not count; zh-Hans edits by someone else upstream do.
+if git diff --quiet "$base" "$up" -- website ':(exclude)website/i18n/zh-Hans' \
+  && { git diff --quiet "$prev" "$up" -- website/i18n/zh-Hans \
+       || git diff --quiet "$base" "$up" -- website/i18n/zh-Hans; }; then
+  echo "上游 ${prev:0:9} → ${up:0:9} 没有 ${BASE_BRANCH} 缺少的 website/ 改动，不开同步 PR。"
+  exit 0
+fi
 echo "上游 ${prev:0:9} → ${up:0:9}，生成同步报告"
 
 # 2. trial merge in a temporary worktree (never pushed)
