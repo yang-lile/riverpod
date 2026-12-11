@@ -85,7 +85,7 @@ Let's see how to migrate the above snippet, one step at a time, towards the newe
 First, we should declare the new provider / notifier: this requires some thought process which
 depends on your unique business logic.
 -->
-首先要声明新的提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>/通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>。具体怎么声明需要思考一番，取决于你自己的业务逻辑。
+首先要声明新的提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>/通知者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>。具体怎么声明需要思考一番，取决于你自己的业务逻辑。
 
 <!---
 Let's summarize the above requirements:
@@ -96,7 +96,7 @@ Let's summarize the above requirements:
 先归纳一下上面示例的需求：
 - 状态用 `List<Todo>` 表示，通过一次不带参数的网络请求获取
 - 状态*还*要对外提供 `loading`、`error`、`data` 这几种情况的信息
-- 状态可以通过对外提供的方法来突变<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>，所以只用一个函数是不够的
+- 状态可以通过对外提供的方法来突变<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>，所以只用一个函数是不够的
 
 :::tip
 

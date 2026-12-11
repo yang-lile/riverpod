@@ -57,7 +57,7 @@ Furthermore, the new `(Async)Notifier`s:
 - 在类内部就能拿到 `Ref` 对象
 - 用不用代码生成，写法都差不多
 - 同步版本和异步版本的写法也差不多
-- 把逻辑从提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>里移出来，集中到通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>自身
+- 把逻辑从提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>里移出来，集中到通知者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>自身
 
 <!---
 Let's see how to define a `Notifier`, how it compares with `StateNotifier` and how to migrate
@@ -148,7 +148,7 @@ See also <Link documentID="concepts2/providers" />.
 `AsyncNotifier` 自带一组 `StateNotifier` 没有的工具方法和 getter，例如
 [`future`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/future.html)
 和 [`update`](https://pub.dev/documentation/riverpod/latest/riverpod/AsyncNotifier/update.html)。
-有了它们，处理异步突变<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>和副作用的逻辑就能写得简单得多。
+有了它们，处理异步突变<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>和副作用的逻辑就能写得简单得多。
 另请参阅 <Link documentID="concepts2/providers" />。
 :::tip
 
@@ -198,7 +198,7 @@ Let's go further down and highlight more differences and similarities.
 <!---
 Another important difference is how families and auto dispose is handled with the new APIs.
 -->
-另一个重要区别在于新 API 处理 family 和自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>的方式。
+另一个重要区别在于新 API 处理 family 和自动释放<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>的方式。
 
 <!---
 Modifications are explicitly stated inside the class; any parameters are directly injected in the

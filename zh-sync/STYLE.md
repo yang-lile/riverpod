@@ -128,7 +128,7 @@ when called with the same parameters.
 链接到术语对照中对应的小节：
 
 ```mdx
-突变（mutation）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>目前处于实验阶段……
+突变（mutation）<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>目前处于实验阶段……
 ```
 
 角标不用手写：`python3 zh-sync/zh_sync.py terms` 会先删除全部旧角标，再在每个术语第一次出现在正文的位置重新加上

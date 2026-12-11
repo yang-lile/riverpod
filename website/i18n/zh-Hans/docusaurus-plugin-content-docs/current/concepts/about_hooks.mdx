@@ -90,7 +90,7 @@ They can also serve as a replacement to the "builder" pattern, replacing widgets
 such as [FutureBuilder](https://api.flutter.dev/flutter/widgets/FutureBuilder-class.html)/[TweenAnimatedBuilder](https://api.flutter.dev/flutter/widgets/TweenAnimationBuilder-class.html)
 by an alternative that does not involve "nesting" – drastically improving readability.
 -->
-如果说 Riverpod 的提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>管的是“全局”的应用状态，那么 hooks 管的就是 widget 的局部状态。
+如果说 Riverpod 的提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>管的是“全局”的应用状态，那么 hooks 管的就是 widget 的局部状态。
 Hooks 通常用来处理有状态的 UI 对象，比如 [TextEditingController](https://api.flutter.dev/flutter/widgets/TextEditingController-class.html)、
 [AnimationController](https://api.flutter.dev/flutter/animation/AnimationController-class.html)。  
 Hooks 还可以取代“builder”模式：用一种不需要“嵌套”的写法，替代
@@ -219,7 +219,7 @@ There are a few interesting things to note in this code:
   widget rebuilds, and the controller is correctly released when the widget is unmounted.
 -->
 - 不会造成内存泄漏。widget 重建时，这段代码不会重新创建 `AnimationController`；
-  widget 卸载时，控制器也会被正确释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>。
+  widget 卸载时，控制器也会被正确释放<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>。
 
 <!---
 - It is possible to use hooks as many time as we want within the same widget.

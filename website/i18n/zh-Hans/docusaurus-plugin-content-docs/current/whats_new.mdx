@@ -52,7 +52,7 @@ Some of the key highlights include:
   - [`WidgetTester.container`](#widgettestercontainer) - A helper method to obtain the `ProviderContainer` inside widget tests
 - [Statically safe scoping](#statically-safe-scoping-code-generation-only) - New lint rules are added to detect when an override is missing
 -->
-- [离线持久化（实验性）](#offline-persistence-experimental)：提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>现在可以选择将状态持久化到数据库
+- [离线持久化（实验性）](#offline-persistence-experimental)：提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>现在可以选择将状态持久化到数据库
 - [突变（实验性）](#mutations-experimental)：一种让界面能够响应副作用的新机制
 - [自动重试](#automatic-retry)：提供者程序失败时会以指数退避的方式自动刷新
 - [`Ref.mounted`](#refmounted)：类似于 `BuildContext.mounted`，只不过是给 `Ref` 用的
@@ -61,8 +61,8 @@ Some of the key highlights include:
 - [公共 API 的统一](#unification-of-the-public-apis)：行为得到统一，重复的接口被合并
 - [提供者程序生命周期的变化](#provider-life-cycle-changes)：对提供者程序的行为做了些微调，以更好地适应现代代码
 - [新的测试工具](#new-testing-utilities)：
-  - [`ProviderContainer.test`](#providercontainertest)：一个测试工具，用来创建容器，并在测试结束后自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>它
-  - [`NotifierProvider.overrideWithBuild`](#notifierprovideroverridewithbuild)：只模拟 `Notifier.build`，而无需模拟整个通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>
+  - [`ProviderContainer.test`](#providercontainertest)：一个测试工具，用来创建容器，并在测试结束后自动释放<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>它
+  - [`NotifierProvider.overrideWithBuild`](#notifierprovideroverridewithbuild)：只模拟 `Notifier.build`，而无需模拟整个通知者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>
   - [`Future/StreamProvider.overrideWithValue`](#futurestreamprovideroverridewithvalue)：旧的工具方法回来了
   - [`WidgetTester.container`](#widgettestercontainer)：在 widget 测试中获取 `ProviderContainer` 的辅助方法
 - [静态安全的作用域](#statically-safe-scoping-code-generation-only)：新增 lint 规则，用于检测遗漏的覆盖
@@ -272,7 +272,7 @@ This feature solves two problems:
 - It solves an issue where `onPressed` callbacks combined with [Ref.read] and <Link documentID="concepts2/auto_dispose" />
   could cause providers to be disposed while a side-effect is still in progress.
 -->
-Riverpod 3.0 引入了一项名为“突变（mutation）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>”的新功能。  
+Riverpod 3.0 引入了一项名为“突变（mutation）<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>”的新功能。  
 它解决了两个问题：
 - 让 UI 能够对“副作用”（例如表单提交、按钮点击等）做出响应，
   从而显示加载中/成功/失败的提示。

@@ -57,7 +57,7 @@ The key is to use `ref.onDispose` combined with "automatic disposal" or `ref.wat
 to achieve the desired behavior.
 -->
 在 Riverpod 中，这两种技巧可以用相似的方式实现。
-关键在于将 `ref.onDispose` 与“自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>”或 `ref.watch` 结合使用，来实现所需的行为。
+关键在于将 `ref.onDispose` 与“自动释放<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>”或 `ref.watch` 结合使用，来实现所需的行为。
 
 <!---
 To showcase this, we will make a simple application with two pages:
@@ -146,7 +146,7 @@ navigates away from the page. For this to work, it is important that the
 automatic disposal of providers is enabled.
 -->
 为此，我们将使用 `ref.onDispose`，在用户离开页面时取消请求。
-要让这一点生效，必须启用提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>的自动释放。
+要让这一点生效，必须启用提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>的自动释放。
 
 <!---
 The exact code needed to cancel the request will depend on the HTTP client.

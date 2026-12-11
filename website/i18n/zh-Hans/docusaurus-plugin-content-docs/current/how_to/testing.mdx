@@ -20,7 +20,7 @@ import notifierUsage from "!!raw-loader!./testing/notifier_usage.dart";
 <!---
 A core part of the Riverpod API is the ability to test your providers in isolation.
 -->
-Riverpod API 的一个核心部分，就是能够独立地测试提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>。
+Riverpod API 的一个核心部分，就是能够独立地测试提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>。
 
 <!---
 For a proper test suite, there are a few challenges to overcome:
@@ -109,7 +109,7 @@ Be careful when using `container.read` when providers are automatically disposed
 If your provider is not listened to, chances are that its state will get destroyed
 in the middle of your test.
 -->
-当提供者程序会被自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>时，使用 `container.read` 要格外小心。  
+当提供者程序会被自动释放<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>时，使用 `container.read` 要格外小心。  
 如果提供者程序没有被监听，它的状态很可能会在测试进行到一半时被销毁。
 
 <!---
@@ -254,7 +254,7 @@ One way to do so is to read the `.future` of a provider:
 It is generally discouraged to mock Notifiers. This is because Notifiers cannot be
 instantiated on their own, and only work when used as part of a Provider.
 -->
-通常不建议模拟通知者程序（Notifier）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>。这是因为通知者程序不能单独实例化，
+通常不建议模拟通知者程序（Notifier）<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>。这是因为通知者程序不能单独实例化，
 只有作为提供者程序的一部分使用时才能正常工作。
 
 <!---

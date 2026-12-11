@@ -16,7 +16,7 @@ the state of a given provider is stored inside this container object.
 -->
 [ProviderContainer] 是 Riverpod 架构中*最*核心的部分。  
 在 Riverpod 中，<Link documentID="concepts2/providers" /> 自身并不保存任何状态，
-提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>的状态都存储在这个容器对象中。
+提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>的状态都存储在这个容器对象中。
 
 <!---
 [ProviderScope] is a widget that creates a [ProviderContainer] and exposes it to the 
@@ -71,7 +71,7 @@ This will automatically dispose the container when the test ends.
 -->
 在测试中，不要直接使用 [ProviderContainer]，
 而应改用 [ProviderContainer.test](https://pub.dev/documentation/hooks_riverpod/latest/hooks_riverpod/ProviderContainer/ProviderContainer.test.html)。
-它会在测试结束时自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>容器。
+它会在测试结束时自动释放<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>容器。
 
 ```dart
 test('Counter starts at 0 and can be incremented', () {
@@ -193,7 +193,7 @@ Riverpod 这样设计有几个原因，归根结底都出于同一个理念：�
 
   在 Riverpod 的架构下，状态更新是集中管理的：修改提供者程序的所有逻辑
   都在提供者程序自身中完成。
-  通常情况下，UI 只需调用提供者程序的通知者程序（Notifier）<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>上的某个方法。
+  通常情况下，UI 只需调用提供者程序的通知者程序（Notifier）<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>上的某个方法。
 
 <!---
 1. Better testing.

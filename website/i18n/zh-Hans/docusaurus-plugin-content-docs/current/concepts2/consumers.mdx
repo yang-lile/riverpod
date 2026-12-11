@@ -7,7 +7,7 @@ import { Link } from "/src/components/Link";
 <!---
 A "Consumer" is a type of widget that bridges the gap between the Widget tree and the Provider tree.
 -->
-“消费者（Consumer）”是一类 widget，它在 widget 树和提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>树之间架起了桥梁。
+“消费者（Consumer）”是一类 widget，它在 widget 树和提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>树之间架起了桥梁。
 
 <!---
 The only real difference between a Consumer and typical widgets is that Consumers
@@ -142,7 +142,7 @@ The problem is that there are lots of subtle edge-cases which could silently bre
 -->
 原因在于，如果只依赖 `BuildContext` 而不是 [Ref]，就无法可靠地实现 Riverpod 的 <Link documentID="concepts2/auto_dispose" />。
 *确实*有一些技巧能基于 `BuildContext` 做出一个“大体可用”的实现，
-但问题在于存在大量微妙的边界情况，可能会悄无声息地破坏自动释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>功能。
+但问题在于存在大量微妙的边界情况，可能会悄无声息地破坏自动释放<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>功能。
 
 <!---
 This would cause memory leaks, but that's not the real issue.  

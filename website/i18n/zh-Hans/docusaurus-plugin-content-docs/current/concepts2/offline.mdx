@@ -59,7 +59,7 @@ Offline persistence works using two parts:
 离线持久化由两部分组成：
 1. [Storage]，用于与数据库交互的接口。
   它通常由某个包（例如 [riverpod_sqflite]）来实现。
-1. [AnyNotifier.persist]，在通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>内部调用、用于启用持久化的函数。
+1. [AnyNotifier.persist]，在通知者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>内部调用、用于启用持久化的函数。
 
 <!---
 ## Creating a Storage
@@ -107,7 +107,7 @@ Then, you can create a Storage by instantiating [JsonSqFliteStorage]:
 Once we've created a [Storage], we can start persisting the state of providers.  
 Currently, only "Notifiers" can be persisted. See <Link documentID="concepts2/providers" /> for more information about them.
 -->
-创建好 [Storage] 之后，就可以开始持久化提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>的状态了。  
+创建好 [Storage] 之后，就可以开始持久化提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>的状态了。  
 目前只有“通知者程序（Notifier）”可以被持久化。关于通知者程序的更多信息，请参阅 <Link documentID="concepts2/providers" />。
 
 <!---

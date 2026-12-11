@@ -48,7 +48,7 @@ Riverpod 3.0 now [automatically retries](./whats_new.mdx#automatic-retry) failin
 This means that if a provider fails to compute its value, it will automatically retry, up to 10 times by default.
 By default, `Error`s and `ProviderException`s are not retried.
 -->
-Riverpod 3.0 现在默认会[自动重试](./whats_new.mdx#automatic-retry)失败的提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>。
+Riverpod 3.0 现在默认会[自动重试](./whats_new.mdx#automatic-retry)失败的提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>。
 也就是说，如果提供者程序计算值失败，它会自动重试，默认最多 10 次。
 默认情况下，`Error` 和 `ProviderException` 不会被重试。
 
@@ -169,7 +169,7 @@ In Riverpod 3.0, using a [Ref] after its provider has been disposed throws an
 an `await`, if the provider was disposed (for example rebuilt, or no longer
 listened) while the asynchronous operation was still pending.
 -->
-在 Riverpod 3.0 中，提供者程序被释放<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>后，如果继续使用它的 [Ref]，就会抛出
+在 Riverpod 3.0 中，提供者程序被释放<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#dispose--释放" title="译名说明：dispose">注</a></sup>后，如果继续使用它的 [Ref]，就会抛出
 `UnmountedRefException`。最常见的情形是在 `await` 之后使用 `Ref`，
 而提供者程序在异步操作尚未完成时就已经被释放了（例如被重建，或不再被监听）。
 
@@ -289,7 +289,7 @@ If you need to, you can override `Notifier.updateShouldNotify` to customize the 
 In the scenario where you didn't use a `Notifier`, you can refactor your provider in its notifier equivalent
 (Such as converting [StreamProvider] to [StreamNotifierProvider]).
 -->
-如果你没有使用 `Notifier`，可以把提供者程序重构为对应的通知者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>版本
+如果你没有使用 `Notifier`，可以把提供者程序重构为对应的通知者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#notifier--通知者程序" title="译名说明：notifier">注</a></sup>版本
 （例如把 [StreamProvider] 改为 [StreamNotifierProvider]）。
 
 
@@ -312,7 +312,7 @@ This object contains both the container, provider, and extra information (such a
 -->
 原先 [ProviderContainer] 和 [ProviderBase] 是两个独立的参数，
 现在改为传入单个 `ProviderObserverContext` 对象。
-该对象包含容器、提供者程序以及额外信息（例如关联的突变<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>）。
+该对象包含容器、提供者程序以及额外信息（例如关联的突变<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>）。
 
 <!---
 To migrate, you need to update all methods of your observers like so:

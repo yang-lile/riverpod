@@ -78,7 +78,7 @@ set +e
   git rm -r -q --ignore-unmatch "$ZH" >/dev/null
   rm -rf "$ZH"
   git checkout "$src" -- "$ZH"
-  # footnote links point at the fork's copy of TERMINOLOGY.md; upstream needs its own
+  # safety net: footnote links already point at upstream (zh_sync.py TERMS_URL); rewrite any fork link
   grep -rlF "github.com/${REPO}/blob/" "$ZH" | while IFS= read -r f; do
     perl -pi -e "s#github\\.com/\\Q${REPO}\\E/blob/[^/]+/website/i18n/zh-Hans/#github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/#g" "$f"
   done || true

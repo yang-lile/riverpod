@@ -1074,9 +1074,10 @@ def cmd_report(args) -> int:
 # ---------------------------------------------------------------------------
 # Term footnotes: the first occurrence of each key term on a page gets a
 # superscript link to the glossary (website/i18n/zh-Hans/TERMINOLOGY.md).
-# upstream_pr.sh rewrites the fork URL to upstream's.
+# Points at upstream (it has TERMINOLOGY.md since #5026), so the translation is
+# byte-identical on both sides and squash-merged PRs do not conflict on sync.
 
-TERMS_URL = "https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md"
+TERMS_URL = "https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md"
 # (Chinese term, English term, heading anchor in TERMINOLOGY.md)
 TERMS = [
     ("提供者程序", "provider", "provider--提供者程序"),

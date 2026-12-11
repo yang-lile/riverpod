@@ -11,7 +11,7 @@ import { trimSnippet } from "/src/components/CodeSnippet";
 A [ProviderObserver] is an object used to observe provider lifecycle events in the application.
 They are generally used for logging, analytics, or debugging purposes. 
 -->
-[ProviderObserver] 是用来观察应用中提供者程序<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>生命周期事件的对象。
+[ProviderObserver] 是用来观察应用中提供者程序<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#provider--提供者程序" title="译名说明：provider">注</a></sup>生命周期事件的对象。
 观察者通常用于日志记录、数据分析或调试。
 
 <!---
@@ -84,7 +84,7 @@ When using code-generation, a name is automatically assigned to providers.
 If the state of a provider is mutated, (typically Lists, combined with [Ref.notifyListeners]),
 it is likely that `didUpdateProvider` will receive `previousValue` and `newValue` as the same value.
 -->
-如果提供者程序的状态是被原地突变<sup><a href="https://github.com/yang-lile/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>的（即直接修改对象本身，常见于 List 配合 [Ref.notifyListeners] 使用），
+如果提供者程序的状态是被原地突变<sup><a href="https://github.com/rrousselGit/riverpod/blob/master/website/i18n/zh-Hans/TERMINOLOGY.md#mutation--突变" title="译名说明：mutation">注</a></sup>的（即直接修改对象本身，常见于 List 配合 [Ref.notifyListeners] 使用），
 那么 `didUpdateProvider` 收到的 `previousValue` 和 `newValue` 很可能是同一个值。
 
 <!---
