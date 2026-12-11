@@ -90,6 +90,15 @@ is_example() {
   return 1
 }
 
+# Packages copied from elsewhere and kept close to their source, so that its
+# later versions stay easy to merge: tools/dart_mutant, a fork of the
+# package of that name. They keep the layout and the comments they came
+# with, which the checks of how ours are written do not apply to.
+is_vendored() {
+  case "$1" in tools/dart_mutant) return 0 ;; esac
+  return 1
+}
+
 # Whether the file only holds directives (export, import, library, part),
 # optionally annotated, like the barrel files that re-export lib/src.
 is_directives_only() {
@@ -108,6 +117,51 @@ is_directives_only() {
       }
     }
   ' "$1"
+}
+
+# ---------------------------------------------------------------------------
+# Which tests test which lib/ file. scripts/tested.sh requires these tests,
+# scripts/mutation.sh runs them against the mutants of the file, and
+# scripts/coverage.sh only counts the lines they run as covered.
+# ---------------------------------------------------------------------------
+
+# Prints the fixtures that test REL, a path relative to lib/ of the package
+# at PATH, for lib/ files tested through fixtures rather than x_test.dart
+# files: a file (whose goldens, <name>.*, count too) and a folder, ending with
+# /, any file of which counts.
+fixtures_of() {
+  case "$1:$2" in
+    packages/riverpod_lint:src/lints/*.dart)
+      local name="${2#src/lints/}"
+      name="${name%.dart}"
+      echo "packages/riverpod_lint_flutter_test/test/lints/$name.dart"
+      echo "packages/riverpod_lint_flutter_test/test/lints/$name/"
+      ;;
+  esac
+}
+
+# Prints the test file that runs the fixtures of fixtures_of for the package
+# at PATH. It runs every fixture at once, so it stands for the fixtures of
+# each file.
+fixtures_runner() {
+  case "$1" in
+    packages/riverpod_lint) echo "packages/riverpod_lint_flutter_test/test/plugin_test.dart" ;;
+  esac
+}
+
+# Prints the tests that may test REL, a path relative to lib/ of the package
+# at PATH: <package>/test/<rel>_test.dart (lib/src/foo.dart ->
+# test/src/foo_test.dart), then its fixtures.
+tests_for() {
+  echo "$1/test/${2%.dart}_test.dart"
+  fixtures_of "$1" "$2"
+}
+
+# Prints the test files that run the tests of tests_for: its x_test.dart, and
+# the runner of its fixtures, if it has any.
+test_files_for() {
+  echo "$1/test/${2%.dart}_test.dart"
+  [ -z "$(fixtures_of "$1" "$2")" ] || fixtures_runner "$1"
 }
 
 # Prints the name of the package that the package at PATH holds the tests of,
