@@ -68,7 +68,12 @@ git worktree add --quiet --detach "$wt_src" "$src"
 
 # --- the proposal branch: upstream + our zh-Hans directory only ---------------
 git worktree add --quiet -B "$BRANCH" "$wt" "$up"
+# exit 3 from the subshell = nothing to commit. set +e around it (and set -e
+# again inside) so the outer shell can read the code; `( ... ) || rc=$?` would
+# silently disable set -e inside the subshell.
+set +e
 (
+  set -e
   cd "$wt"
   git rm -r -q --ignore-unmatch "$ZH" >/dev/null
   rm -rf "$ZH"
@@ -90,11 +95,20 @@ git worktree add --quiet -B "$BRANCH" "$wt" "$up"
     echo "提示：website/node_modules 不存在，跳过 documents_meta.js 重新生成和构建检查。" >&2
   fi
   git add -A "$ZH" website/src/documents_meta.js
+  # only the footnote links differed: after rewriting them, upstream already has it all
+  git diff --cached --quiet && exit 3
   git -c user.name="$(git -C "$ROOT" config user.name || echo zh-sync)" \
       -c user.email="$(git -C "$ROOT" config user.email || echo zh-sync@localhost)" \
       commit --quiet -m "docs(zh-Hans): update Simplified Chinese translation" \
       -m "Source: ${REPO}@$(git rev-parse "$src" | cut -c1-12) (translation ${H})"
 )
+rc=$?
+set -e
+if [ "$rc" = 3 ]; then
+  echo "zh-Hans 翻译在替换链接后与上游一致，无需提交。"
+  exit 0
+fi
+[ "$rc" = 0 ] || exit "$rc"
 
 changes="$(git diff --name-status "$up" "$BRANCH" -- "$ZH" | awk -F'\t' '{ sub("^website/i18n/zh-Hans/(docusaurus-plugin-content-docs/current/)?", "", $NF); print $1 "\t" $NF }')"
 added=$(echo "$changes" | grep -c '^A' || true)
