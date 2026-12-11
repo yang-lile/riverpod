@@ -123,6 +123,25 @@ if git cat-file -e "$up:$ZH/TERMINOLOGY.md" 2>/dev/null; then
 else
   template=zh-sync/UPSTREAM_PR.md
 fi
+# upstream PRs that changed the English originals of the changed pages since
+# upstream last received a translation (squash-merge subjects end in "(#1234)")
+followup=""
+last_zh="$(git log -1 --format=%H "$up" -- "$ZH")"
+en_files="$(git diff --name-only "$up" "$BRANCH" -- "$ZH/docusaurus-plugin-content-docs/current" \
+  | sed "s#^${ZH}/docusaurus-plugin-content-docs/current/#website/docs/#")"
+if [ -n "$last_zh" ] && [ -n "$en_files" ]; then
+  # shellcheck disable=SC2086 # paths have no spaces
+  prs="$( (git log --format=%s "$last_zh..$up" -- $en_files | grep -oE '\(#[0-9]+\)$' || true) \
+    | tr -d '()' | sort -t'#' -k2 -n -u | paste -sd ' ' - | sed 's/ /, /g')"
+  [ -z "$prs" ] || followup="Follows the English changes from ${prs}."
+fi
+if git diff --quiet "$up" "$BRANCH" -- website/src/documents_meta.js; then
+  meta_changed=0
+  meta="Only \`${ZH}/**\` is changed (\`website/src/documents_meta.js\` needs no update: no page is newly up to date or outdated)."
+else
+  meta_changed=1
+  meta="Only \`${ZH}/**\` is changed, plus \`website/src/documents_meta.js\`, regenerated with \`node meta_generator.js\`."
+fi
 docs=$(git ls-tree -r --name-only "$BRANCH" -- "$ZH/docusaurus-plugin-content-docs/current" | grep -c '\.mdx$' || true)
 snippets=$(git ls-tree -r --name-only "$BRANCH" -- "$ZH/docusaurus-plugin-content-docs/current" | grep -cE '\.(dart|ts|tsx)$' || true)
 stale_before=$(git show "$up:website/src/documents_meta.js" 2>/dev/null | grep -c '"countryCode":"zh-Hans"' || true)
@@ -132,6 +151,9 @@ sed '1,/^-->$/d' "$template" | sed -e "s#{{UP}}#${up:0:9}#g; s#{{H}}#${H}#g; s#{
   -e "s#{{ADDED}}#${added}#g; s#{{MODIFIED}}#${modified}#g; s#{{DELETED}}#${deleted}#g" \
   -e "s#{{DOCS}}#${docs}#g; s#{{SNIPPETS}}#${snippets}#g" \
   -e "s#{{STALE_BEFORE}}#${stale_before}#g; s#{{STALE_AFTER}}#${stale_after}#g" > "$upstream_body"
+# these may contain '#': substitute via the environment instead of sed
+FOLLOWUP="$followup" META="$meta" perl -0pi -e \
+  's/^\{\{FOLLOWUP\}\}\n//mg unless length $ENV{FOLLOWUP}; s/\{\{FOLLOWUP\}\}/$ENV{FOLLOWUP}/g; s/\{\{META\}\}/$ENV{META}/g' "$upstream_body"
 sed -i.bak '/^## docs(zh-Hans)/d' "$upstream_body" && rm -f "$upstream_body.bak"
 
 if [ "$PUSH" != 1 ]; then
@@ -151,7 +173,7 @@ old_prs="$(gh pr list -R "$REPO" --base "$MIRROR_BRANCH" --state open --json num
   echo
   echo "- 翻译版本：\`${H}\`（${BASE_BRANCH} 上最后一次改动 \`${ZH}\` 的提交）"
   echo "- 基于上游：\`rrousselGit/riverpod@${up:0:9}\`"
-  echo "- 改动：新增 ${added} / 修改 ${modified} / 删除 ${deleted} 个文件；另含重新生成的 \`website/src/documents_meta.js\`"
+  echo "- 改动：新增 ${added} / 修改 ${modified} / 删除 ${deleted} 个文件$([ "$meta_changed" = 1 ] && echo '；另含重新生成的 `website/src/documents_meta.js`' || echo '；`website/src/documents_meta.js` 无需改动')"
   echo "- 已通过：\`zh_sync.py check\`、\`zh_sync.py terms --check\`$([ "$SKIP_BUILD" = 1 ] || echo '、`docusaurus build --locale zh-Hans`')"
   if [ -n "$old_prs" ]; then
     echo "- 取代：$(echo "$old_prs" | sed 's/^/#/' | paste -sd ' ' -)"
