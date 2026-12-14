@@ -30,7 +30,7 @@ jobs:
     if: github.repository != 'rrousselGit/riverpod'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -72,7 +72,7 @@ jobs:
             python3 zh-sync/zh_sync.py ui
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.base.outputs.zh_changed == '1'
         with:
           node-version: 20
