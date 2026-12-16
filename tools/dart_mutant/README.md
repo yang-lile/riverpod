@@ -83,13 +83,16 @@ $ dart_mutant run --plan plan.json
 dart_mutant: plan.json: targets[0]: unknown key "test"
 ```
 
-The keys are `version` and `targets`, and in a target `file` and `tests`. It is the reason `test-gates.json` refuses unknown keys: a misspelt key that is silently ignored is a plan that says less than was meant, and the run that follows looks like the full one.
+**A target may have a `name`**, a regular expression: only the tests whose name matches it are run on the mutants of its file, given to the test runner as `--name`. It is for a test file that many files share, such as one that runs a fixture per file. The mutants of such a file are not built in (see below), as only the test runner reads the name.
+
+The keys are `version` and `targets`, and in a target `file`, `tests` and `name`. It is the reason `test-gates.json` refuses unknown keys: a misspelt key that is silently ignored is a plan that says less than was meant, and the run that follows looks like the full one.
 
 ### Options
 
 | Option            | Meaning                                                                                              |
 | ----------------- | ---------------------------------------------------------------------------------------------------- |
 | `--dir <package>` | The package to mutate. Default: `.`, the current directory                                           |
+| `--tests-in <package>` | The package that holds the tests, when it is another than the one that is mutated (a path as your shell sees it). The test files, those of a plan as well, are relative to it, and the test command is the one of that package, started in it. As those tests import the package itself, not a copy of it, the mutants are then run one at a time, in place (`--jobs 1`) |
 | `--plan <file>`   | The plan file (a path as your shell sees it). Not together with files as arguments                   |
 | `--only <file>`   | Limit the run to this file of the plan or of the arguments. May be given more than once. A path that is not a file of the run is wrong usage. The report keeps what it says about the other files, when this version of the tool wrote it. It is what `--gate` is in `test_gates`; this tool knows no list of gates and is given files, hence `--only` |
 | `--report <path>` | Where the report is written (a path as your shell sees it). Default: `reports/mutation/mutation.json` in the package. A file that is already there is only replaced when it is a report |
@@ -168,6 +171,7 @@ These are the mutators of [`test_gates`](https://pub.dev/packages/test_gates) 0.
 | `GuardResultSwapped`    | Such a guard directly followed by another `if` without `else` whose body leaves: each gets the body of the other (when the two differ) |
 | `BranchCopied`          | `if (x is T) A else B` → `if (x is T) B else B` and `… A else A`; the same for `c ? a : b`. Only where the condition tests for `null` or with `is`, the two branches differ, and the `else` is not an `else if` |
 | `ReturnValue`           | In a function, method, getter or closure that may return `null`: `return value` or `=> value` → `null`, and `return null` → `false`, `0`, `0.0` or `'mutated'` where the return type is `bool?`, `int?` / `num?`, `double?` or `String?` |
+| `RemoveWidget`          | A Flutter widget is removed the way the IDE's "Remove this widget" assist removes it: `Padding(child: c)` → `c`; `Column(children: [a])` → `a`, and `Column(children: [a, b])` → `a, b` when the `Column` is itself in a list; `Builder(builder: (context) => w)` → `w` when the builder does not use its parameter; `slivers:` and `sliver:` like `children:` and `child:`; a widget with none of these is taken out of the list it is in. Forked from the Dart analysis server (`lib/src/remove_widget.dart`) |
 
 `MethodExpression`, by the type of the receiver:
 
@@ -269,12 +273,14 @@ The copies are inside `.dart_tool`, so the analyzer of your editor, `dart analyz
 
 **What cannot be run from a copy is run in place**, one mutant at a time, each with a start of the test runner of its own, as with `--one-by-one --jobs 1`, and a line on stderr says why:
 
-- a **pub workspace** (`resolution: workspace`, or the `workspace:` root): its one package configuration is above the package;
+- the **root of a pub workspace** (`workspace:`): its members are in it;
 - a **`path:` dependency outside the package** (`path: ../shared`): it is written relative to the package, and a copy is somewhere else. A `path:` dependency inside the package (`path: packages/api`) is copied with it and is fine;
 - a package inside the package that the package configuration names by an absolute path: a copy would still read it from the package, where no mutant is;
 - a **file behind a symbolic link** (only that file): it would be written where the link points to;
 - a file whose **tests do not pass in a copy** (only that file): they read a path that is not copied, or an absolute one. The run in place then says whether they pass at all;
 - a package that **cannot be copied** (a file that cannot be read, a full disk): that file and the ones after it.
+
+**A member of a pub workspace** (`resolution: workspace`) has no package configuration of its own: the workspace has one, above it. Its copies are made packages of their own, resolved as the workspace is: the pubspec without `resolution: workspace` (so that `dart test` does not look for a workspace above the copy), the `pubspec.lock` and `package_graph.json` of the workspace, and a package configuration in which the package is the copy and every other package is at its absolute path.
 
 **It costs** one copy of the package per job (without `build/`: a few megabytes to a few tens, well under a second each), and one run of the tests without a mutant per copy and file instead of one per file.
 
@@ -344,7 +350,7 @@ Run with a start of the test runner of their own, and counted in the line of the
   - a package whose test command does not end in `dart test` (for a Flutter package see [below](#a-flutter-package-a-test-file-per-mutant-in-one-start-of-flutter-test));
   - one whose `dart_test.yaml` says more than the names of tags (a timeout, `retry`, a tag with settings, platforms: the test runner would apply that to a mutant, and a program does not read the file). A line on stderr says so;
   - one whose package configuration does not have `test` and `test_api`;
-  - one that cannot be run from a working copy (a pub workspace, a `path:` dependency outside the package).
+  - one that cannot be run from a working copy (the root of a pub workspace, a `path:` dependency outside the package).
 - A file whose results are taken from the last run. Only its `Timeout`s are measured again, each with a start of the test runner of its own.
 
 The initializer of a top-level variable or of a `static` field is no exception: it runs once in a process, and every mutant has its own.
@@ -662,7 +668,7 @@ What connects the two is the report, and the exit code of this tool is not the v
 - **The analyzer has to know the SDK of the package.** This version uses `analyzer` 14.5. A package on an SDK with language features that analyzer does not know yet cannot be analyzed until this tool is updated.
 - **Windows, and systems without `ps`.** The tool is developed and tested on macOS and Linux. On Windows only SIGINT is delivered, and the command is started through a shell. The processes a test run started are found with `ps`; where there is none (and on Windows) only the test runner itself is ended at a timeout or on a signal, and a test process that it started can be left behind, still running. The memory of a test run is measured with `ps` as well: there it is not limited, see [Memory limit](#memory-limit).
 - **A start of the test runner for a mutant that is not killed in a process of its own.** The mutants that cannot be built into their file, and the ones no test fails on, cost a start of the test runner each. See [above](#the-tests-of-a-file-compiled-once-and-a-process-per-mutant).
-- **Working copies.** Tests that depend on where the package is (an absolute path, a file in a directory that is not copied, a `path:` dependency outside the package, a pub workspace) are run in place, one at a time, see [above](#several-mutants-at-a-time---jobs). The test runs of a run that was killed outright (SIGKILL) can go on until they end by themselves; the copies they run in are removed by the next run.
+- **Working copies.** Tests that depend on where the package is (an absolute path, a file in a directory that is not copied, a `path:` dependency outside the package, the root of a pub workspace) are run in place, one at a time, see [above](#several-mutants-at-a-time---jobs). The test runs of a run that was killed outright (SIGKILL) can go on until they end by themselves; the copies they run in are removed by the next run.
 - **A test that is slow because the machine is busy fails like any other.** A test gets 10 seconds; with many jobs on a machine that is busy with other work, a test that needs seconds already can reach that, and its mutant is `Killed` although it would have survived. The time limit of a whole test run is guarded against this (the mutant is run again alone); the limit of one test is the test runner's. Use fewer jobs if the statuses differ between two runs.
 
 ## How long it takes

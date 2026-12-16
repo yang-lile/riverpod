@@ -131,11 +131,13 @@ is_directives_only() {
 # /, any file of which counts.
 fixtures_of() {
   case "$1:$2" in
-    packages/riverpod_lint:src/lints/*.dart)
-      local name="${2#src/lints/}"
+    # lib/src/lints/x.dart -> test/lints/x.dart, and
+    # lib/src/assists/<folder>/x.dart -> test/assists/<folder>/x.dart.
+    packages/riverpod_lint:src/lints/*.dart | packages/riverpod_lint:src/assists/*.dart)
+      local name="${2#src/}"
       name="${name%.dart}"
-      echo "packages/riverpod_lint_flutter_test/test/lints/$name.dart"
-      echo "packages/riverpod_lint_flutter_test/test/lints/$name/"
+      echo "packages/riverpod_lint_flutter_test/test/$name.dart"
+      echo "packages/riverpod_lint_flutter_test/test/$name/"
       ;;
   esac
 }
@@ -162,6 +164,23 @@ tests_for() {
 test_files_for() {
   echo "$1/test/${2%.dart}_test.dart"
   [ -z "$(fixtures_of "$1" "$2")" ] || fixtures_runner "$1"
+}
+
+# Whether the test file at PATH only runs in a browser (`@TestOn('browser')`),
+# where `flutter test` collects no coverage: it only does on the VM.
+browser_only() { grep -Eq "^@TestOn\\(['\"]browser['\"]\\)" "$1"; }
+
+# Whether the tests of REL (see test_files_for), a path relative to lib/ of
+# the package at PATH, all only run in a browser (see browser_only), so that
+# scripts/coverage.sh reports no coverage of REL.
+tested_in_browser_only() {
+  local test_file found=0
+  while IFS= read -r test_file; do
+    [ -f "$ROOT/$test_file" ] || continue
+    browser_only "$ROOT/$test_file" || return 1
+    found=1
+  done < <(test_files_for "$1" "$2")
+  [ "$found" = 1 ]
 }
 
 # Prints the name of the package that the package at PATH holds the tests of,
@@ -211,6 +230,20 @@ graph_layers() {
 }
 
 ci_packages() { graph_packages | awk '{ print $2 }'; }
+# The packages whose lib/ files scripts/mutation.sh mutates.
+mutated_packages() {
+  printf '%s\n' \
+    packages/riverpod \
+    packages/flutter_riverpod \
+    packages/hooks_riverpod \
+    packages/riverpod_sqflite \
+    packages/riverpod_devtool \
+    packages/riverpod_devtool_core \
+    packages/riverpod_generator \
+    packages/riverpod_mcp \
+    packages/riverpod_lint \
+    packages/riverpod_lint_flutter_test
+}
 ci_tested_packages() { graph_packages | awk '$4 != "none" { print $2 }'; }
 # none, chrome, flutter or dart.
 test_runner() { graph_packages | awk -v p="$1" '$2 == p { print $4 }'; }

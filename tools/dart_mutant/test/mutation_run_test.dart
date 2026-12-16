@@ -135,7 +135,7 @@ void main() {
         'schemaVersion': '2',
         'thresholds': {'high': 100, 'low': 100},
         'framework': {'name': 'dart_mutant', 'version': packageVersion},
-        'config': {'mutatorsVersion': 2},
+        'config': {'mutatorsVersion': 3},
         'files': {
           'lib/a.dart': {
             'language': 'dart',
@@ -183,7 +183,7 @@ void main() {
         notTested: ['lib/b.dart'],
       );
       expect(report['config'], {
-        'mutatorsVersion': 2,
+        'mutatorsVersion': 3,
         'shard': {
           'index': 2,
           'count': 2,
@@ -201,7 +201,7 @@ void main() {
       );
       // The files that could not be tested are only named in a part.
       expect(buildReport(const {}, notTested: ['lib/b.dart'])['config'], {
-        'mutatorsVersion': 2,
+        'mutatorsVersion': 3,
       });
     });
 
@@ -348,7 +348,7 @@ void main() {
     test('what is kept of the input, key by key', () {
       expect(input.toJson(), {
         'toolVersion': packageVersion,
-        'mutatorsVersion': 2,
+        'mutatorsVersion': 3,
         'command': ['dart', 'test'],
         'sharedStart': true,
         'source': source,
@@ -398,17 +398,18 @@ void main() {
       ]);
       expect(reused(jsonDecode(jsonEncode(withReason)), input), [
         'ArithmeticOperator null null',
-        'NumberLiteral null kept',
+        'NumberLiteral Pending kept',
       ]);
     });
 
-    test('a mutant that was left to another part has no status yet', () {
+    test('a mutant that was left to another part is still pending: it was '
+        'neither compiled nor run', () {
       final part = incrementalEntry(input, const [
         MutantResult(plus, notRun),
         MutantResult(one, killed),
       ]);
       expect(reused(jsonDecode(jsonEncode(part)), input), [
-        'ArithmeticOperator null null',
+        'ArithmeticOperator Pending null',
         'NumberLiteral Killed null',
       ]);
     });
