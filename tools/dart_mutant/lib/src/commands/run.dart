@@ -36,6 +36,118 @@ const defaultReport = 'reports/mutation/mutation.json';
 String _inPackage(String root, String relativePath) =>
     p.joinAll([root, ...relativePath.split('/')]);
 
+/// How many syntax mutants the file [path] of the package in [root] has,
+/// for [ShardPlan]: 0 when it cannot be read.
+int _syntaxMutantsIn(String root, String path) {
+  try {
+    return findSyntaxMutants(readText(_inPackage(root, path))).mutants.length;
+  } on FileSystemException {
+    return 0;
+  } on FormatException {
+    return 0;
+  }
+}
+
+/// The `pubspec.yaml` of the package in [root], or `''` when it cannot be
+/// read.
+String _readOrEmpty(String root) {
+  try {
+    return readText(_inPackage(root, 'pubspec.yaml'));
+  } on FileSystemException {
+    return '';
+  }
+}
+
+/// Why the package in [testRoot], which holds the tests of another one,
+/// cannot be copied next to each copy of that one, or `null` when it can.
+/// Its copies get a package configuration of their own, written from the
+/// one in [configDirectory] (that of its workspace, for a member).
+String? _testsCopyObstacle(
+  String testRoot,
+  String pubspec,
+  String? configDirectory,
+) {
+  if (isWorkspaceRoot(pubspec)) {
+    return 'the package with the tests is the root of a pub workspace';
+  }
+  final config = configDirectory == null
+      ? null
+      : File(p.join(configDirectory, 'package_config.json'));
+  if (config == null || !config.existsSync()) {
+    return 'the package with the tests has no .dart_tool/package_config.json';
+  }
+  final Object? decoded;
+  try {
+    decoded = jsonDecode(readText(config.path));
+  } on FormatException {
+    return 'the .dart_tool/package_config.json of the package with the tests '
+        'is not valid JSON';
+  } on FileSystemException {
+    return 'the .dart_tool/package_config.json of the package with the tests '
+        'cannot be read';
+  }
+  if (asObject(decoded)?['packages'] is! List) {
+    return 'the .dart_tool/package_config.json of the package with the tests '
+        'lists no packages';
+  }
+  return null;
+}
+
+/// True when [other] is the directory [root], named by another path.
+bool _samePackage(String root, String other) {
+  try {
+    return Directory(root).resolveSymbolicLinksSync() ==
+        Directory(other).resolveSymbolicLinksSync();
+  } on FileSystemException {
+    return false;
+  }
+}
+
+/// Why the mutants of [targets] (in [root]) cannot be run from copies when
+/// one of them is in the package with the tests, [testRoot], or `null`. The
+/// tests import that file from the copy of [testRoot], where no mutant is
+/// written.
+String? _targetWithTests(String root, String testRoot, List<Target> targets) {
+  final package = Directory(root).resolveSymbolicLinksSync();
+  final tests = Directory(testRoot).resolveSymbolicLinksSync();
+  for (final target in targets) {
+    final file = p.normalize(p.join(package, target.file));
+    if (p.isWithin(tests, file)) {
+      return '${target.file} is in the package with the tests';
+    }
+  }
+  return null;
+}
+
+/// Why the package with the tests, [testRoot], cannot be copied when a
+/// symbolic link in it leads into the package that is mutated, [root], or
+/// `null`. The copy of the link would still lead to the package, where no
+/// mutant is written.
+String? _linkIntoPackage(String root, String testRoot) {
+  final package = Directory(root).resolveSymbolicLinksSync();
+  final pending = [Directory(testRoot)];
+  while (pending.isNotEmpty) {
+    for (final entity in pending.removeLast().listSync(followLinks: false)) {
+      final name = p.basename(entity.path);
+      if (entity is Link) {
+        final String target;
+        try {
+          target = File(entity.path).resolveSymbolicLinksSync();
+        } on FileSystemException {
+          continue;
+        }
+        if (target == package || p.isWithin(package, target)) {
+          return '${p.relative(entity.path, from: testRoot)} in the package '
+              'with the tests is a link into the package';
+        }
+      } else if (entity is Directory && name != '.dart_tool') {
+        pending.add(entity);
+      }
+    }
+  }
+  return null;
+}
+
 bool _sameBytes(List<int> a, List<int> b) {
   if (a.length != b.length) {
     return false;
@@ -228,10 +340,17 @@ String? _writeReport(
   JsonObject others, {
   Shard? shard,
   List<String> notTested = const [],
+  Map<String, int> whole = const {},
 }) => writeReportFiles(
   path,
   htmlPath,
-  buildReport(runs, others: others, shard: shard, notTested: notTested),
+  buildReport(
+    runs,
+    others: others,
+    shard: shard,
+    notTested: notTested,
+    whole: whole,
+  ),
   title: shard == null
       ? 'Mutation report'
       : 'Mutation report, shard ${shard.label}',
@@ -315,11 +434,23 @@ String? _workspaceConfigDirectory(String root) {
 }
 
 class _Copies {
-  _Copies(this.root, this.dir, this.jobs, {this.workspaceConfig});
+  _Copies(
+    this.root,
+    this.dir,
+    this.jobs, {
+    this.givenRoot,
+    this.workspaceConfig,
+    this.testRoot,
+    this.testWorkspaceConfig,
+  });
 
   /// The package, without symbolic links: a link in it is told from one
   /// out of it by this path.
   final String root;
+
+  /// [root] as it was given, when that has symbolic links: the package
+  /// configuration of [testRoot] can name the package by either.
+  final String? givenRoot;
   final String dir;
 
   /// True when a copy could not be made. No file after that is tried.
@@ -331,6 +462,25 @@ class _Copies {
   /// The directory of the package configuration of the pub workspace that
   /// the package is a member of, if it is one.
   final String? workspaceConfig;
+
+  /// The package that holds the tests, when it is another one (without
+  /// symbolic links). Each copy of the package gets a copy of it next to
+  /// it ([testsOf]), whose package configuration finds the package in that
+  /// copy: its tests then import the mutants.
+  final String? testRoot;
+
+  /// [workspaceConfig] for [testRoot].
+  final String? testWorkspaceConfig;
+
+  /// Where the tests are run for the copy [copy]: [copy] itself, or the
+  /// copy of [testRoot] next to it, in a directory of the same name (tests
+  /// may look for it in their paths).
+  String testsOf(String copy) {
+    final testRoot = this.testRoot;
+    return testRoot == null
+        ? copy
+        : p.join('$copy-tests', p.basename(testRoot));
+  }
 
   final _made = <String>[];
 
@@ -363,6 +513,24 @@ class _Copies {
     if (workspaceConfig != null) {
       detachFromWorkspace(root, copy, configDirectory: workspaceConfig);
     }
+    final testRoot = this.testRoot;
+    if (testRoot != null) {
+      final tests = testsOf(copy);
+      removeDirectory(p.dirname(tests));
+      copyPackage(testRoot, tests);
+      final movedTo = {root: copy, ?givenRoot: copy};
+      final testWorkspaceConfig = this.testWorkspaceConfig;
+      if (testWorkspaceConfig != null) {
+        detachFromWorkspace(
+          testRoot,
+          tests,
+          configDirectory: testWorkspaceConfig,
+          movedTo: movedTo,
+        );
+      } else {
+        reresolveCopy(testRoot, tests, movedTo: movedTo);
+      }
+    }
   }
 
   void remove() => removeDirectory(dir);
@@ -393,6 +561,7 @@ Future<({String? aborted, String? inPlace})> _runInCopies({
   required _Copies copies,
   required int workers,
   required String root,
+  required String testRoot,
   required String path,
   required Uint8List original,
   required String source,
@@ -419,8 +588,10 @@ Future<({String? aborted, String? inPlace})> _runInCopies({
       for (final (index, name) in [path, ...tests].indexed) {
         final bytes = index == 0
             ? original
-            : File(_inPackage(root, name)).readAsBytesSync();
-        final target = File(_inPackage(copy, name));
+            : File(_inPackage(testRoot, name)).readAsBytesSync();
+        final target = File(
+          _inPackage(index == 0 ? copy : copies.testsOf(copy), name),
+        );
         if (!target.existsSync() ||
             !_sameBytes(target.readAsBytesSync(), bytes)) {
           target.parent.createSync(recursive: true);
@@ -446,7 +617,7 @@ Future<({String? aborted, String? inPlace})> _runInCopies({
         final memory = MemoryWatch();
         final result = await runCommand(
           run,
-          workingDirectory: copy,
+          workingDirectory: copies.testsOf(copy),
           capture: true,
           signals: signals,
           timeout: baselineLimit,
@@ -505,7 +676,7 @@ Future<({String? aborted, String? inPlace})> _runInCopies({
         );
         result = await runCommand(
           run,
-          workingDirectory: copy,
+          workingDirectory: copies.testsOf(copy),
           capture: true,
           signals: signals,
           timeout: limit,
@@ -646,8 +817,11 @@ Future<int> runMutation(
   if (testsIn != null && !Directory(testsIn).existsSync()) {
     throw UsageError('--tests-in $testsIn is not a directory');
   }
-  // Where the tests are, and where the test command is started.
-  final testRoot = testsIn == null ? root : p.normalize(p.absolute(testsIn));
+  // Where the tests are, and where the test command is started: the
+  // package itself when --tests-in names it, by any path.
+  final testRoot = testsIn == null || _samePackage(root, testsIn)
+      ? root
+      : p.normalize(p.absolute(testsIn));
   final targets = _targetsOf(args, root, testRoot);
   final selection = selectTargets([
     for (final target in targets) target.file,
@@ -819,25 +993,38 @@ Future<int> _locked(
       !schemata &&
       flutterTestLibrary != null &&
       flutterCommand != null;
+  // The tests of another package import the package through the package
+  // configuration of that one: with several jobs, each copy of the package
+  // gets a copy of that package too, which imports it.
+  final testPubspec = testRoot == root ? pubspec : _readOrEmpty(testRoot);
+  final testConfigDirectory = testRoot == root
+      ? configDirectory
+      : isWorkspaceMember(testPubspec)
+      ? _workspaceConfigDirectory(testRoot)
+      : _inPackage(testRoot, '.dart_tool');
   if (testRoot != root) {
-    // The tests of another package import the package itself, not a copy
-    // of it.
     io.err(
       '$executable run: the tests are in another package (--tests-in), so '
-      'the mutants are run one at a time, in place (--jobs 1), each with a '
-      'start of the test runner of its own',
+      'each mutant gets a start of the test runner of its own'
+      '${jobs > 1 ? '' : ', in place'}',
     );
-    jobs = 1;
     schemata = false;
     batch = false;
   }
+  final resolvedRoot = Directory(root).resolveSymbolicLinksSync();
   if (jobs > 1 || schemata || batch) {
-    final obstacle = copyObstacle(
-      root: root,
-      resolvedRoot: Directory(root).resolveSymbolicLinksSync(),
-      pubspec: pubspec,
-      packageConfig: packageConfig,
-    );
+    final obstacle =
+        copyObstacle(
+          root: root,
+          resolvedRoot: resolvedRoot,
+          pubspec: pubspec,
+          packageConfig: packageConfig,
+        ) ??
+        (testRoot == root
+            ? null
+            : _testsCopyObstacle(testRoot, testPubspec, testConfigDirectory) ??
+                  _targetWithTests(root, testRoot, targets) ??
+                  _linkIntoPackage(root, testRoot));
     if (obstacle != null) {
       io.err(
         '$executable run: $obstacle, so it cannot be run from working copies. '
@@ -851,11 +1038,19 @@ Future<int> _locked(
   }
   final copies = jobs > 1 || schemata || batch
       ? _Copies(
-          Directory(root).resolveSymbolicLinksSync(),
+          resolvedRoot,
           state.work,
           jobs,
+          givenRoot: resolvedRoot == root ? null : root,
           workspaceConfig: isWorkspaceMember(pubspec)
               ? Directory(configDirectory!).resolveSymbolicLinksSync()
+              : null,
+          testRoot: testRoot == root
+              ? null
+              : Directory(testRoot).resolveSymbolicLinksSync(),
+          testWorkspaceConfig:
+              testRoot != root && isWorkspaceMember(testPubspec)
+              ? Directory(testConfigDirectory!).resolveSymbolicLinksSync()
               : null,
         )
       : null;
@@ -878,6 +1073,15 @@ Future<int> _locked(
   final from = batch && buildInFrom > mutantsToBatch
       ? mutantsToBatch
       : buildInFrom;
+
+  // Which part runs the mutants of each file.
+  final plan = shard == null
+      ? null
+      : ShardPlan(shard, {
+          for (final target in targets)
+            if (selected.contains(target.file))
+              target.file: _syntaxMutantsIn(root, target.file),
+        });
 
   final runs = <String, FileRun>{};
   final failures = <String, String>{};
@@ -965,7 +1169,7 @@ Future<int> _locked(
       // How many mutants there are to run, when that is too few to build
       // them in.
       int? few;
-      bool isOwn(int index) => shard == null || shard.has(index);
+      bool isOwn(int index) => plan == null || plan.has(path, index);
       final reusable = reusableResults(carried[path], input);
       // How many mutants of the last run this one found not to compile.
       var refusedNow = 0;
@@ -1312,6 +1516,7 @@ Future<int> _locked(
             copies: copies,
             workers: workers,
             root: root,
+            testRoot: testRoot,
             path: path,
             original: original,
             source: source,
@@ -1499,9 +1704,7 @@ Future<int> _locked(
         for (final (index, mutant) in mutants.indexed)
           MutantResult(
             mutant,
-            shard == null || shard.has(index)
-                ? statuses[index]!
-                : statuses[index] ?? notRun,
+            isOwn(index) ? statuses[index]! : statuses[index] ?? notRun,
             milliseconds: milliseconds[index],
             reason: reasons[index],
           ),
@@ -1510,9 +1713,7 @@ Future<int> _locked(
         source: source,
         results: [
           for (final (index, result) in known.indexed)
-            shard == null || shard.has(index)
-                ? result
-                : MutantResult(result.mutant, notRun),
+            isOwn(index) ? result : MutantResult(result.mutant, notRun),
         ],
       );
       runs[path] = run;
@@ -1562,6 +1763,7 @@ Future<int> _locked(
     others,
     shard: shard,
     notTested: failures.keys.toList(),
+    whole: plan?.whole ?? const {},
   );
   final survivors = survivorLines(runs);
   if (survivors.isNotEmpty) {
