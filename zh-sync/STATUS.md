@@ -1,7 +1,7 @@
 # zh-Hans 翻译状态
 
 > 由 `python3 zh-sync/zh_sync.py status --markdown zh-sync/STATUS.md` 生成，请勿手改。
-> 英文基准：`8129a3ca`
+> 英文基准：`5725c202`
 
 ## 文档
 
