@@ -1,11 +1,11 @@
 # zh-Hans 翻译状态
 
 > 由 `python3 zh-sync/zh_sync.py status --markdown zh-sync/STATUS.md` 生成，请勿手改。
-> 英文基准：`7f22fb995`
+> 英文基准：`8129a3ca`
 
 ## 文档
 
-共 32 篇：✅ 已同步 32
+共 32 篇：✅ 已同步 31，⚠️ 需更新 1
 
 | 文档 | 状态 | 段落覆盖 | 说明 |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@
 | `concepts2/offline` | ✅ 已同步 | 100% |  |
 | `concepts2/overrides` | ✅ 已同步 | 100% |  |
 | `concepts2/providers` | ✅ 已同步 | 100% |  |
-| `concepts2/refs` | ✅ 已同步 | 100% |  |
+| `concepts2/refs` | ⚠️ 需更新 | 95% | 4 行英文未翻译/已改动；7 处结构不一致 |
 | `concepts2/retry` | ✅ 已同步 | 100% |  |
 | `concepts2/scoping` | ✅ 已同步 | 100% |  |
 | `from_provider/motivation/motivation` | ✅ 已同步 | 100% |  |
