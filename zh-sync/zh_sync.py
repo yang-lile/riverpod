@@ -20,6 +20,7 @@ Commands (run from anywhere inside the repository):
   diff ID                            English git diff since the recorded sync commit
   mark ID... | --all-ok              Record docs as synced with the current English
   report --from REV --to REV         Markdown report of the English docs changed in a range
+  backlog                            Markdown list of every doc that is not in sync (for the sync PR)
   check [--changed-from REV]         Exit 1 if translated docs have issues (for CI)
   snip ID...                         Copy snippets with English comments next to the translation
   terms [ID...]                      Refresh the glossary footnotes
@@ -847,6 +848,33 @@ def cmd_status(args) -> int:
     return 1 if args.strict and any(a.status != "ok" for a in analyses) else 0
 
 
+def cmd_backlog(args) -> int:
+    """Everything that is not in sync right now, whatever commit caused it.
+    The sync PR only reports the English changes of its own range; work left
+    over from an earlier, already merged sync PR is listed here so that it keeps
+    showing up until it is done."""
+    state = load_state()
+    en_ids, orphans = all_ids()
+    todo = [a for a in (analyze(i, state) for i in en_ids + orphans) if a.status != "ok"]
+    print("## 合并后仍未同步的文档（全部欠账）\n")
+    if not todo:
+        print("没有欠账：合并本 PR 后所有译文都与英文同步。")
+        return 0
+    print(
+        f"合并本 PR 后，共有 {len(todo)} 篇文档未与英文同步，**包括以前的同步 PR 留下、至今没处理的**。"
+        "用 `python3 zh-sync/zh_sync.py show <文档 id>` 查看要改的段落；"
+        "“🔍 待确认”表示译文已经对上，只需 `mark`。\n"
+    )
+    print("| 文档 | 状态 | 说明 | 英文最近改动 |")
+    print("| --- | --- | --- | --- |")
+    for a in todo:
+        when = ""
+        if a.en_commit:
+            when = git("log", "-1", "--format=%cs %h", a.en_commit, check=False).strip()
+        print(f"| `{a.id}` | {STATUS_LABEL[a.status]} | {'；'.join(a.reasons)} | {when} |")
+    return 0
+
+
 def cmd_show(args) -> int:
     a = analyze(args.id, load_state())
     print(f"{a.id}: {STATUS_LABEL[a.status]}  {'；'.join(a.reasons)}")
@@ -1278,6 +1306,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     s = sub.add_parser("check", help="有需更新的已翻译文档时返回 1")
     s.add_argument("--changed-from", help="（CI）只要求自该提交以来改动过的译文完整无误")
     s.set_defaults(fn=cmd_check)
+
+    s = sub.add_parser("backlog", help="所有未同步文档的清单（Markdown，同步 PR 正文用）")
+    s.set_defaults(fn=cmd_backlog)
 
     s = sub.add_parser("snip", help="为文档引用的、含英文注释的代码片段建立中文副本，并改用相对路径 import")
     s.add_argument("ids", nargs="+")

@@ -83,6 +83,8 @@ zh-upstream-pr.yml（每次同步后自动运行，或在 Actions 页面手动�
 ```
 
 同步 PR 只追踪变更、不做翻译，可以放着不处理，镜像前进时它会自动更新。
+正文除了本次区间的英文变更，还有一节“合并后仍未同步的文档（全部欠账）”：以前的同步 PR 合并后没翻完的文档会一直列在这里，
+直到翻译并 `mark` 为止（`python3 zh-sync/zh_sync.py backlog` 可在本地查看）。
 上游只改了 `packages/` 等与网站无关的内容时不会开同步 PR，所以 GitHub 首页的“落后 N 个提交”平时不为 0，这是正常的；
 等下一次文档改动时，同步 PR 会把中间积累的上游提交一起合进来。判断翻译是否都进了上游，看 `git diff upstream master -- website/i18n/zh-Hans`，不要看领先/落后的提交数。
 不要点 GitHub 首页的 **Sync fork**：有冲突时它只提供 “Discard commits”，会丢掉本 fork 的工具和翻译历史。

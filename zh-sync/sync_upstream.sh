@@ -6,7 +6,8 @@
 #      there that master lacks, stop (the mirror is still fast-forwarded).
 #      Otherwise, if master does not contain it yet, trial-merge upstream into master in a
 #      throw-away worktree and build a report: which English docs changed, which
-#      zh-Hans paragraphs must follow, new UI strings, conflicts.
+#      zh-Hans paragraphs must follow, new UI strings, conflicts, plus the full
+#      backlog (every doc still out of sync after the merge, from any earlier sync).
 #   3. Create or refresh the fork-internal PR `upstream` → `master` with that
 #      report. Merge it with "Create a merge commit". Nothing is translated here.
 #
@@ -124,6 +125,10 @@ fi
     echo
   fi
   (cd "$wt" && python3 zh-sync/zh_sync.py report --from "$prev" --to HEAD --max-chars 50000)
+  echo
+  # Not only this range: whatever is still out of sync after the merge, so that
+  # work left over from an earlier sync PR keeps being listed until it is done.
+  (cd "$wt" && python3 zh-sync/zh_sync.py backlog)
   echo
   echo "### 界面文案"
   echo
